@@ -3012,93 +3012,419 @@
 
   <main id="app-root" role="main"></main>
 
-  <section class="ey-ambient-scene" aria-label="Mountain Dream Illustration">
-    <div class="ey-ambient-inner">
-      <div class="ey-ambient-text">
-        <span class="ey-ambient-kicker">EnYo Trips • Trail Tales</span>
-        <h2>Better Views, Bigger Dreams</h2>
-        <p>Hand-drawn mountain horizons, lakeside camps, and slow sunrise journeys blended seamlessly into your travel feed.</p>
-        <a href="#/explore" class="ey-ambient-link">Explore Mountain Routes →</a>
-      </div>
+ 
 
-      <div class="ey-ambient-art-wrap">
-        <img src="Better Views, Bigger Dreams.png" alt="Better Views, Bigger Dreams Sketch Artwork" class="ey-ambient-art" loading="lazy" />
-      </div>
-    </div>
-  </section>
+  <section class="ey-ambient-doodles ey-rajasthan-highlights" aria-label="Rajasthan Experience Highlights">
+  <style>
+    .ey-rajasthan-highlights { padding: 14px 0; }
+    .ey-rj-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 1100px) { .ey-rj-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .ey-rj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .ey-rj-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 14px 10px 12px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1.5px solid #f1f5f9;
+      box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.08);
+      text-decoration: none;
+      color: #0f172a;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .ey-rj-card:hover {
+      transform: translateY(-4px);
+      border-color: #fed7aa;
+      box-shadow: 0 14px 26px -10px rgba(15, 23, 42, 0.16);
+    }
+    .ey-rj-card.is-active {
+      border-color: #e11d48;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%);
+      box-shadow: 0 12px 24px -10px rgba(225, 29, 72, 0.28);
+    }
+    .ey-rj-svg { width: 88px; height: 88px; overflow: visible; filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.1)); }
+    .ey-rj-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; color: #0f172a; }
+    .ey-rj-sub { font-size: 11px; color: #64748b; font-weight: 600; }
+    .ey-rj-count {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      margin-top: 2px;
+    }
+    .ey-rj-card.is-active .ey-rj-count { background: #e11d48; border-color: #e11d48; color: #ffffff; }
 
-  <section class="ey-ambient-doodles" aria-label="Travel Sketch Highlights">
-    <div class="ey-doodle-row">
-      <a href="#/explore" class="ey-doodle-item">
-        <svg class="ey-doodle-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M14 94L46 38L66 70L82 48L108 94H14Z" stroke="#be185d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#fce7f3" fill-opacity="0.45"/>
-          <path d="M38 52L46 58L54 50" stroke="#be185d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M75 59L82 64L89 57" stroke="#be185d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="88" cy="26" r="9" stroke="#db2777" stroke-width="2.2" stroke-dasharray="3 3"/>
-          <path d="M10 94H110" stroke="#be185d" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
-        <div class="ey-doodle-meta">
-          <h3>Snow Peaks</h3>
-          <p>Himalayan trails &amp; passes</p>
-        </div>
-      </a>
+    @keyframes eyFlagWave { 0%,100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-6deg) scaleX(0.92); } }
+    @keyframes eySunGlow { 0%,100% { opacity: .65; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.06); } }
+    @keyframes eyJeepDrive { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    @keyframes eyCamelStep { 0%,100% { transform: translate(0,0); } 50% { transform: translate(2.5px,-2px); } }
+    @keyframes eyFlameDance { 0%,100% { transform: scaleY(1) skewX(0deg); } 50% { transform: scaleY(1.12) skewX(-3deg); } }
+    @keyframes eyBoatFloat { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(2px,-2.5px) rotate(-2deg); } }
+    @keyframes eyWaterFlow { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+    @keyframes eyShimmer { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes eyFloatSoft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
 
-      <a href="#/destinations" class="ey-doodle-item">
-        <svg class="ey-doodle-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M22 92L60 34L98 92H22Z" stroke="#be185d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="#fce7f3" fill-opacity="0.45"/>
-          <path d="M60 34L60 92" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-          <path d="M48 92L60 66L72 92" fill="#f9a8d4" fill-opacity="0.55" stroke="#be185d" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M28 28C32 24 38 24 42 28" stroke="#db2777" stroke-width="2" stroke-linecap="round"/>
-          <path d="M78 24C82 20 88 20 92 24" stroke="#db2777" stroke-width="2" stroke-linecap="round"/>
-          <path d="M12 92H108" stroke="#be185d" stroke-width="2.4" stroke-linecap="round"/>
-        </svg>
-        <div class="ey-doodle-meta">
-          <h3>Forest Camps</h3>
-          <p>Stargazing &amp; bonfire stays</p>
-        </div>
-      </a>
+    .ey-flag-wave { transform-box: fill-box; transform-origin: left center; animation: eyFlagWave 1.8s ease-in-out infinite; }
+    .ey-sun-glow { transform-box: fill-box; transform-origin: center; animation: eySunGlow 2.6s ease-in-out infinite; }
+    .ey-jeep-drive { transform-box: fill-box; transform-origin: center; animation: eyJeepDrive 1s ease-in-out infinite; }
+    .ey-camel-step { transform-box: fill-box; transform-origin: center; animation: eyCamelStep 2.1s ease-in-out infinite; }
+    .ey-flame-dance { transform-box: fill-box; transform-origin: bottom center; animation: eyFlameDance .85s ease-in-out infinite; }
+    .ey-boat-float { transform-box: fill-box; transform-origin: center; animation: eyBoatFloat 2.4s ease-in-out infinite; }
+    .ey-water-flow { animation: eyWaterFlow 2.2s ease-in-out infinite; }
+    .ey-water-flow-2 { animation: eyWaterFlow 2.8s ease-in-out infinite reverse; }
+    .ey-shimmer { animation: eyShimmer 1.8s ease-in-out infinite; }
+    .ey-float-soft { transform-box: fill-box; transform-origin: center; animation: eyFloatSoft 2.6s ease-in-out infinite; }
+  </style>
 
-      <a href="#/packages" class="ey-doodle-item">
-        <svg class="ey-doodle-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M24 54C32 32 68 28 84 48L24 54Z" stroke="#be185d" stroke-width="2.4" stroke-linejoin="round" fill="#fce7f3" fill-opacity="0.5"/>
-          <path d="M54 51L48 92" stroke="#be185d" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M16 92C28 87 40 97 52 92C64 87 76 97 88 92C96 89 102 91 106 92" stroke="#db2777" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="92" cy="28" r="7" stroke="#db2777" stroke-width="2"/>
-        </svg>
-        <div class="ey-doodle-meta">
-          <h3>Coastal Shores</h3>
-          <p>Goa, Kerala &amp; island breezes</p>
-        </div>
-      </a>
+  <div class="ey-rj-grid" id="ey-rj-theme-grid">
+    <!-- 1. Forts (3D Perspective Isometric) -->
+    <a href="#/explore?theme=forts" class="ey-rj-card" data-ey-theme="forts" data-keywords="fort,forts,kila,qila,citadel,mehrangarh,amber,amer,chittorgarh,kumbhalgarh,nahargarh,jaigarh,jaisalmer fort">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgFort" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fed7aa" stop-opacity="0.35"/></radialGradient>
+          <linearGradient id="fortFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+          <linearGradient id="fortSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+          <linearGradient id="fortTop" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fcd34d"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgFort)"/>
+        <ellipse cx="60" cy="96" rx="40" ry="7" fill="#92400e" opacity="0.16"/>
+        <polygon points="18,62 66,46 66,86 18,95" fill="url(#fortFront)"/>
+        <polygon points="66,46 100,58 100,88 66,86" fill="url(#fortSide)"/>
+        <polygon points="18,62 52,40 100,58 66,46" fill="url(#fortTop)"/>
+        <rect x="44" y="28" width="26" height="44" fill="url(#fortFront)"/>
+        <polygon points="70,28 84,34 84,68 70,72" fill="url(#fortSide)"/>
+        <path d="M18,62 v-6 h6 v3 h6 v-3 h6 v3 h6 v-3 h6 v6 M44,28 v-6 h5 v3 h5 v-3 h5 v3 h7 v-3 h4 v6" fill="#f59e0b"/>
+        <path d="M36,92 V74 C36,68 41,65 46,66 C51,67 54,71 54,76 V89 Z" fill="#451a03"/>
+        <path d="M39,91 V75 C39,71 42,69 45,70 C48,71 51,73 51,77 V89 Z" fill="#78350f"/>
+        <rect x="76" y="64" width="6" height="10" rx="3" fill="#fef3c7" opacity="0.7"/>
+        <rect x="87" y="67" width="5" height="9" rx="2.5" fill="#fef3c7" opacity="0.5"/>
+        <line x1="57" y1="22" x2="57" y2="9" stroke="#78350f" stroke-width="2.2"/>
+        <path class="ey-flag-wave" d="M57,10 L76,14.5 L57,19 Z" fill="#e11d48"/>
+      </svg>
+      <div class="ey-rj-title">Forts</div>
+      <div class="ey-rj-sub">Royal citadels</div>
+      <span class="ey-rj-count" data-ey-theme-count="forts">Explore</span>
+    </a>
 
-      <a href="#/packages" class="ey-doodle-item">
-        <svg class="ey-doodle-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M22 68L96 36L74 82L58 66L22 68Z" stroke="#be185d" stroke-width="2.4" stroke-linejoin="round" fill="#fce7f3" fill-opacity="0.5"/>
-          <path d="M96 36L58 66" stroke="#be185d" stroke-width="2" stroke-linecap="round"/>
-          <path d="M18 84C28 80 36 86 46 80" stroke="#db2777" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
-        </svg>
-        <div class="ey-doodle-meta">
-          <h3>Open Skies</h3>
-          <p>Curated flights &amp; roadtrips</p>
-        </div>
-      </a>
-    </div>
-  </section>
+    <!-- 2. Temples (3D Shikhara) -->
+    <a href="#/explore?theme=temples" class="ey-rj-card" data-ey-theme="temples" data-keywords="temple,temples,mandir,darshan,pilgrimage,pushkar,brahma,ranakpur,dilwara,eklingji,karni mata">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgTemple" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fed7aa" stop-opacity="0.35"/></radialGradient>
+          <linearGradient id="tFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+          <linearGradient id="tSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c2410c"/><stop offset="100%" stop-color="#9a3412"/></linearGradient>
+          <linearGradient id="tLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fdba74"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgTemple)"/>
+        <circle class="ey-sun-glow" cx="60" cy="36" r="24" fill="#fed7aa" opacity="0.55"/>
+        <ellipse cx="60" cy="96" rx="38" ry="6.5" fill="#9a3412" opacity="0.16"/>
+        <polygon points="24,88 66,80 96,88 54,96" fill="#c2410c"/>
+        <polygon points="30,62 60,18 66,62" fill="url(#tFront)"/>
+        <polygon points="60,18 82,62 66,62" fill="url(#tSide)"/>
+        <polygon points="24,62 66,56 66,88 24,92" fill="url(#tLight)"/>
+        <polygon points="66,56 96,62 96,88 66,88" fill="url(#tSide)"/>
+        <path d="M38,91 V74 C38,68 42,64 47,64 C52,64 56,68 56,74 V89 Z" fill="#7c2d12"/>
+        <path d="M41,90 V75 C41,71 44,68 47,68 C50,68 53,71 53,75 V89 Z" fill="#fde047" opacity="0.45"/>
+        <rect x="74" y="68" width="6" height="10" rx="3" fill="#ffedd5" opacity="0.65"/>
+        <rect x="84" y="70" width="5" height="9" rx="2.5" fill="#ffedd5" opacity="0.5"/>
+        <circle cx="60" cy="17" r="3" fill="#fbbf24"/>
+        <line x1="60" y1="15" x2="60" y2="6" stroke="#9a3412" stroke-width="2"/>
+        <path class="ey-flag-wave" d="M60,7 L78,11 L60,15 Z" fill="#dc2626"/>
+      </svg>
+      <div class="ey-rj-title">Temples</div>
+      <div class="ey-rj-sub">Sacred darshan</div>
+      <span class="ey-rj-count" data-ey-theme-count="temples">Explore</span>
+    </a>
 
-  <section class="ey-ambient-scene ey-ambient-scene--reverse" aria-label="Fort Heritage Trail Illustration">
-    <div class="ey-ambient-inner">
-      <div class="ey-ambient-art-wrap">
-        <img src="Explore More, Worry Less.png" alt="Explore More, Worry Less Sketch Artwork" class="ey-ambient-art" loading="lazy" />
-      </div>
+    <!-- 3. Desert (3D Dunes) -->
+    <a href="#/explore?theme=desert" class="ey-rj-card" data-ey-theme="desert" data-keywords="desert,thar,dunes,dune,sand,jaisalmer,sam dunes,khuri,bikaner">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgDesert" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fde68a" stop-opacity="0.3"/></radialGradient>
+          <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+          <linearGradient id="dune2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgDesert)"/>
+        <circle class="ey-sun-glow" cx="84" cy="34" r="14" fill="#f97316"/>
+        <circle cx="84" cy="34" r="9" fill="#fde047"/>
+        <path d="M16,78 C32,48 54,48 70,74 C82,90 96,76 106,66 L104,88 C92,98 30,98 16,88 Z" fill="url(#dune1)"/>
+        <path d="M16,86 C38,60 66,64 88,82 C96,88 102,84 106,80 L102,92 C86,102 34,102 18,92 Z" fill="url(#dune2)"/>
+        <path d="M40,78 C46,68 58,64 70,74" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+        <path d="M36,78 V52 M36,63 H28 V55 M36,60 H44 V53" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="ey-rj-title">Desert</div>
+      <div class="ey-rj-sub">Thar sand dunes</div>
+      <span class="ey-rj-count" data-ey-theme-count="desert">Explore</span>
+    </a>
 
-      <div class="ey-ambient-text">
-        <span class="ey-ambient-kicker">EnYo Trips • Heritage &amp; Forts</span>
-        <h2>Explore More, Worry Less</h2>
-        <p>Ancient stone ridges, sunset fort trails, and stress-free itineraries blended effortlessly into your travel canvas.</p>
-        <a href="#/destinations" class="ey-ambient-link">Discover Heritage Treks →</a>
-      </div>
-    </div>
-  </section>
+    <!-- 4. Jungle Safari (3D Perspective Gypsy Jeep) -->
+    <a href="#/explore?theme=jungle-safari" class="ey-rj-card" data-ey-theme="jungle-safari" data-keywords="jungle safari,wildlife,tiger,ranthambore,sariska,jawai,leopard,sanctuary,forest">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgJungle" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#d1fae5"/><stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.3"/></radialGradient>
+          <linearGradient id="jeepBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient>
+          <linearGradient id="jeepSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#022c22"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgJungle)"/>
+        <ellipse cx="60" cy="95" rx="38" ry="6.5" fill="#064e3b" opacity="0.18"/>
+        <path d="M26,74 L14,54 H22 L12,38 H40 L30,54 H38 Z" fill="#16a34a"/>
+        <rect x="24" y="74" width="4" height="12" fill="#78350f"/>
+        <g class="ey-jeep-drive">
+          <polygon points="34,58 76,50 100,60 58,68" fill="#34d399"/>
+          <polygon points="34,58 58,68 58,86 34,78" fill="url(#jeepBody)"/>
+          <polygon points="58,68 100,60 100,78 58,86" fill="url(#jeepSide)"/>
+          <polygon points="44,44 74,38 86,52 54,58" fill="#a7f3d0" opacity="0.9"/>
+          <polygon points="39,58 44,44 54,58" fill="#065f46"/>
+          <circle cx="42" cy="70" r="3.6" fill="#fef08a"/>
+          <circle cx="53" cy="74" r="3.6" fill="#fef08a"/>
+          <ellipse cx="46" cy="84" rx="7" ry="8" fill="#0f172a"/>
+          <ellipse cx="46" cy="84" rx="3" ry="3.5" fill="#cbd5e1"/>
+          <ellipse cx="88" cy="78" rx="6.5" ry="7.5" fill="#0f172a"/>
+          <ellipse cx="88" cy="78" rx="2.6" ry="3" fill="#cbd5e1"/>
+        </g>
+      </svg>
+      <div class="ey-rj-title">Jungle Safari</div>
+      <div class="ey-rj-sub">Wildlife &amp; tigers</div>
+      <span class="ey-rj-count" data-ey-theme-count="jungle-safari">Explore</span>
+    </a>
+
+    <!-- 5. Desert Safari (3D Camel & Camp) -->
+    <a href="#/explore?theme=desert-safari" class="ey-rj-card" data-ey-theme="desert-safari" data-keywords="desert safari,camel safari,jeep safari,dune bashing,camp,camping,sam dunes,thar safari">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgDSafari" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fed7aa" stop-opacity="0.3"/></radialGradient>
+          <linearGradient id="camelG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgDSafari)"/>
+        <circle class="ey-sun-glow" cx="88" cy="30" r="12" fill="#fb923c"/>
+        <path d="M16,86 C36,68 72,72 104,84 L98,96 C78,104 38,104 20,94 Z" fill="#f59e0b"/>
+        <path d="M18,74 L32,48 L46,74 Z" fill="#e11d48"/>
+        <path d="M32,48 L46,74 L38,76 Z" fill="#9f1239"/>
+        <g class="ey-camel-step">
+          <path d="M44,86 V62 C44,56 48,52 54,52 C57,52 60,44 65,44 C70,44 72,53 76,53 C80,53 83,46 88,46 C92,46 94,54 96,54 L100,40 H106 V46 L101,51 L98,66 V86 H92 V70 H62 V86 H56 V70 H50 V86 Z" fill="url(#camelG)"/>
+          <rect x="61" y="51" width="18" height="8" rx="2.5" fill="#e11d48"/>
+          <path d="M64,51 L68,59 L72,51 L76,59" stroke="#fde047" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <div class="ey-rj-title">Desert Safari</div>
+      <div class="ey-rj-sub">Camel &amp; dunes</div>
+      <span class="ey-rj-count" data-ey-theme-count="desert-safari">Explore</span>
+    </a>
+
+    <!-- 6. Haveli (3D Isometric Pink Heritage Building) -->
+    <a href="#/explore?theme=haveli" class="ey-rj-card" data-ey-theme="haveli" data-keywords="haveli,havelis,patwon,shekhawati,mandawa,nathmal,fresco,jharokha,heritage">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgHaveli" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fce7f3"/><stop offset="100%" stop-color="#fbcfe8" stop-opacity="0.3"/></radialGradient>
+          <linearGradient id="hvFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#db2777"/></linearGradient>
+          <linearGradient id="hvSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#be185d"/><stop offset="100%" stop-color="#831843"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgHaveli)"/>
+        <ellipse cx="60" cy="96" rx="38" ry="6.5" fill="#831843" opacity="0.16"/>
+        <polygon points="22,40 68,28 68,88 22,94" fill="url(#hvFront)"/>
+        <polygon points="68,28 98,42 98,88 68,88" fill="url(#hvSide)"/>
+        <polygon points="18,40 68,24 102,42 68,30" fill="#fce7f3"/>
+        <g class="ey-shimmer">
+          <path d="M30,58 V49 C30,45 33,43 36,43 C39,43 42,45 42,49 V58 Z" fill="#fef08a"/>
+          <path d="M49,54 V45 C49,41 52,39 55,39 C58,39 61,41 61,45 V54 Z" fill="#fef08a"/>
+          <rect x="75" y="44" width="6" height="9" rx="3" fill="#fbcfe8"/>
+          <rect x="85" y="48" width="6" height="9" rx="3" fill="#fbcfe8"/>
+          <rect x="75" y="61" width="6" height="9" rx="3" fill="#fbcfe8"/>
+          <rect x="85" y="65" width="6" height="9" rx="3" fill="#fbcfe8"/>
+        </g>
+        <path d="M36,92 V74 C36,68 41,65 46,66 C51,67 54,71 54,76 V90 Z" fill="#500724"/>
+      </svg>
+      <div class="ey-rj-title">Haveli</div>
+      <div class="ey-rj-sub">Heritage art</div>
+      <span class="ey-rj-count" data-ey-theme-count="haveli">Explore</span>
+    </a>
+
+    <!-- 7. Festivals (3D Diya & Sparkles) -->
+    <a href="#/explore?theme=festivals" class="ey-rj-card" data-ey-theme="festivals" data-keywords="festival,festivals,utsav,fair,mela,pushkar fair,desert festival,holi,diwali,teej,gangaur,folk">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgFest" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="100%" stop-color="#e9d5ff" stop-opacity="0.3"/></radialGradient>
+          <linearGradient id="diyaG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#9a3412"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgFest)"/>
+        <ellipse cx="60" cy="94" rx="34" ry="6" fill="#7c2d12" opacity="0.16"/>
+        <circle cx="36" cy="28" r="4" fill="#ec4899" class="ey-shimmer"/>
+        <circle cx="84" cy="26" r="4.5" fill="#10b981" class="ey-shimmer"/>
+        <circle cx="48" cy="18" r="3" fill="#3b82f6" class="ey-shimmer"/>
+        <circle cx="72" cy="18" r="3.5" fill="#f59e0b" class="ey-shimmer"/>
+        <path class="ey-flame-dance" d="M60,26 C60,26 76,43 76,55 C76,64 68.8,70 60,70 C51.2,70 44,64 44,55 C44,43 60,26 60,26 Z" fill="#f97316"/>
+        <path class="ey-flame-dance" d="M60,38 C60,38 69,49 69,56 C69,61 65,65 60,65 C55,65 51,61 51,56 C51,49 60,38 60,38 Z" fill="#fef08a"/>
+        <path d="M22,68 C22,86 39,94 60,94 C81,94 98,86 98,68 Z" fill="url(#diyaG)"/>
+        <ellipse cx="60" cy="68" rx="38" ry="9" fill="#fdba74"/>
+        <ellipse cx="60" cy="68" rx="28" ry="5.5" fill="#fef08a" opacity="0.55"/>
+      </svg>
+      <div class="ey-rj-title">Festivals</div>
+      <div class="ey-rj-sub">Utsav &amp; culture</div>
+      <span class="ey-rj-count" data-ey-theme-count="festivals">Explore</span>
+    </a>
+
+    <!-- 8. Mehals (3D Hawa Mahal Facade) -->
+    <a href="#/explore?theme=mehals" class="ey-rj-card" data-ey-theme="mehals" data-keywords="mehal,mehals,mahal,hawa mahal,jal mahal,sheesh mahal,sajjangarh,monsoon palace">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgMehal" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffe4e6"/><stop offset="100%" stop-color="#fecdd3" stop-opacity="0.3"/></radialGradient>
+          <linearGradient id="mhFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#e11d48"/></linearGradient>
+          <linearGradient id="mhSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#be123c"/><stop offset="100%" stop-color="#881337"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgMehal)"/>
+        <ellipse cx="60" cy="96" rx="38" ry="6.5" fill="#881337" opacity="0.16"/>
+        <path d="M56,14 L70,30 H44 Z" fill="#f43f5e"/>
+        <polygon points="34,30 68,26 68,48 34,50" fill="url(#mhFront)"/>
+        <polygon points="68,26 84,32 84,48 68,48" fill="url(#mhSide)"/>
+        <polygon points="26,50 68,44 68,68 26,72" fill="url(#mhFront)"/>
+        <polygon points="68,44 92,50 92,68 68,68" fill="url(#mhSide)"/>
+        <polygon points="20,72 68,66 68,90 20,94" fill="#fda4af"/>
+        <polygon points="68,66 100,72 100,90 68,90" fill="url(#mhSide)"/>
+        <g class="ey-shimmer">
+          <circle cx="44" cy="40" r="3" fill="#fef08a"/>
+          <circle cx="56" cy="39" r="3" fill="#fef08a"/>
+          <rect x="35" y="55" width="5" height="8" rx="2.5" fill="#881337"/>
+          <rect x="46" y="54" width="5" height="8" rx="2.5" fill="#881337"/>
+          <rect x="57" y="53" width="5" height="8" rx="2.5" fill="#881337"/>
+          <rect x="76" y="75" width="6" height="8" rx="3" fill="#fecdd3"/>
+          <rect x="86" y="76" width="6" height="8" rx="3" fill="#fecdd3"/>
+        </g>
+        <path d="M38,93 V79 C38,75 42,73 46,74 C50,75 52,78 52,82 V92 Z" fill="#881337"/>
+      </svg>
+      <div class="ey-rj-title">Mehals</div>
+      <div class="ey-rj-sub">Hawa &amp; Jal Mahal</div>
+      <span class="ey-rj-count" data-ey-theme-count="mehals">Explore</span>
+    </a>
+
+    <!-- 9. Palaces (3D Blue/Violet Royal Palace) -->
+    <a href="#/explore?theme=palaces" class="ey-rj-card" data-ey-theme="palaces" data-keywords="palace,palaces,city palace,lake palace,jag mandir,rambagh,royal,heritage hotel,umaid bhawan">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgPalace" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ede9fe"/><stop offset="100%" stop-color="#ddd6fe" stop-opacity="0.3"/></radialGradient>
+          <linearGradient id="plFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient>
+          <linearGradient id="plSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#312e81"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgPalace)"/>
+        <ellipse cx="60" cy="96" rx="40" ry="6.5" fill="#312e81" opacity="0.16"/>
+        <path class="ey-float-soft" d="M44,34 L48,18 L60,27 L72,18 L76,34 Z" fill="#fbbf24"/>
+        <path d="M36,54 C36,38 46,32 60,32 C74,32 84,38 84,54 Z" fill="#7c3aed"/>
+        <polygon points="20,58 68,48 68,90 20,94" fill="url(#plFront)"/>
+        <polygon points="68,48 100,58 100,90 68,90" fill="url(#plSide)"/>
+        <path d="M36,93 V72 C36,66 41,63 46,64 C51,65 55,69 55,75 V91 Z" fill="#1e1b4b"/>
+        <rect x="75" y="62" width="6" height="9" rx="3" fill="#dbeafe"/>
+        <rect x="86" y="64" width="6" height="9" rx="3" fill="#dbeafe"/>
+        <rect x="75" y="76" width="6" height="9" rx="3" fill="#dbeafe"/>
+        <rect x="86" y="78" width="6" height="9" rx="3" fill="#dbeafe"/>
+      </svg>
+      <div class="ey-rj-title">Palaces</div>
+      <div class="ey-rj-sub">Royal stays</div>
+      <span class="ey-rj-count" data-ey-theme-count="palaces">Explore</span>
+    </a>
+
+    <!-- 10. Lakes (3D Boat & Rippling Water) -->
+    <a href="#/explore?theme=lakes" class="ey-rj-card" data-ey-theme="lakes" data-keywords="lake,lakes,pichola,fateh sagar,nakki,boat,boating,mount abu,udaipur">
+      <svg class="ey-rj-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="bgLake" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#bae6fd" stop-opacity="0.3"/></radialGradient>
+          <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/></linearGradient>
+        </defs>
+        <circle cx="60" cy="64" r="44" fill="url(#bgLake)"/>
+        <circle class="ey-sun-glow" cx="62" cy="34" r="13" fill="#fde047"/>
+        <path d="M18,62 L40,36 L60,54 L80,34 L102,62 Z" fill="#94a3b8" opacity="0.5"/>
+        <ellipse cx="60" cy="80" rx="44" ry="18" fill="url(#waterG)"/>
+        <g class="ey-boat-float">
+          <path d="M36,64 L84,64 L76,75 L44,75 Z" fill="#e11d48"/>
+          <path d="M44,75 L76,75 L72,79 L48,79 Z" fill="#881337"/>
+          <path d="M58,64 V42 L77,59 H58 Z" fill="#ffffff"/>
+          <path d="M56,64 V48 L43,60 H56 Z" fill="#f1f5f9"/>
+        </g>
+        <path class="ey-water-flow" d="M26,80 C38,76 50,84 62,80 C74,76 86,84 94,80" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="ey-water-flow-2" d="M34,89 C46,85 58,93 70,89 C78,86 84,89 88,89" stroke="#bae6fd" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div class="ey-rj-title">Lakes</div>
+      <div class="ey-rj-sub">Pichola &amp; Nakki</div>
+      <span class="ey-rj-count" data-ey-theme-count="lakes">Explore</span>
+    </a>
+  </div>
+
+  <script>
+    (function initRajasthanThemeLinks() {
+      const cards = Array.from(document.querySelectorAll("#ey-rj-theme-grid [data-ey-theme]"));
+      if (!cards.length) return;
+
+      const getPackages = () => {
+        const src = (typeof state !== "undefined" && state && state.packages) || window.__EY_PACKAGES__ || {};
+        return (Array.isArray(src) ? src : Object.values(src)).filter(
+          (p) => p && typeof p === "object" && !p.isPrivateCustomCopy && p.status !== "draft" && p.status !== "archived"
+        );
+      };
+
+      const packageMatches = (pkg, keywords) => {
+        const hay = [
+          pkg.title, pkg.name, pkg.packageName, pkg.destination, pkg.destinationName,
+          pkg.tripType, pkg.category, pkg.overview, pkg.description,
+          Array.isArray(pkg.tags) ? pkg.tags.join(" ") : pkg.tags,
+          Array.isArray(pkg.highlights) ? pkg.highlights.join(" ") : pkg.highlights,
+          Array.isArray(pkg.citiesCovered)
+            ? pkg.citiesCovered.map((c) => (c && typeof c === "object" ? `${c.city || ""} ${c.name || ""}` : c)).join(" ")
+            : pkg.citiesCovered
+        ].filter(Boolean).join(" ").toLowerCase();
+        return keywords.some((kw) => hay.includes(kw));
+      };
+
+      const refreshCounts = () => {
+        const pkgs = getPackages();
+        const activeTheme = String((typeof state !== "undefined" && state?.filters?.theme) || "").toLowerCase();
+        cards.forEach((card) => {
+          const theme = card.dataset.eyTheme;
+          const kws = String(card.dataset.keywords || "").split(",").map((s) => s.trim()).filter(Boolean);
+          const count = pkgs.filter((p) => packageMatches(p, kws)).length;
+          const badge = card.querySelector(`[data-ey-theme-count="${theme}"]`);
+          if (badge) badge.textContent = pkgs.length ? `${count} ${count === 1 ? "Pkg" : "Pkgs"}` : "Explore";
+          card.classList.toggle("is-active", activeTheme === theme);
+        });
+      };
+
+      cards.forEach((card) => {
+        card.addEventListener("click", (e) => {
+          const theme = card.dataset.eyTheme;
+          const label = card.querySelector(".ey-rj-title")?.textContent?.trim() || theme;
+          if (typeof window.eyFilterByRajasthanTheme === "function") {
+            e.preventDefault();
+            window.eyFilterByRajasthanTheme(theme);
+            return;
+          }
+          if (typeof state !== "undefined" && state) {
+            const cur = String(state.filters?.theme || "").toLowerCase();
+            const next = cur === theme ? "" : theme;
+            state.filters = { ...(state.filters || {}), theme: next, search: next ? label : "", q: next ? label : "" };
+            state.searchQuery = next ? label : "";
+            const hash = next ? `#/explore?q=${encodeURIComponent(label)}&theme=${encodeURIComponent(next)}` : "#/explore";
+            if (typeof window.eyNavigate === "function") { e.preventDefault(); window.eyNavigate(hash); }
+            else if (typeof renderApp === "function") { e.preventDefault(); window.location.hash = hash; renderApp(); }
+          }
+          refreshCounts();
+        });
+      });
+
+      refreshCounts();
+      window.addEventListener("hashchange", refreshCounts);
+      setTimeout(refreshCounts, 800);
+    })();
+  </script>
+</section>
+
+ 
 
   <section class="mobile-app-closing-brand" aria-label="EnYo Trips App Signature">
     <div class="mobile-closing-headline">
@@ -4800,75 +5126,99 @@ function selectTripTypeAndShowAvailable(tripTypeValue) {
 const CATEGORY_BANNERS = {
   "Honeymoon": {
     image: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Udaipur & Kashmir Romantic Escapes",
-    title: "Royal & Valley Honeymoon Getaways",
-    subtitle: "Lake Pichola sunsets in Udaipur and serene Dal Lake shikara evenings in Kashmir crafted for two."
+    photoPage: "https://unsplash.com/photos/city-palace-on-lake-pichola-udaipur-t2x2R0ZpXpw",
+    alt: "Udaipur City Palace on Lake Pichola at sunset for Rajasthan honeymoon packages",
+    eyebrow: "Udaipur Lake Pichola Honeymoon Escapes",
+    title: "Lake Pichola & Palace Honeymoon Getaways",
+    subtitle: "Sunset boat rides past Udaipur City Palace, heritage havelis, and romantic desert evenings across Rajasthan."
   },
   "Group Trip": {
     image: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Fixed Departures Across India",
-    title: "Social Group Expeditions",
-    subtitle: "Join fellow travellers on curated group departures across Delhi, Rajasthan, and Himachal with guaranteed seats."
+    photoPage: "https://unsplash.com/photos/a-view-of-a-river-running-through-a-city-P0U-bSauex4",
+    alt: "Chittorgarh Fort and Rajasthan heritage group tour departures",
+    eyebrow: "Fixed Departures Across Rajasthan",
+    title: "Chittorgarh Fort & Heritage Group Expeditions",
+    subtitle: "Join curated group tours covering Chittorgarh Fort, Jaipur, Udaipur, and Jodhpur with guaranteed departures."
   },
   "Family Trip": {
     image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Kerala Backwaters, Jaipur & Hill Comfort",
-    title: "Memorable Indian Family Holidays",
-    subtitle: "Houseboat cruises in Kerala, heritage forts in Jaipur, and comfortable transfers for every generation."
+    photoPage: "https://unsplash.com/photos/amber-fort-on-hillside-in-jaipur-MFYYYyEgeHw",
+    alt: "Amer Fort Jaipur hillside view for Rajasthan family holidays",
+    eyebrow: "Amer Fort, Jaipur & Udaipur Comfort",
+    title: "Amer Fort & Jaipur Family Holidays",
+    subtitle: "Easy fort sightseeing at Amer Fort, City Palace walks, and comfortable transfers for families in Rajasthan."
   },
   "Adventure Trip": {
     image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Manali, Kasol & Uttarakhand Trails",
-    title: "Himalayan & Desert Adventure Expeditions",
-    subtitle: "High-altitude passes in Manali, Parvati valley trails in Kasol, mountain treks in Uttarakhand, and Thar dunes in Jaisalmer."
+    photoPage: "https://unsplash.com/photos/mehrangarh-fort-at-night-in-jodhpur-mdcv0Ws95a4",
+    alt: "Mehrangarh Fort Jodhpur and Thar desert adventure expeditions",
+    eyebrow: "Mehrangarh Fort & Thar Desert Trails",
+    title: "Mehrangarh Fort & Desert Adventure Expeditions",
+    subtitle: "Ridge walks around Mehrangarh Fort in Jodhpur, dune excursions in Jaisalmer, and rugged Aravalli trails."
   },
   "Luxury Trip": {
     image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Jaipur Palaces, Udaipur & Kerala Resorts",
-    title: "Royal & Luxury Signature Journeys",
-    subtitle: "Handpicked havelis and palaces in Rajasthan, private suites in Kashmir, and luxury retreats in Kerala."
+    photoPage: "https://unsplash.com/photos/a-very-tall-building-with-many-windows-and-arches-CVUAJlOhzpM",
+    alt: "Hawa Mahal Jaipur pink sandstone facade for luxury Rajasthan tours",
+    eyebrow: "Hawa Mahal, Jaipur & Udaipur Palaces",
+    title: "Jaipur Palace & Luxury Signature Journeys",
+    subtitle: "Royal suites near Hawa Mahal, private heritage guides, and curated dining across Jaipur and Udaipur."
   },
   "Solo Trip": {
     image: "https://images.unsplash.com/photo-1581791534721-e599df4417f7?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Kasol, Uttarakhand & Delhi Explorations",
-    title: "Safe & Soulful Solo Escapes",
-    subtitle: "Scenic cafes in Kasol, peaceful Himalayan towns in Uttarakhand, and vibrant heritage trails in Delhi."
+    photoPage: "https://unsplash.com/photos/a-body-of-water-with-buildings-along-it-WlM-gMrLlTg",
+    alt: "Pushkar Lake ghats and temples for solo travel in Rajasthan",
+    eyebrow: "Pushkar Lake & Old City Trails",
+    title: "Pushkar Lake & Heritage Solo Escapes",
+    subtitle: "Morning ghat walks around Pushkar Lake, bazaar photography, and safe stays across Rajasthan."
   },
   "Couple Trip": {
     image: "https://images.unsplash.com/photo-1590050782157-1c23cd3d159a?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Udaipur, Mount Abu & Kashmir Retreats",
-    title: "Scenic Couple Holidays in India",
-    subtitle: "Lakeside views in Udaipur, misty hill air in Mount Abu, and snow-kissed valleys in Kashmir."
+    photoPage: "https://unsplash.com/photos/a-small-lake-surrounded-by-mountains-in-the-middle-of-a-town-5O543cb5vwc",
+    alt: "Nakki Lake Mount Abu surrounded by hills for couple trips",
+    eyebrow: "Mount Abu Nakki Lake & Udaipur",
+    title: "Nakki Lake & Hill-Station Couple Retreats",
+    subtitle: "Cool Aravalli breezes at Nakki Lake in Mount Abu paired with lakeside evenings in Udaipur."
   },
   "Friends Trip": {
     image: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Manali, Kasol & Jaisalmer Squad Trips",
-    title: "Friends & Squad Getaways",
-    subtitle: "Bonfires and pine trails in Manali and Kasol, desert camps in Jaisalmer, and lively road trips."
+    photoPage: "https://unsplash.com/photos/intricate-sandstone-architecture-of-mehrangarh-fort-jodhpur-fBSdp2cr-lU",
+    alt: "Mehrangarh Fort sandstone courtyards in Jodhpur for friends road trips",
+    eyebrow: "Jodhpur, Jaisalmer & Jaipur Squad Trips",
+    title: "Jodhpur Fort & Desert Friends Getaways",
+    subtitle: "Blue City lanes below Mehrangarh Fort, desert camp nights, and lively Rajasthan road trips."
   },
   "Duo Trip": {
     image: "https://images.unsplash.com/photo-1612438214708-f428a707dd4e?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Two-Traveller Indian Specials",
-    title: "Curated Duo Journeys",
-    subtitle: "Tailored twin-sharing packages covering Jaipur, Udaipur, Mount Abu, and Kerala with smooth transfers."
+    photoPage: "https://unsplash.com/photos/amber-fort-architecture-in-jaipur-jUYj4tXvCJY",
+    alt: "Amer Fort Jaipur carved sandstone arches for two-traveller tours",
+    eyebrow: "Two-Traveller Rajasthan Specials",
+    title: "Jaipur & Udaipur Curated Duo Journeys",
+    subtitle: "Twin-sharing heritage itineraries across Amer Fort, Hawa Mahal, and Udaipur with private transfers."
   },
   "Weekend Trip": {
     image: "https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Delhi, Jaipur & Mount Abu Quick Breaks",
-    title: "Short Indian Weekend Getaways",
-    subtitle: "Easy Friday-to-Sunday escapes from Delhi to Jaipur, Mount Abu, and nearby Himalayan getaways."
+    photoPage: "https://unsplash.com/photos/hawa-mahal-building-on-a-busy-street-in-jaipur-ekD_a-_0wvw",
+    alt: "Hawa Mahal Jaipur street view for weekend Rajasthan packages",
+    eyebrow: "Jaipur, Pushkar & Mount Abu Breaks",
+    title: "Pink City & Hawa Mahal Weekend Getaways",
+    subtitle: "Quick 2-to-3-day Rajasthan escapes covering Hawa Mahal, bazaars, and nearby forts."
   },
   "Budget Trip": {
     image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Jaisalmer, Delhi & Uttarakhand Value Deals",
-    title: "Smart Value Indian Packages",
-    subtitle: "Budget-friendly trips across Rajasthan, Uttarakhand, Himachal, and Delhi with transparent pricing."
+    photoPage: "https://unsplash.com/photos/stone-archway-of-chittorgarh-fort-dmuRmmC6Z4o",
+    alt: "Chittorgarh Fort stone archway for budget Rajasthan tours",
+    eyebrow: "Chittorgarh, Pushkar & Jaipur Value Deals",
+    title: "Smart Value Rajasthan Fort & City Packages",
+    subtitle: "Budget-friendly itineraries across Chittorgarh Fort, Jaipur, and Jodhpur with transparent inclusions."
   },
   "Corporate Trip": {
     image: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=2000&q=82",
-    eyebrow: "Delhi, Jaipur & Uttarakhand Offsites",
-    title: "Corporate Offsites & Team Retreats",
-    subtitle: "Well-organized team retreats, conference stays, and group travel across Delhi NCR, Rajasthan, and Uttarakhand."
+    photoPage: "https://unsplash.com/photos/amer-fort-on-hillside-in-jaipur-MFYYYyEgeHw",
+    alt: "Jaipur heritage retreat venue near Amer Fort for corporate offsites",
+    eyebrow: "Jaipur & Udaipur Team Retreats",
+    title: "Rajasthan Heritage Offsites & Team Retreats",
+    subtitle: "Resort conferences, leadership offsites, and group logistics in Jaipur, Udaipur, and Kumbhalgarh."
   }
 };
     const MONTHS_LIST = [
@@ -4876,48 +5226,62 @@ const CATEGORY_BANNERS = {
       "July", "August", "September", "October", "November", "December"
     ];
 
-   const HERO_BANNERS = [
+  const HERO_BANNERS = [
   {
     url: "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=2200&q=85",
-    location: "Jaipur & Udaipur, Rajasthan",
-    headline: "Royal Palaces & Lakes of Rajasthan",
-    subtext: "Verified specialists • Transparent pricing • Live departures"
+    photoPage: "https://unsplash.com/photos/city-palace-on-lake-pichola-udaipur-t2x2R0ZpXpw",
+    alt: "Udaipur City Palace and Lake Pichola sunset view for Rajasthan tour packages",
+    location: "Udaipur, Rajasthan",
+    headline: "Lake Pichola & City Palace of Udaipur",
+    subtext: "Verified Rajasthan specialists • Transparent pricing • Live departures"
   },
   {
     url: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=2200&q=85",
-    location: "Manali & Kasol, Himachal Pradesh",
-    headline: "Snow Peaks & Parvati Valley Trails",
-    subtext: "Bespoke mountain escapes crafted for pure comfort"
+    photoPage: "https://unsplash.com/photos/mehrangarh-fort-at-night-in-jodhpur-mdcv0Ws95a4",
+    alt: "Mehrangarh Fort illuminated over Jodhpur blue city in Rajasthan",
+    location: "Jodhpur, Rajasthan",
+    headline: "Mehrangarh Fort & Blue City Trails",
+    subtext: "Hilltop fort views, heritage havelis & curated local departures"
   },
   {
     url: "https://images.unsplash.com/photo-1581791534721-e599df4417f7?auto=format&fit=crop&w=2200&q=85",
-    location: "Srinagar & Gulmarg, Kashmir",
-    headline: "Dal Lake Shikaras & Alpine Valleys",
-    subtext: "Soulful valley retreats with curated local experiences"
+    photoPage: "https://unsplash.com/photos/a-body-of-water-with-buildings-along-it-WlM-gMrLlTg",
+    alt: "Pushkar Lake ghats and temples in Ajmer district Rajasthan",
+    location: "Pushkar, Rajasthan",
+    headline: "Pushkar Lake Ghats & Sacred Temples",
+    subtext: "Peaceful lakeside stays, temple circuits & flexible booking protection"
   },
   {
     url: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=2200&q=85",
-    location: "Alleppey & Munnar, Kerala",
-    headline: "Emerald Backwaters & Tea Hills",
-    subtext: "Trusted houseboat & resort stays with flexible booking protection"
+    photoPage: "https://unsplash.com/photos/amber-fort-on-hillside-in-jaipur-MFYYYyEgeHw",
+    alt: "Amer Fort Jaipur perched on Aravalli hills for Rajasthan holidays",
+    location: "Amer & Jaipur, Rajasthan",
+    headline: "Amer Fort & Royal Jaipur Heritage",
+    subtext: "Trusted palace tours, fort walks & transparent inclusions"
   },
   {
-    url: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2200&q=85",
-    location: "Rishikesh & Mussoorie, Uttarakhand",
-    headline: "Sacred Rivers & Himalayan Ridges",
-    subtext: "Authentic mountain & river journeys led by destination experts"
+    url: "https://images.unsplash.com/photo-1590050782157-1c23cd3d159a?auto=format&fit=crop&w=2200&q=85",
+    photoPage: "https://unsplash.com/photos/a-small-lake-surrounded-by-mountains-in-the-middle-of-a-town-5O543cb5vwc",
+    alt: "Nakki Lake Mount Abu surrounded by Aravalli hills in Rajasthan",
+    location: "Mount Abu, Rajasthan",
+    headline: "Nakki Lake & Aravalli Hill Retreats",
+    subtext: "Cool mountain air, Guru Shikhar trips & guided Rajasthan escapes"
   },
   {
     url: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=2200&q=85",
-    location: "Jaisalmer & Mount Abu, Rajasthan",
-    headline: "Golden Thar Dunes & Aravalli Hills",
-    subtext: "Vetted local operators & 24/7 on-trip assistance"
+    photoPage: "https://unsplash.com/photos/intricate-sandstone-architecture-of-mehrangarh-fort-jodhpur-fBSdp2cr-lU",
+    alt: "Jaisalmer Fort and Thar Desert sandstone architecture in Rajasthan",
+    location: "Jaisalmer, Rajasthan",
+    headline: "Sonar Quila, Sam Dunes & Desert Camps",
+    subtext: "Vetted desert operators, sunset safaris & 24/7 on-trip assistance"
   },
   {
-    url: "https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=2200&q=85",
-    location: "New Delhi & Old Delhi, Delhi",
-    headline: "Timeless Heritage & Capital Getaways",
-    subtext: "Tailor-made city & nearby escapes with clear inclusions"
+    url: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=2200&q=85",
+    photoPage: "https://unsplash.com/photos/stone-archway-of-chittorgarh-fort-dmuRmmC6Z4o",
+    alt: "Chittorgarh Fort gateways and heritage monuments in Rajasthan",
+    location: "Chittorgarh, Rajasthan",
+    headline: "Chittorgarh Fort & Mewar Chronicles",
+    subtext: "Tailor-made fort circuits across Chittorgarh, Udaipur & Kumbhalgarh"
   }
 ];
     /* ----------------------------------------------------------------------
@@ -7929,93 +8293,394 @@ window.eySubmitCustomizeForm = async function (event) {
     /* ----------------------------------------------------------------------
        10. SMART CART "CONTINUE YOUR BOOKING" FLOATING CARD & UPCOMING REMINDER
        ---------------------------------------------------------------------- */
-   function renderSmartCartContinueCard() {
-      if (!state.smartCart || state.smartCartDismissed) return "";
-      const cart = state.smartCart;
-      const pkg = state.packages?.[cart.packageId] || {};
-      const title = pkg.title || cart.packageTitle || "Curated Holiday Package";
-      const destination = pkg.destination || cart.destination || "";
-      const img = optimizeCloudinaryUrl(pkg.coverImage || cart.coverImage || HERO_BANNERS[0].url, 320);
-      const adultsCount = Math.max(1, Number(cart.adults || 2));
-      const childrenCount = Math.max(0, Number(cart.children || 0));
-      const travellersText = `${adultsCount} Adult${adultsCount > 1 ? "s" : ""}${childrenCount > 0 ? ` • ${childrenCount} Child${childrenCount > 1 ? "ren" : ""}` : ""}`;
+  function _eyGetSmartCartUserKey() {
+  const uid = state.user?.uid || state.user?.id || "";
+  if (uid) return `ey_smart_cart_v2_uid_${uid}`;
+  const email = String(state.user?.email || "").trim().toLowerCase();
+  if (email) return `ey_smart_cart_v2_email_${email}`;
+  return "";
+}
 
-      return `
-        <section style="padding:14px 0 4px;" aria-label="Resume Booking">
-          <div class="container">
-            <div class="smart-cart-floating-card" style="padding:14px; border-radius:24px; background:linear-gradient(135deg, #fff1f2 0%, #ffffff 68%); border:1.5px solid var(--brand-primary-border); box-shadow:var(--shadow-md);">
-              <!-- Top Status Pill Row -->
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-                <div style="display:inline-flex; align-items:center; gap:6px; min-width:0;">
-                  <span style="display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:9999px; background:var(--brand-gradient); color:#ffffff; font-size:10.5px; font-weight:800; letter-spacing:0.02em; text-transform:uppercase; box-shadow:0 3px 8px rgba(225,29,72,0.28);">
-                    ${eyIcon("sparkle", "ey-svg-icon-sm", "#ffffff")}
-                    <span>Pick Up Where You Left Off</span>
-                  </span>
-                  ${destination ? `<span style="font-size:11.5px; font-weight:700; color:var(--brand-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">• ${esc(destination)}</span>` : ""}
-                </div>
-                <button type="button" onclick="window.eyDismissSmartCart()" class="smart-cart-close-btn" aria-label="Dismiss reminder" title="Dismiss" style="width:28px; height:28px; font-size:15px;">
-                  ×
-                </button>
+function _eyGetSmartCartDismissKey() {
+  const base = _eyGetSmartCartUserKey();
+  return base ? `${base}_dismissed` : "";
+}
+
+function _eyLoadUserSmartCart() {
+  const key = _eyGetSmartCartUserKey();
+  if (!key) return null;
+
+  const activeUid = state.user?.uid || state.user?.id || "";
+  const activeEmail = String(state.user?.email || "").trim().toLowerCase();
+
+  if (state.smartCart && typeof state.smartCart === "object") {
+    const cartUid = state.smartCart.userId || state.smartCart.uid || "";
+    const cartEmail = String(state.smartCart.userEmail || state.smartCart.email || "").trim().toLowerCase();
+    const matchesUser =
+      (activeUid && cartUid && String(cartUid) === String(activeUid)) ||
+      (activeEmail && cartEmail && cartEmail === activeEmail) ||
+      (!cartUid && !cartEmail);
+
+    if (matchesUser) {
+      const normalized = {
+        ...state.smartCart,
+        userId: activeUid || cartUid,
+        userEmail: activeEmail || cartEmail,
+        updatedAt: Number(state.smartCart.updatedAt || Date.now())
+      };
+      try {
+        localStorage.setItem(key, JSON.stringify(normalized));
+      } catch (e) {}
+      return normalized;
+    }
+  }
+
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || !parsed.packageId) return null;
+    if (parsed.userId && activeUid && String(parsed.userId) !== String(activeUid)) return null;
+    if (parsed.userEmail && activeEmail && String(parsed.userEmail).toLowerCase() !== activeEmail) return null;
+    return parsed;
+  } catch (e) {
+    return null;
+  }
+}
+
+window.eySaveUserSmartCart = function (cartData = {}) {
+  const key = _eyGetSmartCartUserKey();
+  if (!key || !cartData || !cartData.packageId) return null;
+
+  const payload = {
+    packageId: String(cartData.packageId || ""),
+    packageTitle: String(cartData.packageTitle || ""),
+    destination: String(cartData.destination || ""),
+    coverImage: String(cartData.coverImage || ""),
+    departureDate: String(cartData.departureDate || ""),
+    adults: Math.max(1, Number(cartData.adults || 2)),
+    children: Math.max(0, Number(cartData.children || 0)),
+    selectedOption: String(cartData.selectedOption || "Standard Package"),
+    estimatedPrice: Number(cartData.estimatedPrice || 0),
+    currency: String(cartData.currency || "INR"),
+    userId: state.user?.uid || state.user?.id || "",
+    userEmail: String(state.user?.email || "").trim().toLowerCase(),
+    updatedAt: Date.now()
+  };
+
+  state.smartCart = payload;
+  state.smartCartDismissed = false;
+  try {
+    localStorage.setItem(key, JSON.stringify(payload));
+    const dismissKey = _eyGetSmartCartDismissKey();
+    if (dismissKey) sessionStorage.removeItem(dismissKey);
+  } catch (e) {}
+  if (typeof scheduleRender === "function") {
+    scheduleRender({ immediate: true, force: true });
+  }
+  return payload;
+};
+
+function renderSmartCartContinueCard() {
+  if (!state.user) return "";
+
+  const dismissKey = _eyGetSmartCartDismissKey();
+  if (state.smartCartDismissed) return "";
+  try {
+    if (dismissKey && sessionStorage.getItem(dismissKey) === "1") return "";
+  } catch (e) {}
+
+  const cart = _eyLoadUserSmartCart();
+  if (!cart || !cart.packageId) return "";
+
+  const pkg = state.packages?.[cart.packageId] || {};
+  const title = pkg.title || cart.packageTitle || "Curated Holiday Package";
+  const destination = pkg.destination || cart.destination || "";
+  const img = optimizeCloudinaryUrl(pkg.coverImage || cart.coverImage || HERO_BANNERS[0].url, 480);
+  const adultsCount = Math.max(1, Number(cart.adults || 2));
+  const childrenCount = Math.max(0, Number(cart.children || 0));
+  const travellersText = `${adultsCount} Adult${adultsCount > 1 ? "s" : ""}${childrenCount > 0 ? ` • ${childrenCount} Child${childrenCount > 1 ? "ren" : ""}` : ""}`;
+  const selectedOpt = cart.selectedOption || "Standard Package";
+  const userName = (state.user.displayName || state.userProfile?.fullName || state.user.email?.split("@")[0] || "Traveller").split(" ")[0];
+  const savedPrice = Number(cart.estimatedPrice || pkg.finalPrice || pkg.price || 0);
+  const formattedPrice = savedPrice > 0 && typeof formatCurrency === "function"
+    ? formatCurrency(savedPrice, cart.currency || pkg.currency || "INR")
+    : "";
+
+  return `
+    <section id="home-smart-cart-section" style="padding:16px 0 6px;" aria-label="Resume Booking">
+      <div class="container">
+        <style>
+          .ey-sc-card {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) auto;
+            gap: 18px;
+            align-items: center;
+            padding: 18px 20px;
+            border-radius: 22px;
+            border: 1.5px solid var(--brand-primary-border, rgba(225, 29, 72, 0.28));
+            background:
+              radial-gradient(circle at top right, rgba(244, 63, 94, 0.12), transparent 45%),
+              linear-gradient(135deg, #fff1f2 0%, #ffffff 65%);
+            box-shadow: 0 14px 32px -16px rgba(15, 23, 42, 0.18);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+          }
+          .ey-sc-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(225, 29, 72, 0.5);
+            box-shadow: 0 18px 38px -16px rgba(15, 23, 42, 0.24);
+          }
+          .ey-sc-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            border: 1px solid rgba(15, 23, 42, 0.1);
+            background: #ffffff;
+            color: var(--text-secondary, #475569);
+            font-size: 16px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease;
+          }
+          .ey-sc-close:hover {
+            background: #fee2e2;
+            color: #be123c;
+          }
+          .ey-sc-main {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            cursor: pointer;
+          }
+          .ey-sc-thumb {
+            width: 84px;
+            height: 84px;
+            border-radius: 16px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            background: var(--bg-subtle, #f1f5f9);
+          }
+          .ey-sc-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+          }
+          .ey-sc-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--brand-gradient, linear-gradient(135deg, #e11d48, #ec4899));
+            color: #ffffff;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+          }
+          .ey-sc-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-primary, #0f172a);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+          .ey-sc-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary, #475569);
+          }
+          .ey-sc-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            color: var(--text-primary, #0f172a);
+          }
+          .ey-sc-side {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding-left: 18px;
+            padding-right: 26px;
+            border-left: 1px dashed rgba(225, 29, 72, 0.3);
+            flex-shrink: 0;
+          }
+          .ey-sc-price-label {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary, #64748b);
+          }
+          .ey-sc-price-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--brand-primary, #e11d48);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+          }
+          .ey-sc-trust {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #059669;
+            margin-top: 3px;
+          }
+          @media (max-width: 820px) {
+            .ey-sc-card {
+              grid-template-columns: 1fr;
+              gap: 14px;
+              padding: 14px;
+              border-radius: 20px;
+            }
+            .ey-sc-thumb {
+              width: 68px;
+              height: 68px;
+              border-radius: 14px;
+            }
+            .ey-sc-side {
+              justify-content: space-between;
+              padding-left: 0;
+              padding-right: 0;
+              padding-top: 12px;
+              border-left: 0;
+              border-top: 1px dashed rgba(225, 29, 72, 0.3);
+            }
+          }
+          @media (max-width: 480px) {
+            .ey-sc-side {
+              flex-direction: column;
+              align-items: stretch;
+              gap: 10px;
+            }
+            .ey-sc-side .btn {
+              width: 100%;
+              justify-content: center;
+            }
+          }
+        </style>
+
+        <div class="ey-sc-card">
+          <button
+            type="button"
+            class="ey-sc-close"
+            onclick="window.eyDismissSmartCart()"
+            aria-label="Dismiss saved booking"
+            title="Dismiss"
+          >
+            ×
+          </button>
+
+          <div
+            class="ey-sc-main"
+            role="button"
+            tabindex="0"
+            onclick="window.eyResumeSmartCart()"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.eyResumeSmartCart();}"
+          >
+            <img src="${esc(img)}" alt="${esc(title)}" class="ey-sc-thumb" loading="lazy" decoding="async" />
+            <div style="min-width:0; flex:1; padding-right:18px;">
+              <div class="ey-sc-top-row">
+                <span class="ey-sc-pill">
+                  ${eyIcon("sparkle", "ey-svg-icon-sm", "#ffffff")}
+                  <span>${esc(userName)}, Resume Your Trip</span>
+                </span>
+                ${destination ? `<span style="font-size:11.5px; font-weight:700; color:var(--brand-primary);">${esc(destination)}</span>` : ""}
               </div>
-
-              <!-- Ixigo-Style Trip Boarding Pass Card -->
-              <div style="display:flex; align-items:center; gap:12px; background:#ffffff; padding:10px 12px; border-radius:18px; border:1px solid var(--border-light); box-shadow:var(--shadow-xs);">
-                <div style="position:relative; width:62px; height:62px; border-radius:14px; overflow:hidden; flex-shrink:0; background:var(--bg-subtle);">
-                  <img src="${esc(img)}" alt="${esc(title)}" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;" />
-                </div>
-
-                <div style="min-width:0; flex:1;">
-                  <div style="font-size:15px; font-weight:800; color:var(--text-primary); letter-spacing:-0.018em; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                    ${esc(title)}
-                  </div>
-                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:5px; font-size:12px; font-weight:600; color:var(--text-secondary);">
-                    <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:9999px; background:var(--bg-subtle); color:var(--text-primary);">
-                      ${eyIcon("calendar", "ey-svg-icon-sm", "var(--brand-primary)")}
-                      <span>${esc(cart.departureDate || "Flexible Dates")}</span>
-                    </span>
-                    <span style="display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:9999px; background:var(--bg-subtle); color:var(--text-secondary);">
-                      ${eyIcon("user", "ey-svg-icon-sm", "var(--text-secondary)")}
-                      <span>${esc(travellersText)}</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Full-Width Mobile Thumb-Friendly Action Row -->
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:11px;">
-                <div style="font-size:11.5px; font-weight:600; color:var(--text-tertiary); display:inline-flex; align-items:center; gap:4px; min-width:0;">
-                  ${eyIcon("shieldCheck", "ey-svg-icon-sm", "#059669")}
-                  <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Seat &amp; fare session saved</span>
-                </div>
-                <button type="button" onclick="window.eyResumeSmartCart()" class="btn btn-primary btn-sm" style="flex-shrink:0; padding:8px 16px;">
-                  <span>Resume Booking</span>
-                  ${eyIcon("arrowRight", "ey-svg-icon-sm", "#ffffff")}
-                </button>
+              <div class="ey-sc-title">${esc(title)}</div>
+              <div class="ey-sc-meta">
+                <span class="ey-sc-chip">
+                  ${eyIcon("calendar", "ey-svg-icon-sm", "var(--brand-primary)")}
+                  <span>${esc(cart.departureDate || "Flexible Dates")}</span>
+                </span>
+                <span class="ey-sc-chip">
+                  ${eyIcon("user", "ey-svg-icon-sm", "var(--text-secondary)")}
+                  <span>${esc(travellersText)}</span>
+                </span>
+                <span class="ey-sc-chip">${esc(selectedOpt)}</span>
               </div>
             </div>
           </div>
-        </section>
-      `;
-    }
 
-    window.eyResumeSmartCart = function() {
-      if (!state.smartCart) return;
-      redirectToExternalCheckout({
-        packageId: state.smartCart.packageId || "",
-        bookingId: "",
-        mode: "new_booking",
-        departureDate: state.smartCart.departureDate || "",
-        adults: Math.max(1, Number(state.smartCart.adults || 2)),
-        children: Math.max(0, Number(state.smartCart.children || 0)),
-        selectedOption: state.smartCart.selectedOption || "Standard Package"
-      });
-    };
+          <div class="ey-sc-side">
+            <div>
+              ${formattedPrice ? `
+                <div class="ey-sc-price-label">Saved Estimate</div>
+                <div class="ey-sc-price-val">${formattedPrice}</div>
+              ` : `
+                <div class="ey-sc-price-label">Session Status</div>
+              `}
+              <div class="ey-sc-trust">
+                ${eyIcon("shieldCheck", "ey-svg-icon-sm", "#059669")}
+                <span>Saved to your account</span>
+              </div>
+            </div>
 
-    window.eyDismissSmartCart = function() {
-      state.smartCartDismissed = true;
-      scheduleRender({ immediate: true, force: true });
-    };
+            <button
+              type="button"
+              onclick="window.eyResumeSmartCart()"
+              class="btn btn-primary btn-sm"
+              style="padding:10px 18px; white-space:nowrap;"
+            >
+              <span>Resume Booking</span>
+              ${eyIcon("arrowRight", "ey-svg-icon-sm", "#ffffff")}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
 
+window.eyResumeSmartCart = function () {
+  if (!state.user) return;
+  const cart = _eyLoadUserSmartCart();
+  if (!cart || !cart.packageId) return;
+
+  redirectToExternalCheckout({
+    packageId: cart.packageId || "",
+    bookingId: "",
+    mode: "new_booking",
+    departureDate: cart.departureDate || "",
+    adults: Math.max(1, Number(cart.adults || 2)),
+    children: Math.max(0, Number(cart.children || 0)),
+    selectedOption: cart.selectedOption || "Standard Package"
+  });
+};
+
+window.eyDismissSmartCart = function () {
+  state.smartCartDismissed = true;
+  const dismissKey = _eyGetSmartCartDismissKey();
+  try {
+    if (dismissKey) sessionStorage.setItem(dismissKey, "1");
+  } catch (e) {}
+  scheduleRender({ immediate: true, force: true });
+};
     function renderHomepagePaymentReminder() {
       if (!state.user || !Array.isArray(state.bookings) || state.bookings.length === 0) return "";
       const todayIso = new Date().toISOString().split("T")[0];
@@ -8123,28 +8788,48 @@ window.eySubmitCustomizeForm = async function (event) {
   return fromPackages;
 }
 
-window.eySmartHeroSearch = function () {
-  const qEl = document.getElementById("hero-q");
-  const typeEl = document.getElementById("hero-trip-type");
-  const q = (qEl ? qEl.value : "").trim();
-  const tripType = typeEl ? typeEl.value : "all";
+function _eySyncSearchAndNavigate(updates = {}) {
+  const prevGlobal =
+    window.eySearchFilters && typeof window.eySearchFilters === "object"
+      ? window.eySearchFilters
+      : {};
+  const prevState =
+    state.filters && typeof state.filters === "object" ? state.filters : {};
 
-  if (!window.eySearchFilters || typeof window.eySearchFilters !== "object") {
-    window.eySearchFilters = {};
-  }
-  window.eySearchFilters.q = q;
-  window.eySearchFilters.tripType = tripType;
-
-  state.searchQuery = q;
-  state.filters = {
-    ...(state.filters || {}),
-    q,
-    tripType
+  const merged = {
+    search: prevState.search || prevState.q || prevGlobal.q || "",
+    q: prevState.q || prevState.search || prevGlobal.q || "",
+    category: prevState.category || prevState.tripType || prevGlobal.tripType || "all",
+    tripType: prevState.tripType || prevState.category || prevGlobal.tripType || "all",
+    scope: prevState.scope || prevGlobal.scope || "all",
+    budgetRange: prevState.budgetRange || prevGlobal.budgetRange || "all",
+    minPrice: prevState.minPrice ?? prevGlobal.minPrice ?? "",
+    maxPrice: prevState.maxPrice ?? prevGlobal.maxPrice ?? "",
+    sort: prevState.sort || prevGlobal.sort || "newest",
+    ...updates
   };
 
+  if ("q" in updates && !("search" in updates)) merged.search = updates.q;
+  if ("search" in updates && !("q" in updates)) merged.q = updates.search;
+  if ("tripType" in updates && !("category" in updates)) merged.category = updates.tripType;
+  if ("category" in updates && !("tripType" in updates)) merged.tripType = updates.category;
+
+  merged.q = String(merged.q || "").trim();
+  merged.search = merged.q;
+  merged.tripType = String(merged.tripType || "all").trim() || "all";
+  merged.category = merged.tripType;
+  merged.scope = String(merged.scope || "all").trim().toLowerCase() || "all";
+
+  window.eySearchFilters = { ...merged };
+  state.searchQuery = merged.q;
+  state.filters = { ...prevState, ...merged };
+
   const params = new URLSearchParams();
-  if (q) params.set("q", q);
-  if (tripType && tripType !== "all") params.set("type", tripType);
+  if (merged.q) params.set("q", merged.q);
+  if (merged.tripType && merged.tripType !== "all") params.set("type", merged.tripType);
+  if (merged.scope && merged.scope !== "all") params.set("scope", merged.scope);
+  if (merged.budgetRange && merged.budgetRange !== "all") params.set("budget", merged.budgetRange);
+
   const queryStr = params.toString();
   const targetHash = queryStr ? `#/explore?${queryStr}` : "#/explore";
 
@@ -8156,66 +8841,448 @@ window.eySmartHeroSearch = function () {
   } else if (typeof renderApp === "function") {
     renderApp();
   }
+}
+
+window.eySmartHeroSearch = function () {
+  const qEl = document.getElementById("hero-q");
+  const typeEl = document.getElementById("hero-trip-type");
+  const q = (qEl ? qEl.value : "").trim();
+  const tripType = typeEl ? typeEl.value : "all";
+
+  _eySyncSearchAndNavigate({
+    q,
+    search: q,
+    tripType,
+    category: tripType
+  });
 };
 
 window.eyQuickCategory = function (cat) {
-  const cleanCat = String(cat || "").trim();
+  const cleanCat = String(cat || "").trim() || "all";
   const typeEl = document.getElementById("hero-trip-type");
   if (typeEl) {
-    const exists = Array.from(typeEl.options).some((opt) => opt.value === cleanCat);
+    const exists = Array.from(typeEl.options).some(
+      (opt) => opt.value.toLowerCase() === cleanCat.toLowerCase()
+    );
     typeEl.value = exists ? cleanCat : "all";
   }
-  if (!window.eySearchFilters || typeof window.eySearchFilters !== "object") {
-    window.eySearchFilters = {};
-  }
-  window.eySearchFilters.tripType = cleanCat;
-  state.filters = { ...(state.filters || {}), tripType: cleanCat };
 
-  const params = new URLSearchParams();
-  if (cleanCat) params.set("type", cleanCat);
-  const targetHash = `#/explore?${params.toString()}`;
-
-  if (window.location.hash !== targetHash) {
-    window.location.hash = targetHash;
-  }
-  if (typeof window.eyNavigate === "function") {
-    window.eyNavigate(targetHash);
-  } else if (typeof renderApp === "function") {
-    renderApp();
-  }
+  _eySyncSearchAndNavigate({
+    tripType: cleanCat,
+    category: cleanCat
+  });
 };
 
 window.eyQuickScope = function (scope) {
-  const cleanScope = String(scope || "").trim().toLowerCase();
-  if (!window.eySearchFilters || typeof window.eySearchFilters !== "object") {
-    window.eySearchFilters = {};
-  }
-  window.eySearchFilters.scope = cleanScope;
-  state.filters = { ...(state.filters || {}), scope: cleanScope };
-
-  const targetHash = `#/explore?scope=${encodeURIComponent(cleanScope)}`;
-  if (window.location.hash !== targetHash) {
-    window.location.hash = targetHash;
-  }
-  if (typeof window.eyNavigate === "function") {
-    window.eyNavigate(targetHash);
-  } else if (typeof renderApp === "function") {
-    renderApp();
-  }
+  const cleanScope = String(scope || "all").trim().toLowerCase() || "all";
+  _eySyncSearchAndNavigate({
+    scope: cleanScope
+  });
 };
 
 function renderHomeView() {
   const currentSlide = HERO_BANNERS[state.heroIndex] || HERO_BANNERS[0];
-  const pkgList = Object.values(state.packages);
+  const pkgList = Object.values(state.packages || {}).filter(
+    (p) => p && typeof p === "object" && !p.isPrivateCustomCopy && p.status !== "draft" && p.status !== "archived"
+  );
   const destList = getTrendingDestinationsList();
-  const agentList = Object.values(state.agents).filter((a) => isAgencyVerified(a));
-  const sortedCompanyReviews = [...state.companyReviews].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const agentList = Object.values(state.agents || {}).filter((a) => isAgencyVerified(a));
+  const sortedCompanyReviews = [...(state.companyReviews || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   const greetingName = state.user
     ? (state.user.displayName || state.userProfile?.fullName || state.user.email?.split("@")[0] || "Traveller")
     : "";
 
+  state.filters = {
+    search: "",
+    q: "",
+    category: "all",
+    scope: "all",
+    budgetRange: "all",
+    minPrice: "",
+    maxPrice: "",
+    sort: "newest",
+    ...(state.filters || {})
+  };
+  if (state.filters.q && !state.filters.search) state.filters.search = state.filters.q;
+  if (state.filters.search && !state.filters.q) state.filters.q = state.filters.search;
+
+  const norm = (v) =>
+    String(v ?? "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+  const expandKeywords = (rawToken) => {
+    const tok = norm(rawToken).replace(/\btrips?\b/g, "").trim();
+    if (!tok) return [];
+    if (typeof _eyExpandSearchKeywords === "function") return _eyExpandSearchKeywords(tok);
+    const keywordMap = {
+      solo: ["solo", "backpacking", "backpacker", "single", "independent"],
+      couple: ["couple", "couples", "honeymoon", "romantic", "anniversary", "duo"],
+      honeymoon: ["honeymoon", "romantic", "couple", "couples", "private villa"],
+      group: ["group", "groups", "friends", "squad", "gang", "fixed departure"],
+      family: ["family", "families", "kids", "kid", "parents", "senior"],
+      friends: ["friends", "friend", "gang", "squad", "group", "buddies"],
+      duo: ["duo", "two traveller", "twin", "couple", "couples"],
+      adventure: ["adventure", "trek", "trekking", "camping", "camp", "rafting", "hiking"],
+      weekend: ["weekend", "getaway", "short break", "2d", "3d"],
+      luxury: ["luxury", "luxurious", "premium", "5 star", "5-star", "boutique", "villa", "palace"],
+      budget: ["budget", "value", "economical", "cheap", "pocket"],
+      corporate: ["corporate", "office", "offsites", "team", "mice", "retreat"],
+      pilgrimage: ["pilgrimage", "spiritual", "temple", "yatra", "devotional", "darshan"],
+      beach: ["beach", "beaches", "island", "coastal", "resort"],
+      hill: ["hill", "hills", "mountain", "mountains", "valley", "snow"],
+      rajasthan: ["rajasthan", "jaipur", "udaipur", "jodhpur", "jaisalmer", "pushkar", "fort", "palace"]
+    };
+    const out = new Set([tok]);
+    Object.entries(keywordMap).forEach(([root, syns]) => {
+      if (tok === root || syns.includes(tok) || tok.includes(root)) {
+        out.add(root);
+        syns.forEach((s) => out.add(s));
+      }
+    });
+    return [...out];
+  };
+
+  const getPrice = (pkg) => {
+    const pr = typeof getPackageEffectivePricing === "function" ? getPackageEffectivePricing(pkg) : null;
+    const raw = (pr && pr.finalPrice != null ? pr.finalPrice : null) ?? pkg.price ?? pkg.startingPrice ?? 0;
+    const cleaned = typeof raw === "string" ? raw.replace(/[^0-9.]/g, "") : raw;
+    return Number(cleaned) || 0;
+  };
+
+  const getCitiesText = (pkg) => {
+    const arr = Array.isArray(pkg.citiesCovered)
+      ? pkg.citiesCovered
+      : (Array.isArray(pkg.cities) ? pkg.cities : []);
+    if (arr.length > 0) {
+      return arr
+        .map((c) => (c && typeof c === "object" ? [c.city, c.name, c.title].filter(Boolean).join(" ") : String(c ?? "")))
+        .join(" ");
+    }
+    return String(pkg.citiesCovered || pkg.city || pkg.pickupCity || pkg.departureCity || pkg.location || "");
+  };
+
+  const scoreMatch = (pkg, rawQ) => {
+    const q = norm(rawQ);
+    if (!q) return 0;
+    const stopWords = new Set(["trip", "trips", "package", "packages", "tour", "tours", "for", "in", "to", "with", "and", "of", "the", "a"]);
+    const rawTokens = q.split(" ").filter(Boolean);
+    const filteredTokens = rawTokens.filter((t) => !stopWords.has(t));
+    const tokens = filteredTokens.length > 0 ? filteredTokens : rawTokens;
+
+    const title = norm(pkg.title || pkg.name || pkg.packageName);
+    const dest = norm(pkg.destination || pkg.destinationName);
+    const city = norm(getCitiesText(pkg));
+    const country = norm(`${pkg.country || ""} ${pkg.state || ""} ${pkg.region || ""} ${pkg.scope || ""}`);
+    const tagsText = norm(Array.isArray(pkg.tags) ? pkg.tags.join(" ") : (pkg.tags || ""));
+    const highlightsText = norm(Array.isArray(pkg.highlights) ? pkg.highlights.join(" ") : (pkg.highlights || ""));
+    const extra = norm(`${pkg.overview || ""} ${pkg.description || ""} ${highlightsText} ${tagsText} ${pkg.hotelInfo || ""} ${pkg.transportation || ""} ${pkg.mealsInfo || ""}`);
+
+    let score = 0;
+    if (title === q) score += 1000;
+    else if (title.startsWith(q)) score += 750;
+    else if (title.includes(q)) score += 550;
+    if (dest === q) score += 600;
+    else if (dest.includes(q)) score += 350;
+    if (city.includes(q)) score += 300;
+    if (country.includes(q)) score += 200;
+    if (extra.includes(q)) score += 100;
+
+    let matchedTokenCount = 0;
+    for (const tok of tokens) {
+      const variants = expandKeywords(tok);
+      let tokMatched = false;
+      for (const v of variants) {
+        if (!v) continue;
+        if (title.includes(v)) { score += v === tok ? 120 : 80; tokMatched = true; }
+        if (dest.includes(v)) { score += v === tok ? 95 : 65; tokMatched = true; }
+        if (city.includes(v)) { score += v === tok ? 85 : 60; tokMatched = true; }
+        if (country.includes(v)) { score += v === tok ? 60 : 40; tokMatched = true; }
+        if (extra.includes(v)) { score += v === tok ? 30 : 20; tokMatched = true; }
+        if (tokMatched) break;
+      }
+      if (tokMatched) matchedTokenCount += 1;
+    }
+    if (tokens.length > 0 && matchedTokenCount < tokens.length) return 0;
+    if (tokens.length > 1 && matchedTokenCount === tokens.length) score += 250;
+    return score;
+  };
+
+  const budgetChips = [
+    {
+      key: "all",
+      label: "All Budgets",
+      sub: "Any price",
+      grad: "linear-gradient(135deg,#ec4899,#8b5cf6)",
+      bg: "#fdf2f8",
+      border: "#f472b6",
+      text: "#9d174d",
+      svg: `<svg viewBox="0 0 36 36" width="22" height="22" fill="none"><circle cx="18" cy="18" r="15" fill="#fdf2f8" stroke="#ec4899" stroke-width="2"/><path d="M12 18h12M18 12v12" stroke="#db2777" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="18" r="3" fill="#8b5cf6"/></svg>`
+    },
+    {
+      key: "under-25k",
+      label: "Under ₹25K",
+      sub: "Pocket Saver",
+      grad: "linear-gradient(135deg,#10b981,#06b6d4)",
+      bg: "#ecfdf5",
+      border: "#34d399",
+      text: "#065f46",
+      svg: `<svg viewBox="0 0 36 36" width="22" height="22" fill="none"><rect x="6" y="10" width="24" height="17" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="2"/><path d="M6 16h24" stroke="#0d9488" stroke-width="2"/><circle cx="24" cy="21.5" r="2.2" fill="#059669"/><path d="M11 10l6-4 6 4" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+    },
+    {
+      key: "25k-50k",
+      label: "₹25K–₹50K",
+      sub: "Smart Value",
+      grad: "linear-gradient(135deg,#3b82f6,#6366f1)",
+      bg: "#eff6ff",
+      border: "#60a5fa",
+      text: "#1e40af",
+      svg: `<svg viewBox="0 0 36 36" width="22" height="22" fill="none"><path d="M8 25l6-7 5 4 9-11" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="11" r="3.5" fill="#6366f1"/><rect x="6" y="6" width="24" height="24" rx="7" stroke="#93c5fd" stroke-width="1.5"/></svg>`
+    },
+    {
+      key: "50k-100k",
+      label: "₹50K–₹1L",
+      sub: "Premium Escapes",
+      grad: "linear-gradient(135deg,#f59e0b,#f97316)",
+      bg: "#fffbeb",
+      border: "#fbbf24",
+      text: "#92400e",
+      svg: `<svg viewBox="0 0 36 36" width="22" height="22" fill="none"><path d="M18 6l3.4 7.1 7.6 1-5.5 5.4 1.4 7.6L18 23.4l-6.9 3.7 1.4-7.6L7 14.1l7.6-1L18 6z" fill="#fde68a" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/></svg>`
+    },
+    {
+      key: "above-100k",
+      label: "₹1L+ Luxury",
+      sub: "Royal & Palace",
+      grad: "linear-gradient(135deg,#a855f7,#ec4899)",
+      bg: "#faf5ff",
+      border: "#c084fc",
+      text: "#6b21a8",
+      svg: `<svg viewBox="0 0 36 36" width="22" height="22" fill="none"><path d="M6 26l2-14 7 6 3-9 3 9 7-6 2 14H6z" fill="#e9d5ff" stroke="#9333ea" stroke-width="2" stroke-linejoin="round"/><rect x="7" y="27" width="22" height="3" rx="1.5" fill="#ec4899"/></svg>`
+    }
+  ];
+
+  const getFilteredPackages = () => {
+    const f = state.filters;
+    const qVal = norm(f.search || f.q);
+    const catVal = norm(f.category || "all");
+    const scopeVal = norm(f.scope || "all");
+    const bRange = String(f.budgetRange || "all");
+    const minP = f.minPrice !== "" && f.minPrice != null && !Number.isNaN(Number(f.minPrice)) ? Number(f.minPrice) : null;
+    const maxP = f.maxPrice !== "" && f.maxPrice != null && !Number.isNaN(Number(f.maxPrice)) ? Number(f.maxPrice) : null;
+
+    const scored = [];
+    for (const pkg of pkgList) {
+      let relevance = 0;
+      if (qVal) {
+        relevance = scoreMatch(pkg, qVal);
+        if (relevance <= 0) continue;
+      }
+      if (catVal && catVal !== "all") {
+        const pkgCat = norm(`${pkg.tripType || ""} ${pkg.category || ""} ${Array.isArray(pkg.tags) ? pkg.tags.join(" ") : (pkg.tags || "")} ${pkg.title || ""}`);
+        const catSyns = expandKeywords(catVal);
+        if (!catSyns.some((syn) => syn && pkgCat.includes(syn))) continue;
+      }
+      if (scopeVal && scopeVal !== "all") {
+        const pkgScope = norm(`${pkg.scope || ""} ${pkg.country || ""} ${pkg.region || ""}`);
+        if (scopeVal === "domestic") {
+          const isDom = pkgScope.includes("domestic") || pkgScope.includes("india") || (!pkgScope.includes("international") && !pkgScope);
+          if (!isDom) continue;
+        } else if (scopeVal === "international") {
+          const isIntl = pkgScope.includes("international") || (pkgScope && !pkgScope.includes("india") && !pkgScope.includes("domestic"));
+          if (!isIntl) continue;
+        } else if (!pkgScope.includes(scopeVal)) {
+          continue;
+        }
+      }
+      const price = getPrice(pkg);
+      if (minP !== null && price < minP) continue;
+      if (maxP !== null && price > maxP) continue;
+      if (bRange !== "all") {
+        if (bRange === "under-25k" && price >= 25000) continue;
+        if (bRange === "25k-50k" && (price < 25000 || price > 50000)) continue;
+        if (bRange === "50k-100k" && (price <= 50000 || price > 100000)) continue;
+        if (bRange === "above-100k" && price <= 100000) continue;
+      }
+      scored.push({ pkg, relevance });
+    }
+    scored.sort((a, b) => {
+      if (qVal && b.relevance !== a.relevance) return b.relevance - a.relevance;
+      if (f.sort === "price-asc") return getPrice(a.pkg) - getPrice(b.pkg);
+      if (f.sort === "price-desc") return getPrice(b.pkg) - getPrice(a.pkg);
+      return (b.pkg.createdAt || 0) - (a.pkg.createdAt || 0);
+    });
+    return scored.map((m) => m.pkg);
+  };
+
+  const renderChipsBar = (count) => {
+    const f = state.filters;
+    const bRange = String(f.budgetRange || "all");
+    const qVal = norm(f.search || f.q);
+    const catVal = String(f.category || "all");
+    const scopeVal = String(f.scope || "all");
+    const minP = f.minPrice !== "" && f.minPrice != null ? Number(f.minPrice) : null;
+    const maxP = f.maxPrice !== "" && f.maxPrice != null ? Number(f.maxPrice) : null;
+
+    return `
+      <div class="ey-ixigo-chips-bar" role="region" aria-label="Active Search and Budget Filters">
+        ${budgetChips.map((chip) => {
+          const isActive = bRange === chip.key;
+          const countText = isActive ? ` (${count})` : "";
+          return `
+            <button type="button" class="ey-ixigo-chip ${isActive ? "is-active" : ""}"
+              style="--chip-grad:${chip.grad};--chip-bg:${chip.bg};--chip-border:${chip.border};--chip-text:${chip.text};"
+              onclick="window.__eyHomeSetFilter('budgetRange', '${chip.key}')" aria-pressed="${isActive}">
+              <span class="ey-ixigo-chip-icon">${chip.svg}</span>
+              <span class="ey-ixigo-chip-copy">
+                <span class="ey-ixigo-chip-title">${esc(chip.label)}${countText}</span>
+                <span class="ey-ixigo-chip-sub">${esc(chip.sub)}</span>
+              </span>
+              <span class="ey-ixigo-chip-check" aria-hidden="true">✓</span>
+            </button>
+          `;
+        }).join("")}
+        ${catVal !== "all" ? `
+          <button type="button" class="ey-ixigo-chip is-active ey-ixigo-chip--query"
+            style="--chip-grad:linear-gradient(135deg,#ec4899,#f43f5e);--chip-bg:#fdf2f8;--chip-border:#fb7185;--chip-text:#9f1239;"
+            onclick="window.__eyHomeSetFilter('category', 'all')">
+            <span class="ey-ixigo-chip-copy"><span class="ey-ixigo-chip-title">${esc(catVal)}</span><span class="ey-ixigo-chip-sub">Category</span></span>
+            <span class="ey-ixigo-chip-check" aria-hidden="true">×</span>
+          </button>
+        ` : ""}
+        ${scopeVal !== "all" ? `
+          <button type="button" class="ey-ixigo-chip is-active ey-ixigo-chip--query"
+            style="--chip-grad:linear-gradient(135deg,#14b8a6,#0284c7);--chip-bg:#f0fdfa;--chip-border:#2dd4bf;--chip-text:#115e59;"
+            onclick="window.__eyHomeSetFilter('scope', 'all')">
+            <span class="ey-ixigo-chip-copy"><span class="ey-ixigo-chip-title">${esc(scopeVal)}</span><span class="ey-ixigo-chip-sub">Scope</span></span>
+            <span class="ey-ixigo-chip-check" aria-hidden="true">×</span>
+          </button>
+        ` : ""}
+        ${qVal ? `
+          <button type="button" class="ey-ixigo-chip is-active ey-ixigo-chip--query"
+            style="--chip-grad:linear-gradient(135deg,#0ea5e9,#2563eb);--chip-bg:#f0f9ff;--chip-border:#38bdf8;--chip-text:#0369a1;"
+            onclick="window.__eyHomeSetFilter('search', '')">
+            <span class="ey-ixigo-chip-copy"><span class="ey-ixigo-chip-title">"${esc(f.search)}"</span><span class="ey-ixigo-chip-sub">Tap to clear</span></span>
+            <span class="ey-ixigo-chip-check" aria-hidden="true">×</span>
+          </button>
+        ` : ""}
+        ${(bRange !== "all" || qVal || catVal !== "all" || scopeVal !== "all" || minP !== null || maxP !== null) ? `
+          <button type="button" class="ey-ixigo-reset-btn" onclick="window.__eyHomeResetAll()">Reset All</button>
+        ` : ""}
+      </div>
+    `;
+  };
+
+  const syncHomeDom = () => {
+    const items = getFilteredPackages();
+    const countEl = document.getElementById("home-pkg-count");
+    const chipsEl = document.getElementById("home-chips-slot");
+    const gridWrap = document.getElementById("home-pkg-grid-slot");
+
+    if (countEl) countEl.textContent = `${items.length} ${items.length === 1 ? "Package" : "Packages"}`;
+    if (chipsEl) chipsEl.innerHTML = renderChipsBar(items.length);
+    if (gridWrap) {
+      gridWrap.innerHTML = state.loading?.packages
+        ? renderSkeletonCards(3)
+        : items.length > 0
+          ? `<div class="grid-cards">${items.slice(0, 6).map(renderPackageCard).join("")}</div>`
+          : renderEmptyState("search", "No Matching Packages Found", "Try another destination, budget chip, or clear filters.", "#/explore", "Explore Destinations");
+    }
+
+    const f = state.filters;
+    const hQ = document.getElementById("hero-q");
+    const fQ = document.getElementById("home-filter-search");
+    if (hQ && hQ.value !== f.search) hQ.value = f.search;
+    if (fQ && fQ.value !== f.search) fQ.value = f.search;
+
+    const hCat = document.getElementById("hero-trip-type");
+    const fCat = document.getElementById("home-filter-category");
+    if (hCat && hCat.value !== f.category) hCat.value = f.category;
+    if (fCat && fCat.value !== f.category) fCat.value = f.category;
+
+    const fBudget = document.getElementById("home-filter-budget");
+    if (fBudget && fBudget.value !== f.budgetRange) fBudget.value = f.budgetRange;
+    const fMin = document.getElementById("home-filter-min");
+    if (fMin && fMin.value !== String(f.minPrice ?? "")) fMin.value = String(f.minPrice ?? "");
+    const fMax = document.getElementById("home-filter-max");
+    if (fMax && fMax.value !== String(f.maxPrice ?? "")) fMax.value = String(f.maxPrice ?? "");
+    const fSort = document.getElementById("home-filter-sort");
+    if (fSort && fSort.value !== f.sort) fSort.value = f.sort;
+
+    document.querySelectorAll("[data-home-scope]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-home-scope") === f.scope);
+    });
+    document.querySelectorAll("[data-home-cat]").forEach((btn) => {
+      btn.classList.toggle("is-active", norm(btn.getAttribute("data-home-cat")) === norm(f.category));
+    });
+  };
+
+  window.__eyHomeSetFilter = (key, value, scroll = false) => {
+    state.filters[key] = value;
+    if (key === "search") state.filters.q = value;
+    if (key === "q") state.filters.search = value;
+    if (key === "budgetRange" && value !== "all") {
+      state.filters.minPrice = "";
+      state.filters.maxPrice = "";
+    }
+    syncHomeDom();
+    if (scroll) {
+      document.getElementById("home-packages-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  window.__eyHomeResetAll = () => {
+    state.filters = { search: "", q: "", category: "all", scope: "all", budgetRange: "all", minPrice: "", maxPrice: "", sort: "newest" };
+    syncHomeDom();
+  };
+
+  window.eySmartHeroSearch = () => {
+    const qEl = document.getElementById("hero-q");
+    const tEl = document.getElementById("hero-trip-type");
+    state.filters.search = qEl ? qEl.value.trim() : "";
+    state.filters.q = state.filters.search;
+    state.filters.category = tEl ? tEl.value : "all";
+    syncHomeDom();
+    document.getElementById("home-packages-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  window.eyQuickCategory = (cat) => {
+    state.filters.category = state.filters.category === cat ? "all" : cat;
+    syncHomeDom();
+    document.getElementById("home-packages-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  window.eyQuickScope = (scope) => {
+    state.filters.scope = state.filters.scope === scope ? "all" : scope;
+    syncHomeDom();
+    document.getElementById("home-packages-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const filteredPkgList = getFilteredPackages();
+  const f = state.filters;
+
   return `
     <div class="spa-home-view">
+      <style>
+        .ey-ixigo-chips-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; }
+        .ey-ixigo-chip { position:relative; display:inline-flex; align-items:center; gap:10px; padding:7px 14px 7px 8px; border-radius:999px; border:1.5px solid #e2e8f0; background:#ffffff; color:#0f172a; cursor:pointer; transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease; }
+        .ey-ixigo-chip:hover { transform:translateY(-2px); border-color:var(--chip-border); background:var(--chip-bg); box-shadow:0 8px 20px -8px rgba(15,23,42,.18); }
+        .ey-ixigo-chip.is-active { border-color:transparent; background:var(--chip-grad); color:#ffffff; box-shadow:0 10px 22px -8px rgba(15,23,42,.34); }
+        .ey-ixigo-chip-icon { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; background:#ffffff; box-shadow:inset 0 0 0 1px rgba(15,23,42,.08); flex-shrink:0; }
+        .ey-ixigo-chip-copy { display:flex; flex-direction:column; align-items:flex-start; line-height:1.15; }
+        .ey-ixigo-chip-title { font-size:12.5px; font-weight:800; }
+        .ey-ixigo-chip-sub { font-size:10.5px; opacity:.85; font-weight:600; }
+        .ey-ixigo-chip-check { display:none; width:18px; height:18px; border-radius:999px; background:rgba(255,255,255,.28); font-size:11px; font-weight:900; align-items:center; justify-content:center; }
+        .ey-ixigo-chip.is-active .ey-ixigo-chip-check { display:inline-flex; }
+        .ey-ixigo-reset-btn { border:1px dashed #cbd5e1; background:#f8fafc; color:#334155; border-radius:999px; padding:9px 14px; font-size:12px; font-weight:700; cursor:pointer; }
+        .ey-ixigo-reset-btn:hover { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+        .ey-home-filter-bar { display:grid; grid-template-columns:minmax(220px,1.5fr) repeat(4,minmax(130px,.85fr)); gap:12px; padding:16px; margin-bottom:14px; border-radius:18px; background:var(--bg-surface,#ffffff); border:1px solid var(--border-light,rgba(15,23,42,.09)); box-shadow:0 10px 28px -14px rgba(15,23,42,.14); align-items:end; }
+        .ey-scope-pill.is-active, .category-pill-chip.is-active, .hero-quick-chip.is-active { background:var(--brand-primary,#ec4899); color:#ffffff; border-color:transparent; }
+        @media (max-width:1024px) { .ey-home-filter-bar { grid-template-columns:1fr 1fr; } }
+        @media (max-width:640px) { .ey-home-filter-bar { grid-template-columns:1fr; } }
+      </style>
+
       <!-- 7-SLIDE AUTO-SLIDING HERO BANNER -->
       <section class="hero-slider-wrapper" id="hero-slider-section"
                onmouseenter="window.eyPauseHero(true)" onmouseleave="window.eyPauseHero(false)">
@@ -8242,13 +9309,13 @@ function renderHomeView() {
             <form class="hero-search-dock" onsubmit="event.preventDefault(); window.eySmartHeroSearch();">
               <div class="hero-search-field">
                 <label class="hero-search-label" for="hero-q">Where do you want to go?</label>
-                <input id="hero-q" class="hero-search-input" type="text" placeholder="Kashmir, Kerala, Bali, Dubai, Switzerland..." />
+                <input id="hero-q" class="hero-search-input" type="text" value="${esc(f.search)}" placeholder="Kashmir, Kerala, Bali, Dubai, Switzerland..." oninput="window.__eyHomeSetFilter('search', this.value)" />
               </div>
               <div class="hero-search-field">
                 <label class="hero-search-label" for="hero-trip-type">Trip Category</label>
-                <select id="hero-trip-type" class="hero-search-input">
-                  <option value="all">All Trip Types</option>
-                  ${TRIP_TYPES.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("")}
+                <select id="hero-trip-type" class="hero-search-input" onchange="window.__eyHomeSetFilter('category', this.value, true)">
+                  <option value="all" ${f.category === "all" ? "selected" : ""}>All Trip Types</option>
+                  ${TRIP_TYPES.map((t) => `<option value="${esc(t)}" ${norm(f.category) === norm(t) ? "selected" : ""}>${esc(t)}</option>`).join("")}
                 </select>
               </div>
               <button type="submit" class="btn btn-primary" style="height:46px; padding:0 22px;">
@@ -8259,12 +9326,11 @@ function renderHomeView() {
 
             <div class="hero-quick-chips">
               ${["Honeymoon", "Group Trip", "Family Trip", "Adventure Trip", "Luxury Trip", "Weekend Trip"].map((cat) => `
-                <button type="button" class="hero-quick-chip" onclick="window.eyQuickCategory('${esc(cat)}')">${esc(cat)}</button>
+                <button type="button" class="hero-quick-chip ${norm(f.category) === norm(cat) ? "is-active" : ""}" onclick="window.eyQuickCategory('${esc(cat)}')">${esc(cat)}</button>
               `).join("")}
             </div>
           </div>
 
-          <!-- Pure Traveller Protection Card (No Agency Portal text on Home Page) -->
           <div class="hero-trust-card">
             <div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#fda4af;">The EnYo Trips Promise</div>
             <div style="font-size:19px; font-weight:800; line-height:1.3;">Verified Specialists, Live Departure Calendars &amp; @ ₹0 Booking</div>
@@ -8278,7 +9344,7 @@ function renderHomeView() {
             </div>
           </div>
         </div>
-<div class="hero-slider-controls">
+        <div class="hero-slider-controls">
           <div class="hero-slide-caption">
             ${eyIcon("pin", "ey-svg-icon-sm", "#fda4af")}
             <span id="hero-caption-text">${esc(currentSlide.location)} • ${state.heroIndex + 1}/${HERO_BANNERS.length}</span>
@@ -8309,13 +9375,13 @@ function renderHomeView() {
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
             <span style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-primary);">Explore by Trip Style</span>
             <div style="display:flex; gap:6px;">
-              <button type="button" class="badge badge-neutral" onclick="window.eyQuickScope('domestic')" style="cursor:pointer;">Domestic</button>
-              <button type="button" class="badge badge-neutral" onclick="window.eyQuickScope('international')" style="cursor:pointer;">International</button>
+              <button type="button" data-home-scope="domestic" class="badge badge-neutral ey-scope-pill ${f.scope === "domestic" ? "is-active" : ""}" onclick="window.eyQuickScope('domestic')" style="cursor:pointer;">Domestic</button>
+              <button type="button" data-home-scope="international" class="badge badge-neutral ey-scope-pill ${f.scope === "international" ? "is-active" : ""}" onclick="window.eyQuickScope('international')" style="cursor:pointer;">International</button>
             </div>
           </div>
           <div class="category-pills-scroller">
             ${TRIP_TYPES.map((t) => `
-              <button type="button" onclick="window.eyQuickCategory('${esc(t)}')" class="category-pill-chip">
+              <button type="button" data-home-cat="${esc(t)}" onclick="window.eyQuickCategory('${esc(t)}')" class="category-pill-chip ${norm(f.category) === norm(t) ? "is-active" : ""}">
                 <span class="cat-dot">${eyIcon("sparkle", "ey-svg-icon-sm", "currentColor")}</span>
                 <span>${esc(t)}</span>
               </button>
@@ -8325,22 +9391,68 @@ function renderHomeView() {
       </section>
 
       <!-- PUBLISHED PACKAGES -->
-      <section class="section-block">
+      <section class="section-block" id="home-packages-section">
         <div class="container">
           <div class="section-header">
             <div>
               <div class="section-eyebrow">Curated Marketplace</div>
               <h2 class="section-title">Featured Holiday Packages</h2>
             </div>
-            <a href="#/explore" class="btn btn-secondary btn-sm"><span>See All</span> ${eyIcon("arrowRight", "ey-svg-icon-sm", "var(--brand-primary)")}</a>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="badge badge-verified" id="home-pkg-count">${filteredPkgList.length} ${filteredPkgList.length === 1 ? "Package" : "Packages"}</span>
+              <a href="#/explore" class="btn btn-secondary btn-sm"><span>See All</span> ${eyIcon("arrowRight", "ey-svg-icon-sm", "var(--brand-primary)")}</a>
+            </div>
           </div>
 
-          ${state.loading.packages
-            ? renderSkeletonCards(3)
-            : pkgList.length > 0
-              ? `<div class="grid-cards">${pkgList.slice(0, 6).map(renderPackageCard).join("")}</div>`
-              : renderEmptyState("compass", "Curating New Journeys", "Our verified travel specialists are preparing new holiday departures. Check back shortly or explore destinations.", "#/destinations", "Explore Destinations")
-          }
+          <div class="ey-home-filter-bar">
+            <div>
+              <label class="form-label" for="home-filter-search">Search Trips</label>
+              <input id="home-filter-search" class="form-control" type="text" value="${esc(f.search)}" placeholder="City, fort, palace, honeymoon, trek..." oninput="window.__eyHomeSetFilter('search', this.value)" />
+            </div>
+            <div>
+              <label class="form-label" for="home-filter-category">Trip Category</label>
+              <select id="home-filter-category" class="form-control" onchange="window.__eyHomeSetFilter('category', this.value)">
+                <option value="all" ${f.category === "all" ? "selected" : ""}>All Trip Types</option>
+                ${TRIP_TYPES.map((t) => `<option value="${esc(t)}" ${norm(f.category) === norm(t) ? "selected" : ""}>${esc(t)}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="home-filter-budget">Budget Tier</label>
+              <select id="home-filter-budget" class="form-control" onchange="window.__eyHomeSetFilter('budgetRange', this.value)">
+                <option value="all" ${f.budgetRange === "all" ? "selected" : ""}>All Budgets</option>
+                <option value="under-25k" ${f.budgetRange === "under-25k" ? "selected" : ""}>Under ₹25,000</option>
+                <option value="25k-50k" ${f.budgetRange === "25k-50k" ? "selected" : ""}>₹25,000 – ₹50,000</option>
+                <option value="50k-100k" ${f.budgetRange === "50k-100k" ? "selected" : ""}>₹50,000 – ₹1,00,000</option>
+                <option value="above-100k" ${f.budgetRange === "above-100k" ? "selected" : ""}>Above ₹1,00,000</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Min / Max (₹)</label>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                <input id="home-filter-min" class="form-control" type="number" min="0" value="${esc(f.minPrice)}" placeholder="Min" oninput="window.__eyHomeSetFilter('minPrice', this.value)" />
+                <input id="home-filter-max" class="form-control" type="number" min="0" value="${esc(f.maxPrice)}" placeholder="Max" oninput="window.__eyHomeSetFilter('maxPrice', this.value)" />
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="home-filter-sort">Sort</label>
+              <select id="home-filter-sort" class="form-control" onchange="window.__eyHomeSetFilter('sort', this.value)">
+                <option value="newest" ${f.sort === "newest" ? "selected" : ""}>Newest First</option>
+                <option value="price-asc" ${f.sort === "price-asc" ? "selected" : ""}>Price: Low to High</option>
+                <option value="price-desc" ${f.sort === "price-desc" ? "selected" : ""}>Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="home-chips-slot">${renderChipsBar(filteredPkgList.length)}</div>
+
+          <div id="home-pkg-grid-slot">
+            ${state.loading.packages
+              ? renderSkeletonCards(3)
+              : filteredPkgList.length > 0
+                ? `<div class="grid-cards">${filteredPkgList.slice(0, 6).map(renderPackageCard).join("")}</div>`
+                : renderEmptyState("compass", "Curating New Journeys", "Our verified travel specialists are preparing new holiday departures. Check back shortly or explore destinations.", "#/destinations", "Explore Destinations")
+            }
+          </div>
         </div>
       </section>
 
@@ -8513,13 +9625,13 @@ function renderHomeView() {
                 <h2 class="section-title">Frequently Asked Questions</h2>
               </div>
             </div>
-            ${state.faqs.map((f, i) => `
+            ${state.faqs.map((faqItem, i) => `
               <div class="accordion-item ${i === 0 ? "open" : ""}">
                 <button type="button" class="accordion-trigger" onclick="this.parentElement.classList.toggle('open')">
-                  <span>${esc(f.question)}</span>
+                  <span>${esc(faqItem.question)}</span>
                   ${eyIcon("chevronDown", "ey-svg-icon-sm", "var(--text-secondary)")}
                 </button>
-                <div class="accordion-body">${esc(f.answer)}</div>
+                <div class="accordion-body">${esc(faqItem.answer)}</div>
               </div>
             `).join("")}
           </div>
