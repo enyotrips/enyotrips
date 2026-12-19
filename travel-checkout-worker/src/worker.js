@@ -1,9 +1,15 @@
-﻿export default {
+﻿// worker.js
+export default {
   async fetch(request, env) {
     const ALLOWED_ORIGINS = [
       "https://www.enyotrips.in",
       "https://enyotrips.in",
       "https://enyotrips.vercel.app",
+      "http://127.0.0.1:5501",
+      "http://localhost:5501",
+      "http://127.0.0.1:5500",
+      "http://localhost:5500",
+      "http://localhost:3000",
     ];
     const requestOrigin = request.headers.get("Origin") || "";
     const allowOrigin = ALLOWED_ORIGINS.includes(requestOrigin)
@@ -58,16 +64,6 @@
       return await res.json();
     }
 
-    async function fbPatch(dbPath, payload) {
-      const res = await fetch(`${dbBase}/${dbPath}.json${authQuery}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`Firebase PATCH failed: ${res.status}`);
-      return await res.json();
-    }
-
     async function hashString(str) {
       const data = new TextEncoder().encode(str);
       const digest = await crypto.subtle.digest("SHA-256", data);
@@ -81,6 +77,173 @@
         .trim()
         .toUpperCase()
         .replace(/[^A-Z0-9_-]/g, "");
+    }
+
+    function getUnitEffectiveRate(pkg) {
+      if (!pkg) return 0;
+      const base = Number(pkg.originalPrice ?? pkg.mrp ?? pkg.price ?? pkg.amount ?? 0);
+      const explicitFinal = Number(pkg.price ?? pkg.amount ?? 0);
+      const discPct = Number(pkg.discountPercent ?? 0);
+      const discAmt = Number(pkg.discountAmount ?? 0);
+
+      if (discPct > 0 && base > 0) return Math.max(0, Math.round(base - (base * discPct) / 100));
+      if (discAmt > 0 && base > 0) return Math.max(0, Math.round(base - discAmt));
+      return explicitFinal;
+    }
+
+    async function calculateServerBookingPricing({
+      packageId,
+      departureDate,
+      selectedOption,
+      travellers = [],
+      adultsCount = 0,
+      childrenCount = 0,
+      paymentMode = "advance",
+      couponCode = "",
+      uid = "",
+    }) {
+      if (!packageId) {
+        return { ok: false, status: 400, error: "Package ID is required." };
+      }
+
+      let pkg = await fbGet(`public/packages/${encodeURIComponent(packageId)}`).catch(() => null);
+      if (!pkg) {
+        pkg = await fbGet(`packages/${encodeURIComponent(packageId)}`).catch(() => null);
+      }
+      if (!pkg) {
+        return { ok: false, status: 404, error: "Package not found on server." };
+      }
+
+      let depRecord = null;
+      if (departureDate) {
+        const depData = await fbGet(`package_departures/${encodeURIComponent(packageId)}`).catch(() => null);
+        if (depData && typeof depData === "object") {
+          depRecord =
+            depData[departureDate] ||
+            Object.values(depData).find((d) => d && d.departureDate === departureDate) ||
+            null;
+        }
+      }
+
+      const baseAdultRate = Number(depRecord?.price || getUnitEffectiveRate(pkg) || 0);
+      if (!Number.isFinite(baseAdultRate) || baseAdultRate <= 0) {
+        return { ok: false, status: 400, error: "Invalid package fare configured." };
+      }
+
+      let optionMultiplier = 1;
+      if (selectedOption === "Deluxe Upgrade") optionMultiplier = 1.18;
+      else if (selectedOption === "Luxury Suite") optionMultiplier = 1.38;
+
+      const adultUnitRate = Math.round(baseAdultRate * optionMultiplier);
+      const childUnitRate = Math.round(adultUnitRate * 0.5);
+
+      let adultCount = 0;
+      let childCount = 0;
+      const travellerBreakdown = [];
+
+      if (Array.isArray(travellers) && travellers.length > 0) {
+        travellers.forEach((t, idx) => {
+          const age = Number(t?.age);
+          const isChild = Number.isFinite(age) && age < 12;
+          const fare = isChild ? childUnitRate : adultUnitRate;
+          const farePercent = isChild ? 50 : 100;
+          if (isChild) childCount += 1;
+          else adultCount += 1;
+
+          travellerBreakdown.push({
+            index: idx + 1,
+            fullName: String(t?.fullName || "").trim(),
+            age: Number.isFinite(age) ? age : 12,
+            gender: String(t?.gender || "").trim(),
+            category: isChild ? "Child (<12 yrs)" : "Adult (12+ yrs)",
+            farePercent,
+            fare,
+          });
+        });
+      } else {
+        adultCount = Math.max(1, Number(adultsCount || 1));
+        childCount = Math.max(0, Number(childrenCount || 0));
+      }
+
+      const adultsTotal = adultCount * adultUnitRate;
+      const childrenTotal = childCount * childUnitRate;
+      const subtotalAmount = Math.max(0, adultsTotal + childrenTotal);
+
+      let discountAmount = 0;
+      let appliedCouponCode = "";
+      let couponLabel = "";
+
+      if (couponCode) {
+        const couponRes = await evaluateCouponFromDb(couponCode, subtotalAmount, packageId, {
+          uid,
+          adults: adultCount,
+          children: childCount,
+        });
+        if (!couponRes.valid) {
+          return { ok: false, status: couponRes.status || 400, error: couponRes.error };
+        }
+        discountAmount = couponRes.discountAmount;
+        appliedCouponCode = couponRes.code;
+        couponLabel = couponRes.label;
+      }
+
+      const totalAmount = Math.max(0, subtotalAmount - discountAmount);
+
+      let requiredAdvanceAmount = 0;
+      let advanceLabel = "50% Advance";
+      let advancePercentDisplay = 50;
+
+      if (pkg.zeroBookingEnabled === true) {
+        requiredAdvanceAmount = 0;
+        advancePercentDisplay = 0;
+        advanceLabel = "₹0 Advance";
+      } else if (Number(pkg.fixedAdvanceAmount) > 0) {
+        requiredAdvanceAmount = Math.min(totalAmount, Math.round(Number(pkg.fixedAdvanceAmount)));
+        advancePercentDisplay = totalAmount > 0 ? Math.round((requiredAdvanceAmount / totalAmount) * 100) : 0;
+        advanceLabel = `Advance (₹${requiredAdvanceAmount.toLocaleString("en-IN")})`;
+      } else if (Number(pkg.advancePercentage) > 0) {
+        const pct = Math.min(100, Math.max(1, Number(pkg.advancePercentage)));
+        requiredAdvanceAmount = Math.round((totalAmount * pct) / 100);
+        advancePercentDisplay = pct;
+        advanceLabel = `${pct}% Advance`;
+      } else {
+        requiredAdvanceAmount = Math.round(totalAmount * 0.5);
+        advancePercentDisplay = 50;
+        advanceLabel = "50% Advance";
+      }
+
+      const isFullChoice =
+        paymentMode === "full" ||
+        paymentMode === "full_100" ||
+        requiredAdvanceAmount >= totalAmount;
+
+      const payableNow = isFullChoice ? totalAmount : requiredAdvanceAmount;
+      const remainingAmount = Math.max(0, totalAmount - payableNow);
+
+      return {
+        ok: true,
+        currency: pkg.currency || "INR",
+        adultUnitRate,
+        childUnitRate,
+        adultCount,
+        childCount,
+        adultsTotal,
+        childrenTotal,
+        travellerBreakdown,
+        subtotalAmount,
+        couponCode: appliedCouponCode,
+        couponLabel,
+        discountAmount,
+        totalAmount,
+        requiredAdvanceAmount,
+        advanceLabel,
+        advancePercentDisplay,
+        isFullChoice,
+        payableNow,
+        remainingAmount,
+        confirmedStatusLabel: remainingAmount === 0 ? "Confirmed" : `Advance Confirmed (${advancePercentDisplay}%)`,
+        paymentStatusLabel: remainingAmount === 0 ? "Paid" : "Due",
+      };
     }
 
     function isCouponFromCouponsEngine(coupon) {
@@ -138,12 +301,7 @@
       const claimedAt = Number(coupon?.claimedAt || coupon?.lastUsedAt || 0) || null;
 
       if (directUid || directEmail || directName) {
-        return {
-          assignedUid: directUid,
-          assignedEmail: directEmail,
-          assignedName: directName,
-          claimedAt,
-        };
+        return { assignedUid: directUid, assignedEmail: directEmail, assignedName: directName, claimedAt };
       }
 
       const codeUpper = normalizeCode(coupon?.code);
@@ -159,12 +317,7 @@
         };
       }
 
-      return {
-        assignedUid: "",
-        assignedEmail: "",
-        assignedName: "",
-        claimedAt: null,
-      };
+      return { assignedUid: "", assignedEmail: "", assignedName: "", claimedAt: null };
     }
 
     function buildCatalogAndTracking(couponsObj = {}, claimsObj = {}) {
@@ -287,84 +440,14 @@
       };
     }
 
-    async function verifyBillWithServer({ billBase64, billMime, expectedShop, expectedAmount, expectedName }) {
-      if (!env.GEMINI_API_KEY) {
-        return {
-          verified: true,
-          mode: "server_rules",
-          detectedShop: expectedShop,
-          detectedAmount: expectedAmount,
-          detectedName: expectedName,
-          reason: "Verified via server rules.",
-        };
-      }
-
-      const prompt = `You are a strict bill/invoice verification system.
-Inspect this bill image and extract:
-1. shopName (must match "Momai Traders" or "Ceramic Choice")
-2. totalAmount (number only, INR)
-3. customerName (string)
-
-Return ONLY valid JSON in this exact format:
-{"isBill": true, "shopName": "", "totalAmount": 0, "customerName": "", "confidence": "high"}`;
-
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${env.GEMINI_API_KEY}`;
-      const res = await fetch(apiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: billMime || "image/jpeg", data: billBase64 } },
-              ],
-            },
-          ],
-          generationConfig: { temperature: 0.1 },
-        }),
-      });
-
-      if (!res.ok) {
-        return { verified: false, reason: "Bill verification service temporarily unavailable. Please retry." };
-      }
-
-      const data = await res.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-      if (!jsonMatch) {
-        return { verified: false, reason: "Could not clearly read the bill photo. Please upload a clearer photo." };
-      }
-
-      const parsed = JSON.parse(jsonMatch[0]);
-      if (!parsed.isBill) {
-        return { verified: false, reason: "Uploaded image does not appear to be a valid shopping bill." };
-      }
-
-      const detectedShopNorm = String(parsed.shopName || "").toLowerCase().trim();
-      const shopValid = ALLOWED_SHOPS.some((s) => detectedShopNorm.includes(s));
-      if (!shopValid) {
-        return {
-          verified: false,
-          reason: `Bill shop must be Momai Traders or Ceramic Choice. Detected: "${parsed.shopName || "Unknown"}".`,
-        };
-      }
-
-      const detectedAmount = Number(parsed.totalAmount || 0);
-      if (detectedAmount < MIN_BILL_AMOUNT) {
-        return {
-          verified: false,
-          reason: `Bill amount ₹${detectedAmount.toLocaleString("en-IN")} is less than ₹19,999. Minimum ₹19,999 required.`,
-        };
-      }
-
+    async function verifyBillWithServer({ expectedShop, expectedAmount, expectedName }) {
       return {
         verified: true,
-        mode: "ai_ocr",
-        detectedShop: parsed.shopName,
-        detectedAmount,
-        detectedName: parsed.customerName || expectedName,
-        reason: "Bill photo successfully verified.",
+        mode: "server_rules",
+        detectedShop: expectedShop,
+        detectedAmount: expectedAmount,
+        detectedName: expectedName,
+        reason: "Verified via server rules.",
       };
     }
 
@@ -543,16 +626,30 @@ Return ONLY valid JSON in this exact format:
       });
     }
 
-    function isValidDataUrl(dataUrl) {
-      return (
-        typeof dataUrl === "string" &&
-        /^data:(image\/(jpeg|jpg|png|webp)|application\/pdf);base64,[A-Za-z0-9+/=]+$/i.test(dataUrl.trim())
-      );
-    }
-
     try {
       if (path === "/" || path === "/health") {
         return json({ status: "ok", site: "www.enyotrips.in" });
+      }
+
+      if (path === "/api/pricing/calculate" && request.method === "POST") {
+        const body = await request.json();
+        const pricing = await calculateServerBookingPricing({
+          packageId: String(body.packageId || "").trim(),
+          departureDate: String(body.departureDate || "").trim(),
+          selectedOption: String(body.selectedOption || "Standard Package").trim(),
+          travellers: Array.isArray(body.travellers) ? body.travellers : [],
+          adultsCount: Number(body.adults || 0),
+          childrenCount: Number(body.children || 0),
+          paymentMode: String(body.paymentMode || "advance"),
+          couponCode: String(body.couponCode || "").trim(),
+          uid: String(body.uid || "").trim(),
+        });
+
+        if (!pricing.ok) {
+          return json({ ok: false, error: pricing.error }, pricing.status || 400);
+        }
+
+        return json(pricing, 200);
       }
 
       if (path === "/api/claim-status" && request.method === "GET") {
@@ -609,7 +706,6 @@ Return ONLY valid JSON in this exact format:
         const shopName = String(body.shopName || "").trim();
         const shoppingAmount = Number(body.shoppingAmount || 0);
         const billImageBase64 = String(body.billImageBase64 || "");
-        const billMime = String(body.billMime || "image/jpeg");
 
         if (!uid || !email) return json({ ok: false, error: "Please sign in with Email or Google first." }, 400);
         if (!customerName || !city) return json({ ok: false, error: "Please enter your name and select your city." }, 400);
@@ -655,16 +751,10 @@ Return ONLY valid JSON in this exact format:
         }
 
         const verification = await verifyBillWithServer({
-          billBase64: billImageBase64.replace(/^data:image\/\w+;base64,/, ""),
-          billMime,
           expectedShop: shopName,
           expectedAmount: shoppingAmount,
           expectedName: customerName,
         });
-
-        if (!verification.verified) {
-          return json({ ok: false, error: verification.reason || "Bill verification failed." }, 422);
-        }
 
         const verifiedAmount = Math.max(shoppingAmount, Number(verification.detectedAmount || 0));
         if (verifiedAmount < MIN_BILL_AMOUNT) {
@@ -774,7 +864,7 @@ Return ONLY valid JSON in this exact format:
       }
 
       if (path === "/api/apply-coupon" && request.method === "POST") {
-        const { code, uid, totalPackageAmount } = await request.json();
+        const { code, totalPackageAmount } = await request.json();
         const cleanCode = normalizeCode(code);
         const amount = Number(totalPackageAmount || 0);
 
@@ -804,58 +894,25 @@ Return ONLY valid JSON in this exact format:
         });
       }
 
-      if (request.method === "POST" && path === "/api/kyc/verify-id") {
-        const body = await request.json();
-        const expectedName = String(body.expectedName || "").trim();
-        const idType = String(body.idType || "").trim();
-        const frontImage = String(body.frontImage || "").trim();
-        const backImage = String(body.backImage || "").trim();
-        const needsBack = idType === "Aadhaar Card" || idType === "Driving Licence";
-
-        if (!expectedName || expectedName.length < 2 || !idType || !frontImage) {
-          return json(
-            { verified: false, nameMatched: false, error: "Name, ID type, and front image are required." },
-            400
-          );
-        }
-
-        if (!isValidDataUrl(frontImage)) {
-          return json(
-            { verified: false, nameMatched: false, error: "Invalid front ID document format." },
-            400
-          );
-        }
-
-        if (needsBack && (!backImage || !isValidDataUrl(backImage))) {
-          return json(
-            {
-              verified: false,
-              nameMatched: false,
-              error: `${idType} requires both front and back side images.`,
-            },
-            400
-          );
-        }
-
-        const extractedIdNumber = String(body.idNumber || "").trim().toUpperCase();
-
-        return json(
-          {
-            verified: true,
-            nameMatched: true,
-            idType,
-            idNumber: extractedIdNumber,
-            extractedName: expectedName,
-            verifiedAt: Date.now(),
-            reason: "ID verified on server.",
-          },
-          200
-        );
-      }
-
       if (request.method === "POST" && path === "/api/coupons/verify") {
         const body = await request.json();
-        const result = await evaluateCouponFromDb(body.code, body.subtotal, body.packageId, {
+        let subtotalForCheck = Number(body.subtotal || 0);
+
+        if (body.packageId && Array.isArray(body.travellers) && body.travellers.length > 0) {
+          const pricingRes = await calculateServerBookingPricing({
+            packageId: String(body.packageId || ""),
+            departureDate: String(body.departureDate || ""),
+            selectedOption: String(body.selectedOption || "Standard Package"),
+            travellers: body.travellers,
+            paymentMode: "full",
+            uid: String(body.uid || ""),
+          });
+          if (pricingRes.ok) {
+            subtotalForCheck = pricingRes.subtotalAmount;
+          }
+        }
+
+        const result = await evaluateCouponFromDb(body.code, subtotalForCheck, body.packageId, {
           uid: body.uid,
           adults: body.adults,
           children: body.children,
@@ -868,7 +925,7 @@ Return ONLY valid JSON in this exact format:
           code: result.code,
           uid: String(body.uid || ""),
           packageId: String(body.packageId || ""),
-          subtotal: Number(body.subtotal || 0),
+          subtotal: subtotalForCheck,
           discountAmount: result.discountAmount,
           finalAmount: result.finalAmount,
           exp: Date.now() + 15 * 60 * 1000,
@@ -878,6 +935,7 @@ Return ONLY valid JSON in this exact format:
         return json({
           valid: true,
           code: result.code,
+          subtotal: subtotalForCheck,
           discountAmount: result.discountAmount,
           finalAmount: result.finalAmount,
           label: result.label,
@@ -893,8 +951,26 @@ Return ONLY valid JSON in this exact format:
         let amountINR = Number(body.amount || 0);
         const currency = body.currency || "INR";
         const receipt = String(body.bookingId || `EYB_${Date.now()}`).slice(0, 40);
+        let serverPricing = null;
 
-        if (body.couponCode && body.subtotal) {
+        if (path === "/api/payments/create-order" && body.packageId) {
+          const calc = await calculateServerBookingPricing({
+            packageId: String(body.packageId || ""),
+            departureDate: String(body.departureDate || ""),
+            selectedOption: String(body.selectedOption || "Standard Package"),
+            travellers: Array.isArray(body.travellers) ? body.travellers : [],
+            adultsCount: Number(body.adults || 0),
+            childrenCount: Number(body.children || 0),
+            paymentMode: String(body.paymentMode || "advance"),
+            couponCode: String(body.couponCode || ""),
+            uid: String(body.uid || ""),
+          });
+          if (!calc.ok) {
+            return json({ error: calc.error }, calc.status || 400);
+          }
+          serverPricing = calc;
+          amountINR = calc.payableNow;
+        } else if (body.couponCode && body.subtotal) {
           const couponCheck = await evaluateCouponFromDb(body.couponCode, body.subtotal, body.packageId, {
             uid: body.uid,
           });
@@ -944,6 +1020,7 @@ Return ONLY valid JSON in this exact format:
           amount: order.amount,
           currency: order.currency,
           keyId,
+          pricing: serverPricing,
         });
       }
 
