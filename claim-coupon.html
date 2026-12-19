@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff1f2" />
+  <title>Claim Trip Coupon — EnYo Trips</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --brand-primary: #e11d48;
+      --brand-primary-hover: #be123c;
+      --brand-primary-soft: #fff1f2;
+      --brand-primary-border: #fecdd3;
+      --brand-accent: #fb7185;
+      --brand-gradient: linear-gradient(135deg, #e11d48 0%, #f43f5e 52%, #fb7185 100%);
+
+      --bg-app: #f6f5f7;
+      --bg-surface: #ffffff;
+      --bg-glass-heavy: rgba(255, 255, 255, 0.9);
+
+      --text-primary: #141418;
+      --text-secondary: #52525b;
+      --text-tertiary: #71717a;
+
+      --border-light: rgba(20, 20, 24, 0.07);
+      --border-medium: rgba(20, 20, 24, 0.13);
+
+      --shadow-sm: 0 6px 20px rgba(20, 20, 24, 0.05), 0 1px 4px rgba(20, 20, 24, 0.03);
+      --shadow-md: 0 16px 38px rgba(20, 20, 24, 0.09), 0 6px 16px rgba(225, 29, 72, 0.08);
+      --shadow-pink: 0 14px 30px -8px rgba(225, 29, 72, 0.38);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 30px;
+      --radius-pill: 9999px;
+      --header-height: 76px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      color: var(--text-primary);
+      background:
+        radial-gradient(ellipse 68% 46% at 8% 0%, rgba(251, 113, 133, 0.11), transparent 62%),
+        radial-gradient(ellipse 58% 42% at 92% 10%, rgba(225, 29, 72, 0.07), transparent 58%),
+        var(--bg-app);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      line-height: 1.52;
+      padding-bottom: 64px;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35), var(--shadow-pink); }
+      50% { box-shadow: 0 0 0 12px rgba(225, 29, 72, 0), var(--shadow-pink); }
+    }
+
+    @keyframes logoCelebrationSpin {
+      0% { transform: scale(0.45) rotate(-24deg); opacity: 0; }
+      55% { transform: scale(1.16) rotate(8deg); opacity: 1; }
+      78% { transform: scale(0.95) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes ringExpand {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    @keyframes ticketPop {
+      0% { transform: translateY(22px) scale(0.94); opacity: 0; }
+      70% { transform: translateY(-4px) scale(1.015); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(0.8); opacity: 1; }
+      100% { transform: translateY(270px) rotate(420deg) scale(1.1); opacity: 0; }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-130%) skewX(-18deg); }
+      100% { transform: translateX(230%) skewX(-18deg); }
+    }
+
+    .ey-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--header-height);
+      background: var(--bg-glass-heavy);
+      backdrop-filter: saturate(190%) blur(24px);
+      -webkit-backdrop-filter: saturate(190%) blur(24px);
+      border-bottom: 0.5px solid var(--border-medium);
+      box-shadow: 0 2px 14px rgba(20, 20, 24, 0.04);
+    }
+
+    .ey-header-inner {
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ey-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease;
+    }
+    .ey-brand-pill:hover { transform: scale(1.02); }
+
+    .ey-brand-mark img {
+      height: 52px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .ey-desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    @media (min-width: 960px) {
+      .ey-desktop-nav { display: flex; }
+    }
+
+    .ey-nav-link {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+    .ey-nav-link:hover, .ey-nav-link.active {
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.22s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--brand-gradient);
+      color: #fff;
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-secondary {
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary);
+      border: 1px solid var(--brand-primary-border);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: calc(var(--header-height) + 24px) 16px 0;
+    }
+
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: var(--brand-gradient);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-pink);
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+      animation: shimmerSweep 4.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero-banner h1 {
+      font-size: clamp(1.5rem, 3.8vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+    .hero-banner p {
+      font-size: 14px;
+      opacity: 0.95;
+      max-width: 620px;
+    }
+
+    .pool-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 600px) {
+      .pool-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .pool-chip {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      text-align: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .pool-chip:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .pool-chip strong { display: block; font-size: 16px; font-weight: 800; }
+    .pool-chip span { font-size: 11px; opacity: 0.92; font-weight: 600; }
+
+    /* Slidable Destination Showcase (Jaipur & Udaipur) */
+    .slider-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .slider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .slider-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .slider-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slider-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-medium);
+      background: #fff;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .slider-btn:hover {
+      border-color: var(--brand-primary);
+      color: var(--brand-primary);
+      background: var(--brand-primary-soft);
+    }
+
+    .city-carousel {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .city-carousel::-webkit-scrollbar { display: none; }
+
+    .city-slide {
+      position: relative;
+      flex: 0 0 100%;
+      height: 230px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      scroll-snap-align: start;
+      background: #1c1917;
+    }
+    @media (min-width: 680px) {
+      .city-slide {
+        flex: 0 0 calc(50% - 7px);
+        height: 220px;
+      }
+    }
+    .city-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+    .city-slide:hover img { transform: scale(1.06); }
+    .city-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20, 20, 24, 0.06) 35%, rgba(20, 20, 24, 0.84) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: #fff;
+    }
+    .city-tag {
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(225, 29, 72, 0.9);
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .city-slide h3 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .city-slide p {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      margin-bottom: 18px;
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .card-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .form-control {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-medium);
+      background: #fff;
+      font-size: 14.5px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .form-control:focus {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+
+    .option-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .option-card {
+      position: relative;
+      border: 1.5px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: all 0.18s ease;
+      background: #fff;
+    }
+    .option-card input { position: absolute; opacity: 0; pointer-events: none; }
+    .option-card:hover { border-color: var(--brand-primary-border); }
+    .option-card.selected {
+      border-color: var(--brand-primary);
+      background: var(--brand-primary-soft);
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.13);
+    }
+    .option-card strong { font-size: 14.5px; font-weight: 800; color: var(--text-primary); }
+    .option-card span { font-size: 11.5px; color: var(--text-secondary); }
+
+    .upload-box {
+      border: 2px dashed var(--brand-primary-border);
+      background: var(--brand-primary-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .upload-box:hover {
+      border-color: var(--brand-primary);
+      background: #ffe9ec;
+    }
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .bill-preview {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: var(--radius-md);
+      margin: 14px auto 0;
+      display: none;
+      border: 1px solid var(--border-medium);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Animated Voucher / Coupon Ticket inspired by reference voucher */
+    .voucher-stage {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fff1f2 0%, #ffffff 55%, #fff5f5 100%);
+      border: 2px solid #fda4af;
+      border-radius: var(--radius-xl);
+      padding: 28px 20px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      animation: ticketPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 3px;
+      animation: confettiFall 2.4s ease-out forwards;
+    }
+
+    .logo-anim-wrap {
+      position: relative;
+      z-index: 2;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 2px solid #fecdd3;
+      box-shadow: 0 12px 28px rgba(225, 29, 72, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: logoCelebrationSpin 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .logo-anim-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 2px solid rgba(225, 29, 72, 0.45);
+      animation: ringExpand 1.7s ease-out infinite;
+    }
+    .logo-anim-wrap img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    .voucher-card-visual {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+      margin: 14px auto 16px;
+      display: grid;
+      grid-template-columns: 1fr 122px;
+      background: #ffffff;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid #fecdd3;
+      box-shadow: 0 14px 30px rgba(20, 20, 24, 0.08);
+    }
+    @media (max-width: 520px) {
+      .voucher-card-visual {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .voucher-main {
+      position: relative;
+      padding: 18px 20px;
+      text-align: left;
+      background: radial-gradient(circle at top right, rgba(251, 113, 133, 0.12), transparent 60%), #ffffff;
+    }
+    .voucher-main::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+      animation: shimmerSweep 3.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+    .voucher-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+    }
+    .voucher-percent {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.08;
+      color: var(--text-primary);
+      margin: 4px 0 6px;
+    }
+    .voucher-code-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: #141418;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .voucher-stub {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 10px;
+      border-left: 2px dashed rgba(255, 255, 255, 0.75);
+      gap: 6px;
+    }
+    @media (max-width: 520px) {
+      .voucher-stub {
+        border-left: none;
+        border-top: 2px dashed rgba(255, 255, 255, 0.75);
+        flex-direction: row;
+        padding: 10px 14px;
+      }
+    }
+    .voucher-stub-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+    @media (max-width: 520px) {
+      .voucher-stub-label {
+        writing-mode: horizontal-tb;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    /* Partner Brand Footer Strip */
+    .partner-footer {
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-top: 24px;
+      text-align: center;
+    }
+    .partner-footer-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-tertiary);
+      margin-bottom: 14px;
+    }
+    .partner-logos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .partner-logos { grid-template-columns: 1fr; }
+    }
+    .partner-logo-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #fafafa;
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .partner-logo-box:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-primary-border);
+    }
+    .partner-logo-box img {
+      height: 42px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+    }
+    .partner-logo-box span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .status-msg {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-top: 14px;
+      display: none;
+    }
+    .status-msg.error { display: block; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .status-msg.success { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status-msg.info { display: block; background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="ey-header" role="banner">
+    <div class="ey-header-inner">
+      <a href="index.html#/home" class="ey-brand-pill" aria-label="EnYo Trips Home">
+        <span class="ey-brand-mark">
+          <img src="EnYo Trips Logo.png" alt="EnYo Trips Logo" />
+        </span>
+      </a>
+
+      <nav class="ey-desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html#/home" class="ey-nav-link">Home</a>
+        <a href="index.html#/explore" class="ey-nav-link">Explore</a>
+        <a href="index.html#/destinations" class="ey-nav-link">Destinations</a>
+        <a href="claim-coupon.html" class="ey-nav-link active">Claim Coupon</a>
+      </nav>
+
+      <div id="header-auth-badge">
+        <button type="button" id="header-signin-btn" class="btn btn-primary btn-sm">Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-banner">
+      <div class="hero-badge">Momai Traders × Ceramic Choice • EnYo Trips</div>
+      <h1>Shop ₹19,999+ &amp; Claim Up to 100% Free Trip</h1>
+      <p>
+        Upload your shopping bill from <strong>Momai Traders</strong> or <strong>Ceramic Choice</strong> and unlock an instant one-time coupon for <strong>Jaipur</strong> or <strong>Udaipur</strong> applied on total package amount.
+      </p>
+
+      <div class="pool-strip">
+        <div class="pool-chip">
+          <strong id="slot-100">1 Left</strong>
+          <span>100% FREE (1 User)</span>
+        </div>
+        <div class="pool-chip">
+          <strong id="slot-50">1 Left</strong>
+          <span>50% OFF (1 User)</span>
+        </div>
+        <div class="pool-chip">
+          <strong id="slot-40">1 Left</strong>
+          <span>40% OFF (1 User)</span>
+        </div>
+        <div class="pool-chip">
+          <strong id="slot-10-30">7 Left</strong>
+          <span>10%–30% OFF (7 Users)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slidable Jaipur & Udaipur Showcase -->
+    <section class="slider-card" aria-label="Jaipur and Udaipur Destinations">
+      <div class="slider-top">
+        <div>
+          <h2 class="slider-title">Explore Jaipur &amp; Udaipur Getaways</h2>
+          <p class="slider-sub">Slide through curated Royal Rajasthan &amp; Lake City experiences</p>
+        </div>
+        <div class="slider-controls">
+          <button type="button" id="slide-prev-btn" class="slider-btn" aria-label="Previous slide">‹</button>
+          <button type="button" id="slide-next-btn" class="slider-btn" aria-label="Next slide">›</button>
+        </div>
+      </div>
+
+      <div class="city-carousel" id="city-carousel">
+        <div class="city-slide">
+          <img
+            src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1000&q=80"
+            alt="Jaipur Hawa Mahal & Royal Architecture"
+            loading="lazy"
+          />
+          <div class="city-slide-overlay">
+            <span class="city-tag">Jaipur • Pink City</span>
+            <h3>Royal Forts &amp; Heritage Palaces</h3>
+            <p>Amber Fort, Hawa Mahal &amp; vibrant bazaars</p>
+          </div>
+        </div>
+
+        <div class="city-slide">
+          <img
+            src="https://images.unsplash.com/photo-1615836245337-f974b2722951?auto=format&fit=crop&w=1000&q=80"
+            alt="Udaipur Lake Pichola & City Palace"
+            loading="lazy"
+          />
+          <div class="city-slide-overlay">
+            <span class="city-tag">Udaipur • City of Lakes</span>
+            <h3>Lake Pichola &amp; Sunset Escapes</h3>
+            <p>Serene waters, lakeside palaces &amp; romantic views</p>
+          </div>
+        </div>
+
+        <div class="city-slide">
+          <img
+            src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1000&q=80"
+            alt="Jaipur Traditional Courtyard & Archways"
+            loading="lazy"
+          />
+          <div class="city-slide-overlay">
+            <span class="city-tag">Jaipur • Cultural Trail</span>
+            <h3>Handcrafted Art &amp; Palace Courtyards</h3>
+            <p>Curated stays &amp; guided city experiences</p>
+          </div>
+        </div>
+
+        <div class="city-slide">
+          <img
+            src="https://images.unsplash.com/photo-1524492412937-4961da51e40a?auto=format&fit=crop&w=1000&q=80"
+            alt="Udaipur Heritage View"
+            loading="lazy"
+          />
+          <div class="city-slide-overlay">
+            <span class="city-tag">Udaipur • Lakeside Retreat</span>
+            <h3>Scenic Ghats &amp; Luxury Retreats</h3>
+            <p>Boat rides, heritage walks &amp; peaceful evenings</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1: Account Login / Registration -->
+    <section id="auth-card" class="card">
+      <h2 class="card-title">Step 1: Sign In or Register</h2>
+      <p class="card-sub">Sign in using Email or Google to unlock your one-time trip coupon.</p>
+
+      <button type="button" id="google-login-btn" class="btn btn-outline" style="width:100%; margin-bottom:14px;">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.96H1.27v3.11A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29a7.2 7.2 0 0 1 0-4.58V6.6H1.27a12 12 0 0 0 0 10.8l4.01-3.11z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.6l4.01 3.11c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div style="text-align:center; font-size:12px; color:var(--text-tertiary); font-weight:700; margin-bottom:14px;">OR CONTINUE WITH EMAIL</div>
+
+      <form id="email-auth-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="auth-email">Email Address</label>
+            <input id="auth-email" type="email" class="form-control" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="auth-password">Password</label>
+            <input id="auth-password" type="password" class="form-control" required minlength="6" placeholder="Min. 6 characters" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="submit" data-mode="login" class="btn btn-primary btn-sm">Sign In</button>
+          <button type="submit" data-mode="register" class="btn btn-secondary btn-sm">Create New Account</button>
+        </div>
+      </form>
+      <div id="auth-status" class="status-msg"></div>
+    </section>
+
+    <!-- Animated Coupon Voucher Card -->
+    <section id="coupon-result-card" class="card hidden">
+      <div class="voucher-stage" id="voucher-stage">
+        <div class="confetti-layer" id="confetti-layer"></div>
+
+        <div class="logo-anim-wrap">
+          <img src="EnYo Trips Logo.png" alt="EnYo Trips Animated Logo" />
+        </div>
+
+        <div style="position:relative; z-index:2; font-size:12px; font-weight:800; color:#be123c; text-transform:uppercase; letter-spacing:0.08em;">
+          EnYo Trips Exclusive Reward Unlocked
+        </div>
+
+        <div class="voucher-card-visual">
+          <div class="voucher-main">
+            <div class="voucher-kicker">Travel Gift Voucher</div>
+            <div class="voucher-percent" id="res-discount-title">100% OFF</div>
+            <div class="voucher-code-box">
+              <span id="res-coupon-code">ENYO100-XXXXXX</span>
+              <button type="button" id="copy-coupon-btn" class="btn btn-secondary btn-sm" style="padding:4px 11px; font-size:11.5px;">Copy</button>
+            </div>
+          </div>
+
+          <div class="voucher-stub">
+            <span class="voucher-stub-label">COUPON</span>
+          </div>
+        </div>
+
+        <p style="position:relative; z-index:2; font-size:12.5px; color:var(--text-secondary); margin-bottom:16px;">
+          One-time voucher applicable on <strong>total package amount</strong> at checkout.
+        </p>
+
+        <a id="go-checkout-btn" href="index.html#/explore" class="btn btn-primary" style="position:relative; z-index:2; animation: pulseGlow 2.2s infinite;">
+          Book Your Trip Now →
+        </a>
+      </div>
+    </section>
+
+    <!-- Step 2: Claim Form -->
+    <section id="claim-form-card" class="card hidden">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <div>
+          <h2 class="card-title">Step 2: Register Trip &amp; Upload Bill</h2>
+          <p class="card-sub" style="margin-bottom:0;">Account: <strong id="logged-user-email"></strong></p>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-outline btn-sm">Sign Out</button>
+      </div>
+
+      <form id="claim-coupon-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="customer-name">Full Name *</label>
+            <input id="customer-name" type="text" class="form-control" required placeholder="Enter full name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="user-city">Your City *</label>
+            <select id="user-city" class="form-control" required>
+              <option value="">Select your city</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Udaipur">Udaipur</option>
+              <option value="Ahmedabad">Ahmedabad</option>
+              <option value="Surat">Surat</option>
+              <option value="Rajkot">Rajkot</option>
+              <option value="Pune">Pune</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Trip Destination *</label>
+          <div class="option-cards" id="dest-cards">
+            <label class="option-card selected">
+              <input type="radio" name="destination" value="Jaipur" checked />
+              <strong>Jaipur</strong>
+              <span>Pink City Heritage Trip</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="destination" value="Udaipur" />
+              <strong>Udaipur</strong>
+              <span>City of Lakes Escape</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Select Shopping Store *</label>
+          <div class="option-cards" id="shop-cards">
+            <label class="option-card selected">
+              <input type="radio" name="shopName" value="Momai Traders" checked />
+              <strong>Momai Traders</strong>
+              <span>Partner Store</span>
+            </label>
+            <label class="option-card">
+              <input type="radio" name="shopName" value="Ceramic Choice" />
+              <strong>Ceramic Choice</strong>
+              <span>Partner Store</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="shopping-amount">Shopping Bill Amount (₹) — Min. ₹19,999 *</label>
+          <input id="shopping-amount" type="number" class="form-control" min="19999" step="1" required placeholder="Enter bill amount (e.g. 25000 or 50000)" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload Shopping Bill Photo *</label>
+          <div class="upload-box">
+            <div style="font-weight:700; font-size:14px; color:var(--brand-primary);">
+              Clear photo showing store name, buyer name &amp; total amount
+            </div>
+            <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">
+              Choose from gallery or capture directly with camera
+            </div>
+
+            <div class="upload-actions">
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+                Upload from Gallery
+                <input id="bill-gallery-input" type="file" accept="image/*" hidden />
+              </label>
+              <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                Click with Camera
+                <input id="bill-camera-input" type="file" accept="image/*" capture="environment" hidden />
+              </label>
+            </div>
+
+            <img id="bill-preview-img" class="bill-preview" alt="Uploaded Bill Preview" />
+          </div>
+        </div>
+
+        <button type="submit" id="submit-claim-btn" class="btn btn-primary" style="width:100%; min-height:50px; font-size:15px;">
+          Claim Trip Coupon
+        </button>
+
+        <div id="claim-status" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- Partner Brand Logos Footer -->
+<footer class="partner-footer" aria-label="Official Partners">
+      <div class="partner-footer-label">Official Travel &amp; Shopping Partners</div>
+      <div class="partner-logos">
+        <div class="partner-logo-box">
+          <img src="EnYo Trips Logo.png" alt="EnYo Trips Logo" />
+          <span>EnYo Trips</span>
+        </div>
+        <div class="partner-logo-box">
+          <img src="momaitraderslogo.jpeg" alt="Momai Traders Logo" />
+          <span>Momai Traders</span>
+        </div>
+        <div class="partner-logo-box">
+          <img src="ceramicchoicelogo.jpeg" alt="Ceramic Choice Logo" />
+          <span>Ceramic Choice</span>
+        </div>
+      </div>
+      <div class="partner-footer-links" style="margin-top: 12px; text-align: center; font-size: 13px;">
+        <a href="coupontersm.html" style="color: #e11d48; text-decoration: underline; font-weight: 600;">Terms &amp; Conditions</a>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const WORKER_API_URL = "https://travel-checkout-worker.enyo-travels.workers.dev";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBOpQhgkyhXwvFlLBTXmOitRT10QHGyxcI",
+      authDomain: "enyo-trips.firebaseapp.com",
+      databaseURL: "https://enyo-trips-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "enyo-trips",
+      storageBucket: "enyo-trips.firebasestorage.app",
+      messagingSenderId: "315157346123",
+      appId: "1:315157346123:web:af6c111323c64c17a2dace"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let billBase64Data = "";
+    let billMimeType = "image/jpeg";
+    let authSubmitMode = "login";
+
+    const authCard = document.getElementById("auth-card");
+    const claimFormCard = document.getElementById("claim-form-card");
+    const couponResultCard = document.getElementById("coupon-result-card");
+    const headerAuthBadge = document.getElementById("header-auth-badge");
+    const authStatus = document.getElementById("auth-status");
+    const claimStatus = document.getElementById("claim-status");
+
+    // Destination & Udaipur Carousel Controls
+    const carousel = document.getElementById("city-carousel");
+    document.getElementById("slide-prev-btn")?.addEventListener("click", () => {
+      const step = carousel.clientWidth * 0.85;
+      if (carousel.scrollLeft <= 4) {
+        carousel.scrollTo({ left: carousel.scrollWidth, behavior: "smooth" });
+      } else {
+        carousel.scrollBy({ left: -step, behavior: "smooth" });
+      }
+    });
+    document.getElementById("slide-next-btn")?.addEventListener("click", () => {
+      const step = carousel.clientWidth * 0.85;
+      if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 8) {
+        carousel.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        carousel.scrollBy({ left: step, behavior: "smooth" });
+      }
+    });
+
+    function bindOptionCards(containerId) {
+      const container = document.getElementById(containerId);
+      container.querySelectorAll(".option-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          container.querySelectorAll(".option-card").forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          card.querySelector("input").checked = true;
+        });
+      });
+    }
+    bindOptionCards("dest-cards");
+    bindOptionCards("shop-cards");
+
+    function showStatus(el, msg, type = "info") {
+      el.className = `status-msg ${type}`;
+      el.textContent = msg;
+    }
+
+    function renderPoolCounts(data) {
+      const tiers = data?.summary?.tiers || data?.tracking?.tiers;
+      if (tiers) {
+        document.getElementById("slot-100").textContent = `${tiers[100]?.remaining ?? 0} Left`;
+        document.getElementById("slot-50").textContent = `${tiers[50]?.remaining ?? 0} Left`;
+        document.getElementById("slot-40").textContent = `${tiers[40]?.remaining ?? 0} Left`;
+        document.getElementById("slot-10-30").textContent = `${tiers["10_30"]?.remaining ?? 0} Left`;
+        return;
+      }
+      const pool = data?.pool;
+      if (pool) {
+        document.getElementById("slot-100").textContent = `${pool.tier_100?.remaining ?? 0} Left`;
+        document.getElementById("slot-50").textContent = `${pool.tier_50?.remaining ?? 0} Left`;
+        document.getElementById("slot-40").textContent = `${pool.tier_40?.remaining ?? 0} Left`;
+        document.getElementById("slot-10-30").textContent = `${pool.tier_10_30?.remaining ?? 0} Left`;
+      }
+    }
+
+    function triggerCelebrationBurst() {
+      const layer = document.getElementById("confetti-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+      const colors = ["#e11d48", "#fb7185", "#f59e0b", "#10b981", "#3b82f6", "#ec4899"];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 96}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = `${(Math.random() * 0.55).toFixed(2)}s`;
+        piece.style.animationDuration = `${(1.9 + Math.random() * 1.1).toFixed(2)}s`;
+        layer.appendChild(piece);
+      }
+    }
+
+    function showCouponResult(claim, celebrate = false) {
+      claimFormCard.classList.add("hidden");
+      couponResultCard.classList.remove("hidden");
+      const pct = Number(claim.discountPercent || 0);
+      document.getElementById("res-discount-title").textContent =
+        pct === 100 ? "100% OFF" : `${pct}% OFF`;
+      document.getElementById("res-coupon-code").textContent = claim.couponCode;
+      document.getElementById("go-checkout-btn").href = `index.html#/explore?q=${encodeURIComponent(claim.destination || "")}`;
+
+      const stage = document.getElementById("voucher-stage");
+      if (stage) {
+        stage.style.animation = "none";
+        void stage.offsetWidth;
+        stage.style.animation = "ticketPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both";
+      }
+      if (celebrate) {
+        triggerCelebrationBurst();
+      }
+    }
+
+    async function fetchClaimStatus(uid) {
+      try {
+        const res = await fetch(`${WORKER_API_URL}/api/claim-status?uid=${encodeURIComponent(uid || "")}`);
+        const data = await res.json();
+        if (data.ok) {
+          renderPoolCounts(data);
+          if (data.existingClaim && data.existingClaim.couponCode) {
+            showCouponResult(data.existingClaim, false);
+          }
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("header-signin-btn")?.addEventListener("click", () => {
+      authCard.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("google-login-btn").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        showStatus(authStatus, err.message, "error");
+      }
+    });
+
+    document.getElementById("email-auth-form").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-mode]");
+      if (btn) authSubmitMode = btn.dataset.mode;
+    });
+
+    document.getElementById("email-auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      try {
+        if (authSubmitMode === "register") {
+          await createUserWithEmailAndPassword(auth, email, password);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+      } catch (err) {
+        showStatus(authStatus, err.message, "error");
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        authCard.classList.add("hidden");
+        claimFormCard.classList.remove("hidden");
+        couponResultCard.classList.add("hidden");
+        document.getElementById("logged-user-email").textContent = user.email;
+        if (user.displayName && !document.getElementById("customer-name").value) {
+          document.getElementById("customer-name").value = user.displayName;
+        }
+        headerAuthBadge.innerHTML = `<span class="btn btn-secondary btn-sm">${user.email.split("@")[0]}</span>`;
+        fetchClaimStatus(user.uid);
+      } else {
+        authCard.classList.remove("hidden");
+        claimFormCard.classList.add("hidden");
+        couponResultCard.classList.add("hidden");
+        headerAuthBadge.innerHTML = `<button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="btn btn-primary btn-sm">Sign In</button>`;
+        fetchClaimStatus("");
+      }
+    });
+
+    function handleFileSelection(file) {
+      if (!file) return;
+      billMimeType = file.type || "image/jpeg";
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        billBase64Data = ev.target.result;
+        const preview = document.getElementById("bill-preview-img");
+        preview.src = billBase64Data;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("bill-gallery-input").addEventListener("change", (e) => {
+      handleFileSelection(e.target.files[0]);
+    });
+    document.getElementById("bill-camera-input").addEventListener("change", (e) => {
+      handleFileSelection(e.target.files[0]);
+    });
+
+    document.getElementById("copy-coupon-btn").addEventListener("click", () => {
+      const code = document.getElementById("res-coupon-code").textContent.trim();
+      navigator.clipboard.writeText(code).then(() => {
+        document.getElementById("copy-coupon-btn").textContent = "Copied!";
+        setTimeout(() => {
+          document.getElementById("copy-coupon-btn").textContent = "Copy";
+        }, 1800);
+      });
+    });
+
+    document.getElementById("claim-coupon-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showStatus(claimStatus, "Please sign in first.", "error");
+        return;
+      }
+
+      const customerName = document.getElementById("customer-name").value.trim();
+      const city = document.getElementById("user-city").value;
+      const destination = document.querySelector('input[name="destination"]:checked').value;
+      const shopName = document.querySelector('input[name="shopName"]:checked').value;
+      const shoppingAmount = Number(document.getElementById("shopping-amount").value);
+
+      if (!Number.isFinite(shoppingAmount) || shoppingAmount < 19999) {
+        showStatus(claimStatus, "Bill amount must be ₹19,999 or more.", "error");
+        return;
+      }
+      if (!billBase64Data) {
+        showStatus(claimStatus, "Please upload or capture your shopping bill photo.", "error");
+        return;
+      }
+
+      const submitBtn = document.getElementById("submit-claim-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Processing...";
+      showStatus(claimStatus, "Checking bill & assigning coupon...", "info");
+
+      try {
+        const res = await fetch(`${WORKER_API_URL}/api/claim-coupon`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            uid: currentUser.uid,
+            email: currentUser.email,
+            customerName,
+            city,
+            destination,
+            shopName,
+            shoppingAmount,
+            billImageBase64: billBase64Data,
+            billMime: billMimeType
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showStatus(claimStatus, data.error || "Could not claim coupon.", "error");
+          if (data.existingClaim) {
+            showCouponResult(data.existingClaim, false);
+          }
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Claim Trip Coupon";
+          return;
+        }
+
+        showStatus(claimStatus, data.message || "Coupon unlocked!", "success");
+        showCouponResult(data.claim, true);
+        fetchClaimStatus(currentUser.uid);
+      } catch (err) {
+        showStatus(claimStatus, "Network error while contacting server. Please retry.", "error");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Claim Trip Coupon";
+      }
+    });
+  </script>
+</body>
+</html>

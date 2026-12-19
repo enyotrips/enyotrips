@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff1f2" />
+  <title>EnYo Trips — Super Admin Command Portal</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --brand-primary: #e11d48;
+      --brand-primary-hover: #be123c;
+      --brand-primary-soft: #fff1f2;
+      --brand-primary-border: #fecdd3;
+      --brand-gradient: linear-gradient(135deg, #e11d48 0%, #f43f5e 55%, #fb7185 100%);
+      --bg-app: #faf9f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f5f3f2;
+      --text-primary: #141418;
+      --text-secondary: #52525b;
+      --text-tertiary: #71717a;
+      --border-light: rgba(20, 20, 24, 0.08);
+      --border-medium: rgba(20, 20, 24, 0.14);
+      --shadow-sm: 0 4px 14px rgba(20, 20, 24, 0.05);
+      --shadow-md: 0 14px 34px rgba(20, 20, 24, 0.08), 0 4px 12px rgba(225, 29, 72, 0.05);
+      --shadow-pink: 0 10px 26px -6px rgba(225, 29, 72, 0.34);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(251, 113, 133, 0.07), transparent 40%),
+        radial-gradient(circle at 92% 14%, rgba(225, 29, 72, 0.05), transparent 36%),
+        var(--bg-app);
+      color: var(--text-primary);
+      margin: 0;
+      min-height: 100dvh;
+      overflow-x: clip;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-rose {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      box-shadow: var(--shadow-pink);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-rose:hover { filter: brightness(1.05); }
+    .btn-rose:active { transform: scale(0.97); }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+    .nav-pill:hover {
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary);
+    }
+    .nav-pill.active {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 1;
+      min-height: 36px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--border-medium);
+      background: #ffffff;
+      transition: transform 0.15s ease;
+      cursor: pointer;
+    }
+    .cal-cell:hover:not(:disabled) { transform: scale(1.05); border-color: var(--brand-primary); }
+    .cal-cell.available { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .cal-cell.unavailable { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .cal-cell.past { background: #e4e4e7; border-color: transparent; color: #a1a1aa; cursor: not-allowed; }
+    .cal-cell.empty { border: none; background: transparent; cursor: default; }
+
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(225, 29, 72, 0.24); border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Toast Container -->
+  <div id="toast-stack" class="fixed top-4 right-4 z-[9999] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" onclick="window.toggleMobileDrawer(false)" class="fixed inset-0 bg-zinc-950/45 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <div class="min-h-dvh flex">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-dvh w-72 glass-panel border-r border-zinc-200/70 flex flex-col justify-between p-4 -translate-x-full lg:translate-x-0 transition-transform duration-300 overflow-y-auto custom-scroll">
+      <div>
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-zinc-200/70">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl btn-rose flex items-center justify-center shrink-0">
+              <i data-lucide="compass" class="w-5 h-5 text-white"></i>
+            </div>
+            <div>
+              <div class="font-extrabold text-base tracking-tight text-zinc-900 leading-none">EnYo Trips</div>
+              <div class="text-[11px] font-bold text-rose-600 mt-1">Super Admin Command</div>
+            </div>
+          </div>
+          <button type="button" onclick="window.toggleMobileDrawer(false)" class="lg:hidden p-2 rounded-xl bg-zinc-100 text-zinc-700" aria-label="Close Menu">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Super Admin Preview Mode & Optional Auth Badge -->
+        <div id="admin-session-card" class="p-3 rounded-2xl bg-rose-50/90 border border-rose-200/80 mb-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-rose-700 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Direct Preview Mode
+            </span>
+            <button type="button" onclick="window.openAdminAuthModal()" class="text-[11px] font-bold text-rose-700 underline">Switch / Sign In</button>
+          </div>
+          <div id="admin-identity-label" class="text-xs font-bold text-zinc-800 mt-1 truncate">admin@enyotrips.in</div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="flex flex-col gap-1.5" aria-label="Admin Modules">
+          <button type="button" onclick="window.setAdminTab('overview')" data-nav="overview" class="nav-pill active">
+            <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i> Executive Overview</span>
+          </button>
+          <button type="button" onclick="window.setAdminTab('agencies')" data-nav="agencies" class="nav-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="building-2" class="w-4 h-4"></i> Agency Governance</span>
+            <span id="badge-pending-agencies" class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-rose-100 text-rose-700">0</span>
+          </button>
+          <button type="button" onclick="window.setAdminTab('packages')" data-nav="packages" class="nav-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="map-pinned" class="w-4 h-4"></i> Package Inventory</span>
+            <span id="badge-total-packages" class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-zinc-100 text-zinc-700">0</span>
+          </button>
+          <button type="button" onclick="window.setAdminTab('bookings')" data-nav="bookings" class="nav-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="briefcase" class="w-4 h-4"></i> Bookings &amp; Checkout</span>
+            <span id="badge-total-bookings" class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-zinc-100 text-zinc-700">0</span>
+          </button>
+          <button type="button" onclick="window.setAdminTab('traffic')" data-nav="traffic" class="nav-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Traffic &amp; Geo Analytics</span>
+          </button>
+          <button type="button" onclick="window.setAdminTab('inquiries')" data-nav="inquiries" class="nav-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="headphones" class="w-4 h-4"></i> Inquiries &amp; Support</span>
+            <span id="badge-open-inquiries" class="px-2 py-0.5 text-[10px] font-extrabold rounded-full bg-amber-100 text-amber-800">0</span>
+          </button>
+          <button type="button" onclick="window.setAdminTab('reports')" data-nav="reports" class="nav-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Sales &amp; Ledger CSV</span>
+          </button>
+          <button type="button" onclick="window.setAdminTab('coupons')" data-nav="coupons" class="nav-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="ticket-percent" class="w-4 h-4"></i> Promo Coupons</span>
+          </button>
+          <button type="button" onclick="window.setAdminTab('cms')" data-nav="cms" class="nav-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="file-text" class="w-4 h-4"></i> Policies &amp; Content CMS</span>
+          </button>
+          <button type="button" onclick="window.setAdminTab('audit')" data-nav="audit" class="nav-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="shield-check" class="w-4 h-4"></i> Immutable Audit Logs</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Footer Quick Links -->
+      <div class="pt-4 mt-4 border-t border-zinc-200/70 flex flex-col gap-2">
+        <a href="index.html" target="_blank" rel="noopener" class="w-full py-2.5 px-3.5 rounded-xl bg-zinc-900 text-white text-xs font-bold flex items-center justify-center gap-2 hover:bg-zinc-800 transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-rose-400"></i>
+          Open Live Marketplace (index.html)
+        </a>
+        <div class="text-[11px] text-zinc-400 text-center font-medium">
+          RTDB: task-app-34359 • EnYo Trips
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Sticky Header -->
+      <header class="sticky top-0 z-30 glass-panel border-b border-zinc-200/70 px-4 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="window.toggleMobileDrawer(true)" class="lg:hidden p-2.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200" aria-label="Open Navigation">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 id="header-page-title" class="text-lg sm:text-xl font-extrabold tracking-tight text-zinc-900 truncate">Executive Overview</h1>
+              <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Live Sync
+              </span>
+            </div>
+            <p id="header-page-subtitle" class="text-xs text-zinc-500 truncate">EnYo Trips marketplace governance, agency approvals, live bookings &amp; telemetry</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.openPackageEditorModal(null)" class="btn-rose px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>New Package</span>
+          </button>
+          <button type="button" onclick="window.exportSalesCsv()" class="px-3.5 py-2 rounded-full text-xs font-bold bg-white border border-zinc-200 text-zinc-700 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition inline-flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Export CSV</span>
+          </button>
+          <button type="button" onclick="window.openAdminAuthModal()" class="px-3 py-2 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition inline-flex items-center gap-1.5">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            <span id="header-admin-badge">Super Admin</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Viewport -->
+      <main id="admin-viewport" class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-zinc-950/55 backdrop-blur-xs overflow-y-auto"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      get,
+      set,
+      push,
+      update,
+      remove
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    /* ========================================================================
+       1. FIREBASE CONFIGURATION (EXACT SYNC WITH INDEX.HTML & CHECKOUT.HTML)
+       ======================================================================== */
+    const firebaseConfig = {
+  apiKey: "AIzaSyBOpQhgkyhXwvFlLBTXmOitRT10QHGyxcI",
+  authDomain: "enyo-trips.firebaseapp.com",
+  databaseURL: "https://enyo-trips-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "enyo-trips",
+  storageBucket: "enyo-trips.firebasestorage.app",
+  messagingSenderId: "315157346123",
+  appId: "1:315157346123:web:af6c111323c64c17a2dace",
+  measurementId: "G-0ZT62855C4"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    const TRIP_TYPES = [
+      "Solo Trip", "Couple Trip", "Honeymoon", "Group Trip", "Family Trip",
+      "Friends Trip", "Duo Trip", "Adventure Trip", "Weekend Trip",
+      "Luxury Trip", "Budget Trip", "Corporate Trip"
+    ];
+
+    /* ========================================================================
+       2. CENTRAL ADMIN STATE
+       ======================================================================== */
+    const adminState = {
+      activeTab: "overview",
+      currentUser: null,
+      adminEmail: "admin@enyotrips.in",
+      adminRole: "Super Admin (Preview Mode)",
+
+      // RTDB Synchronized Collections
+      agencies: {},
+      agencyApplications: {},
+      packages: {},
+      departures: {},
+      bookings: {},
+      bookingIntents: {},
+      checkoutSessions: {},
+      users: {},
+      coupons: {},
+      inquiries: {},
+      customTripRequests: {},
+      supportTickets: {},
+      policies: {},
+      websiteContent: {},
+      auditLogs: [],
+
+      // Telemetry & Cookie Consent nodes (site_traffic/, analytics/, users/)
+      siteTraffic: {},
+      analyticsTraffic: {
+        summary: {},
+        daily: {},
+        routes: {},
+        visitors: {},
+        logs: []
+      },
+
+      // UI Filters & Editor State
+      agencyFilter: "all",
+      packageSearch: "",
+      bookingSearch: "",
+      bookingStatusFilter: "all",
+      editorDates: {},
+      editorItinerary: [{ dayNumber: 1, title: "", description: "", meals: "", hotel: "" }]
+    };
+
+    /* ========================================================================
+       3. UTILITIES: ESCAPING, FORMATTING, TOASTS & AUDIT LOGGER
+       ======================================================================== */
+  const _HTML_ESCAPE_MAP = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    const _INR_FORMATTER = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    });
+
+    const _DATE_FORMATTER = new Intl.DateTimeFormat("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+
+    function esc(val) {
+      if (val === null || val === undefined) return "";
+      return String(val).replace(/[&<>"']/g, (ch) => _HTML_ESCAPE_MAP[ch]);
+    }
+
+    function fmtINR(amount) {
+      const n = Number(amount);
+      if (!Number.isFinite(n)) return "₹0";
+      return _INR_FORMATTER.format(n);
+    }
+
+    function fmtDate(ts) {
+      if (!ts) return "—";
+      const d = ts instanceof Date ? ts : new Date(ts);
+      if (Number.isNaN(d.getTime())) return String(ts);
+      return _DATE_FORMATTER.format(d);
+    }
+
+    function showToast(msg, type = "success", duration = 3800) {
+      const stack = document.getElementById("toast-stack");
+      if (!stack) return;
+
+      const variants = {
+        error: {
+          shell: "border-rose-500/40 bg-zinc-950/95 shadow-rose-950/30",
+          badge: "bg-rose-500/20 text-rose-400 ring-1 ring-rose-500/30",
+          progress: "bg-gradient-to-r from-rose-500 to-pink-500",
+          icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`
+        },
+        info: {
+          shell: "border-amber-400/40 bg-zinc-950/95 shadow-amber-950/30",
+          badge: "bg-amber-400/20 text-amber-300 ring-1 ring-amber-400/30",
+          progress: "bg-gradient-to-r from-amber-400 to-orange-400",
+          icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`
+        },
+        success: {
+          shell: "border-emerald-500/40 bg-zinc-950/95 shadow-emerald-950/30",
+          badge: "bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/30",
+          progress: "bg-gradient-to-r from-emerald-400 to-teal-500",
+          icon: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`
+        }
+      };
+
+      const cfg = variants[type] || variants.success;
+      const el = document.createElement("div");
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.className = `pointer-events-auto relative overflow-hidden w-full max-w-sm text-white backdrop-blur-xl border ${cfg.shell} rounded-2xl shadow-2xl px-3.5 py-3 flex items-center gap-3`;
+      el.style.opacity = "0";
+      el.style.transform = "translateY(-10px) scale(0.96)";
+      el.style.transition = "opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1)";
+
+      el.innerHTML = `
+        <span class="w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${cfg.badge}">
+          ${cfg.icon}
+        </span>
+        <span class="flex-1 text-xs font-semibold leading-snug tracking-tight text-zinc-100">${esc(msg)}</span>
+        <button type="button" aria-label="Dismiss notification" class="w-6 h-6 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 flex items-center justify-center transition-colors shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="ey-toast-bar absolute bottom-0 left-0 h-0.5 w-full ${cfg.progress}" style="transform-origin:left; transition:transform ${duration}ms linear;"></div>
+      `;
+
+      const dismiss = () => {
+        if (el.dataset.closing) return;
+        el.dataset.closing = "1";
+        el.style.opacity = "0";
+        el.style.transform = "translateY(-8px) scale(0.95)";
+        setTimeout(() => el.remove(), 260);
+      };
+
+      el.querySelector("button")?.addEventListener("click", dismiss);
+      stack.appendChild(el);
+
+      requestAnimationFrame(() => {
+        el.style.opacity = "1";
+        el.style.transform = "translateY(0) scale(1)";
+        const bar = el.querySelector(".ey-toast-bar");
+        if (bar) bar.style.transform = "scaleX(0)";
+      });
+
+      const timer = setTimeout(dismiss, duration);
+      el.addEventListener("mouseenter", () => clearTimeout(timer), { once: true });
+    }
+
+    async function logAdminAudit(action, targetType, targetId, reason, metadata = {}) {
+      try {
+        const logRef = push(ref(db, "admin_audit_logs"));
+        const now = Date.now();
+        await set(logRef, {
+          id: logRef.key,
+          action: String(action || "ADMIN_ACTION").trim(),
+          targetType: String(targetType || "system").trim(),
+          targetId: String(targetId || "").trim(),
+          reason: String(reason || "Admin action executed").trim(),
+          actorEmail: adminState.currentUser?.email || adminState.adminEmail || "admin@enyotrips.in",
+          actorUid: adminState.currentUser?.uid || "super-admin-preview",
+          userAgent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 140) : "",
+          metadata,
+          timestamp: now,
+          isoTimestamp: new Date(now).toISOString()
+        });
+      } catch (_) {}
+    }
+
+    let _iconRefreshFrame = null;
+    function refreshIcons() {
+      if (_iconRefreshFrame) cancelAnimationFrame(_iconRefreshFrame);
+      _iconRefreshFrame = requestAnimationFrame(() => {
+        _iconRefreshFrame = null;
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      });
+    }
+    /* ========================================================================
+       4. REAL-TIME FIREBASE LISTENERS (ALL NODES SYNCED)
+       ======================================================================== */
+    function initRealtimeDatabaseSync() {
+      // 1. Agencies & Public Agents
+      const mergeAgencySnap = (snap) => {
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          Object.entries(val).forEach(([id, item]) => {
+            if (item && typeof item === "object") {
+              adminState.agencies[id] = { ...(adminState.agencies[id] || {}), id, ...item };
+            }
+          });
+        }
+        renderAdminApp();
+      };
+      onValue(ref(db, "agencies"), mergeAgencySnap, () => {});
+      onValue(ref(db, "public/agents"), mergeAgencySnap, () => {});
+
+      // 2. Agency Applications (both snake_case and camelCase nodes)
+      const mergeAppSnap = (snap) => {
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          Object.entries(val).forEach(([id, item]) => {
+            if (item && typeof item === "object") {
+              adminState.agencyApplications[id] = { id, applicationId: id, ...item };
+            }
+          });
+        }
+        renderAdminApp();
+      };
+      onValue(ref(db, "agency_applications"), mergeAppSnap, () => {});
+      onValue(ref(db, "agentApplications"), mergeAppSnap, () => {});
+
+      // 3. Packages & Public Packages
+      const mergePkgSnap = (snap) => {
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          Object.entries(val).forEach(([id, item]) => {
+            if (item && typeof item === "object") {
+              adminState.packages[id] = { id, ...item };
+            }
+          });
+        }
+        renderAdminApp();
+      };
+      onValue(ref(db, "packages"), mergePkgSnap, () => {});
+      onValue(ref(db, "public/packages"), mergePkgSnap, () => {});
+
+      // 4. Package Departures
+      onValue(ref(db, "package_departures"), (snap) => {
+        adminState.departures = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      // 5. Bookings, Booking Intents & Checkout Sessions
+      onValue(ref(db, "bookings"), (snap) => {
+        adminState.bookings = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      onValue(ref(db, "booking_intents"), (snap) => {
+        adminState.bookingIntents = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      onValue(ref(db, "checkout_sessions"), (snap) => {
+        adminState.checkoutSessions = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      // 6. Users
+      onValue(ref(db, "users"), (snap) => {
+        adminState.users = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      // 7. Traffic & Cookie Telemetry (site_traffic/ + analytics/traffic/)
+      onValue(ref(db, "site_traffic"), (snap) => {
+        adminState.siteTraffic = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      onValue(ref(db, "analytics/traffic"), (snap) => {
+        const val = snap.val() || {};
+        adminState.analyticsTraffic.summary = val.summary || {};
+        adminState.analyticsTraffic.daily = val.daily || {};
+        adminState.analyticsTraffic.routes = val.routes || {};
+        adminState.analyticsTraffic.visitors = val.visitors || {};
+        adminState.analyticsTraffic.logs = val.logs
+          ? Object.entries(val.logs).map(([id, l]) => ({ id, ...l })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+          : [];
+        renderAdminApp();
+      }, () => {});
+
+      // 8. Inquiries, Custom Trip Requests & Support Tickets
+      onValue(ref(db, "inquiries"), (snap) => {
+        adminState.inquiries = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      onValue(ref(db, "custom_trip_requests"), (snap) => {
+        adminState.customTripRequests = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      const mergeSupportSnap = (snap) => {
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          Object.entries(val).forEach(([id, item]) => {
+            if (item && typeof item === "object") {
+              adminState.supportTickets[id] = { id, ...item };
+            }
+          });
+        }
+        renderAdminApp();
+      };
+      onValue(ref(db, "supportTickets"), mergeSupportSnap, () => {});
+      onValue(ref(db, "support_tickets"), mergeSupportSnap, () => {});
+
+      // 9. Coupons
+      onValue(ref(db, "coupons"), (snap) => {
+        adminState.coupons = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      // 10. Website Content & Policies
+      onValue(ref(db, "website_content"), (snap) => {
+        adminState.websiteContent = snap.val() || {};
+        renderAdminApp();
+      }, () => {});
+
+      const mergePoliciesSnap = (snap) => {
+        const val = snap.val();
+        if (val && typeof val === "object") {
+          adminState.policies = { ...adminState.policies, ...val };
+        }
+        renderAdminApp();
+      };
+      onValue(ref(db, "policies"), mergePoliciesSnap, () => {});
+      onValue(ref(db, "public/policies"), mergePoliciesSnap, () => {});
+
+      // 11. Immutable Audit Logs
+      onValue(ref(db, "admin_audit_logs"), (snap) => {
+        const val = snap.val();
+        adminState.auditLogs = val && typeof val === "object"
+          ? Object.entries(val).map(([id, l]) => ({ id, ...l })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+          : [];
+        renderAdminApp();
+      }, () => {});
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      adminState.currentUser = user;
+      if (user) {
+        adminState.adminEmail = user.email || "admin@enyotrips.in";
+        adminState.adminRole = "Authenticated Super Admin";
+      } else {
+        adminState.adminEmail = "admin@enyotrips.in";
+        adminState.adminRole = "Super Admin (Preview Mode)";
+      }
+      updateSessionBadges();
+    }, () => {});
+
+    function updateSessionBadges() {
+      const idLabel = document.getElementById("admin-identity-label");
+      const hdrBadge = document.getElementById("header-admin-badge");
+      if (idLabel) idLabel.textContent = adminState.adminEmail;
+      if (hdrBadge) hdrBadge.textContent = adminState.currentUser ? (adminState.currentUser.displayName || "Admin Active") : "Preview Admin";
+    }
+
+    /* ========================================================================
+       5. NAVIGATION & MODAL CONTROLLER
+       ======================================================================== */
+    const TAB_META = {
+      overview: { title: "Executive Overview", sub: "Real-time EnYo Trips GMV, verified agencies, live bookings & visitor telemetry" },
+      agencies: { title: "Agency Governance", sub: "Approve applications, issue AGT-XXXXXX IDs, verify or suspend travel partners" },
+      packages: { title: "Package Inventory", sub: "Create, inspect & edit domestic/international itineraries, rates & departure calendars" },
+      bookings: { title: "Bookings & Checkout Monitor", sub: "Track bookings, checkout_sessions, @ ₹0 advances, remaining balances & status updates" },
+      traffic: { title: "Traffic & Geo Analytics", sub: "Cookie consent acceptance rate, device split, state/district geo distribution & live logs" },
+      inquiries: { title: "Inquiries & Support Desk", sub: "Respond to custom trip inquiries and traveller support tickets" },
+      reports: { title: "Sales & Agency Reports", sub: "Agency-wise revenue breakdown and one-click CSV ledger export" },
+      coupons: { title: "Promo Coupons Engine", sub: "Manage active discount codes synced directly with checkout.html" },
+      cms: { title: "Website Content & Policies CMS", sub: "Edit Booking, Payment, Cancellation, Refund, Terms & Privacy policies live" },
+      audit: { title: "Immutable Admin Audit Logs", sub: "Tamper-evident chronological trail of all administrative actions & reasons" }
+    };
+
+    window.setAdminTab = function(tabName) {
+      adminState.activeTab = tabName;
+      window.toggleMobileDrawer(false);
+      document.querySelectorAll(".nav-pill").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === tabName);
+      });
+      const meta = TAB_META[tabName] || TAB_META.overview;
+      const tEl = document.getElementById("header-page-title");
+      const sEl = document.getElementById("header-page-subtitle");
+      if (tEl) tEl.textContent = meta.title;
+      if (sEl) sEl.textContent = meta.sub;
+      renderAdminApp();
+    };
+
+    window.toggleMobileDrawer = function(open) {
+      const sb = document.getElementById("admin-sidebar");
+      const bd = document.getElementById("mobile-backdrop");
+      if (!sb || !bd) return;
+      if (open) {
+        sb.classList.remove("-translate-x-full");
+        bd.classList.remove("hidden");
+      } else {
+        sb.classList.add("-translate-x-full");
+        bd.classList.add("hidden");
+      }
+    };
+
+    function openModal(innerHtml) {
+      const root = document.getElementById("modal-root");
+      if (!root) return;
+      root.innerHTML = innerHtml;
+      root.classList.remove("hidden");
+      root.classList.add("flex");
+      refreshIcons();
+    }
+
+    window.closeModal = function() {
+      const root = document.getElementById("modal-root");
+      if (!root) return;
+      root.classList.add("hidden");
+      root.classList.remove("flex");
+      root.innerHTML = "";
+    };
+
+    /* ========================================================================
+       6. OPTIONAL SUPER ADMIN SIGN-IN / SWITCH MODAL
+       ======================================================================== */
+    window.openAdminAuthModal = function() {
+      const user = adminState.currentUser;
+      openModal(`
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 bg-white shadow-2xl border border-rose-100">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-600">EnYo Trips Admin Auth</span>
+            <button type="button" onclick="window.closeModal()" class="p-1.5 rounded-full bg-zinc-100 text-zinc-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <h2 class="text-xl font-extrabold text-zinc-900 mb-1">Super Admin Session Control</h2>
+          <p class="text-xs text-zinc-500 mb-4">
+            Portal runs in Direct Preview Mode without a login wall. Optionally sign in with your Firebase Admin account so audit logs record your authenticated UID.
+          </p>
+
+          ${user ? `
+            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 mb-4">
+              <div class="text-xs font-extrabold text-emerald-800">Signed In as Authenticated Admin</div>
+              <div class="text-sm font-bold text-zinc-900 mt-0.5">${esc(user.email)}</div>
+              <div class="text-[11px] text-zinc-500">UID: ${esc(user.uid)}</div>
+            </div>
+            <button type="button" onclick="window.adminSignOut()" class="w-full py-2.5 rounded-full bg-zinc-900 text-white text-xs font-bold">Sign Out to Preview Mode</button>
+          ` : `
+            <form onsubmit="event.preventDefault(); window.adminEmailLogin(this);" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Admin Email</label>
+                <input name="email" type="email" required value="admin@enyotrips.in" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Password</label>
+                <input name="password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-full btn-rose text-xs font-bold">Sign In with Admin Credentials</button>
+            </form>
+            <button type="button" onclick="window.adminGoogleLogin()" class="w-full mt-2.5 py-2.5 rounded-full border border-zinc-300 bg-white text-zinc-800 text-xs font-bold hover:bg-zinc-50">
+              Continue with Google Admin Account
+            </button>
+          `}
+        </div>
+      `);
+    };
+
+    window.adminEmailLogin = async function(form) {
+      const fd = new FormData(form);
+      try {
+        await signInWithEmailAndPassword(auth, String(fd.get("email") || "").trim(), String(fd.get("password") || ""));
+        showToast("Authenticated as Super Admin!", "success");
+        window.closeModal();
+      } catch (err) {
+        showToast(err?.message || "Admin sign-in failed.", "error");
+      }
+    };
+
+    window.adminGoogleLogin = async function() {
+      try {
+        await signInWithPopup(auth, googleProvider);
+        showToast("Signed in with Google Admin!", "success");
+        window.closeModal();
+      } catch (err) {
+        showToast(err?.message || "Google sign-in failed.", "error");
+      }
+    };
+
+    window.adminSignOut = async function() {
+      try { await signOut(auth); } catch (_) {}
+      showToast("Switched back to Direct Preview Mode.", "info");
+      window.closeModal();
+    };
+
+    /* ========================================================================
+       7. AGENCY GOVERNANCE: APPROVE (ISSUE AGT-XXXXXX), VERIFY, SUSPEND
+       ======================================================================== */
+    function generateUniqueAgentId() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const candidate = `AGT-${code}`;
+      return adminState.agencies[candidate] ? generateUniqueAgentId() : candidate;
+    }
+
+    window.openApproveApplicationModal = function(appId) {
+      const appObj = adminState.agencyApplications[appId];
+      if (!appObj) return;
+      const suggestedId = generateUniqueAgentId();
+
+      openModal(`
+        <div class="glass-panel rounded-3xl max-w-lg w-full p-6 bg-white shadow-2xl border border-rose-100">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">Approve &amp; Verify Partner</span>
+            <button type="button" onclick="window.closeModal()" class="p-1.5 rounded-full bg-zinc-100 text-zinc-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <h2 class="text-xl font-extrabold text-zinc-900 mb-1">${esc(appObj.companyName || "Travel Agency")}</h2>
+          <p class="text-xs text-zinc-500 mb-4">Owner: ${esc(appObj.ownerName || "—")} • ${esc(appObj.businessEmail || "—")} • ${esc(appObj.city || "")}</p>
+
+          <form onsubmit="event.preventDefault(); window.confirmApproveAgency('${esc(appId)}', this);" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Issued Official Agency ID *</label>
+              <input name="agentId" required value="${esc(suggestedId)}" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm font-extrabold text-rose-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Initial Portal Password (Optional — leave blank for first-time setup)</label>
+              <input name="initialPassword" type="text" placeholder="e.g. EnYoPartner@2026" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Admin Verification Notes / Audit Reason *</label>
+              <input name="auditReason" required value="GST & business credentials verified by EnYo Trips Admin" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-full btn-rose text-xs font-bold">Approve &amp; Sync to Public Marketplace</button>
+              <button type="button" onclick="window.closeModal()" class="px-4 py-2.5 rounded-full border border-zinc-300 text-xs font-bold">Cancel</button>
+            </div>
+          </form>
+        </div>
+      `);
+    };
+
+    window.confirmApproveAgency = async function(appId, form) {
+      const appObj = adminState.agencyApplications[appId];
+      if (!appObj) return;
+      const fd = new FormData(form);
+      const agentId = String(fd.get("agentId") || generateUniqueAgentId()).trim().toUpperCase();
+      const rawPwd = String(fd.get("initialPassword") || "").trim();
+      const reason = String(fd.get("auditReason") || "Approved by Super Admin").trim();
+
+      const agencyRecord = {
+        id: agentId,
+        agentId,
+        uid: appObj.uid || "",
+        companyName: appObj.companyName || "Verified Travel Partner",
+        agencyName: appObj.companyName || "Verified Travel Partner",
+        fullName: appObj.ownerName || "",
+        ownerName: appObj.ownerName || "",
+        email: appObj.businessEmail || "",
+        businessEmail: appObj.businessEmail || "",
+        mobile: appObj.mobile || "",
+        whatsapp: appObj.mobile || "",
+        city: appObj.city || "",
+        state: appObj.stateCountry || "",
+        address: appObj.address || "",
+        yearsExperience: Number(appObj.yearsExperience || 1),
+        registrationNumber: appObj.registrationNumber || "",
+        description: appObj.description || "",
+        logoUrl: appObj.logoUrl || "",
+        coverUrl: appObj.coverUrl || "",
+        gallery: Array.isArray(appObj.gallery) ? appObj.gallery : [],
+        documents: Array.isArray(appObj.documents) ? appObj.documents : [],
+        verified: true,
+        verificationStatus: "VERIFIED",
+        status: "approved",
+        accountStatus: "ACTIVE",
+        passwordSet: Boolean(rawPwd),
+        portalPassword: rawPwd ? btoa(unescape(encodeURIComponent(rawPwd))) : "",
+        tripsCompleted: 0,
+        joinedAt: Date.now(),
+        approvedAt: Date.now()
+      };
+
+      try {
+        await set(ref(db, `agencies/${agentId}`), agencyRecord);
+        await set(ref(db, `public/agents/${agentId}`), agencyRecord);
+
+        const appPatch = {
+          status: "APPROVED",
+          issuedAgentId: agentId,
+          reviewedAt: Date.now()
+        };
+        await update(ref(db, `agency_applications/${appId}`), appPatch).catch(() => {});
+        await update(ref(db, `agentApplications/${appId}`), appPatch).catch(() => {});
+
+        await logAdminAudit("APPROVE_AGENCY", "agency", agentId, reason, {
+          companyName: agencyRecord.companyName,
+          businessEmail: agencyRecord.businessEmail
+        });
+
+        window.closeModal();
+        showToast(`Agency approved! Issued ID: ${agentId}`, "success");
+      } catch (err) {
+        showToast("Approval failed: " + (err?.message || "Database error"), "error");
+      }
+    };
+
+    window.rejectApplication = async function(appId) {
+      const appObj = adminState.agencyApplications[appId];
+      if (!appObj) return;
+      try {
+        await update(ref(db, `agency_applications/${appId}`), { status: "REJECTED", reviewedAt: Date.now() }).catch(() => {});
+        await update(ref(db, `agentApplications/${appId}`), { status: "REJECTED", reviewedAt: Date.now() }).catch(() => {});
+        await logAdminAudit("REJECT_AGENCY_APPLICATION", "agency_application", appId, "Incomplete or invalid verification documents");
+        showToast("Application marked as REJECTED.", "info");
+      } catch {
+        showToast("Unable to update application status.", "error");
+      }
+    };
+
+    window.toggleAgencyAccountStatus = async function(agentId, targetStatus) {
+      const ag = adminState.agencies[agentId];
+      if (!ag) return;
+      const isSuspended = targetStatus === "SUSPENDED";
+      const patch = {
+        verified: !isSuspended,
+        verificationStatus: isSuspended ? "SUSPENDED" : "VERIFIED",
+        status: isSuspended ? "suspended" : "approved",
+        accountStatus: targetStatus,
+        updatedAt: Date.now()
+      };
+      try {
+        await update(ref(db, `agencies/${agentId}`), patch);
+        await update(ref(db, `public/agents/${agentId}`), patch);
+        await logAdminAudit(isSuspended ? "SUSPEND_AGENCY" : "ACTIVATE_AGENCY", "agency", agentId, `Account status changed to ${targetStatus}`);
+        showToast(`Agency ${agentId} updated to ${targetStatus}.`, "success");
+      } catch {
+        showToast("Failed to update agency status.", "error");
+      }
+    };
+
+    /* ========================================================================
+       8. SUPER ADMIN PACKAGE EDITOR & INSPECTOR (FULL SCHEMA SYNC)
+       ======================================================================== */
+    window.openPackageEditorModal = function(pkgId = null) {
+      const pkg = pkgId ? adminState.packages[pkgId] : null;
+      adminState.editorDates = pkg
+        ? JSON.parse(JSON.stringify(adminState.departures[pkgId] || {}))
+        : {};
+      adminState.editorItinerary = (pkg && Array.isArray(pkg.itinerary) && pkg.itinerary.length > 0)
+        ? JSON.parse(JSON.stringify(pkg.itinerary))
+        : [{ dayNumber: 1, title: "", description: "", meals: "", hotel: "" }];
+
+      const advType = pkg
+        ? (pkg.zeroBookingEnabled ? "zero" : pkg.fixedAdvanceAmount ? "fixed" : pkg.advancePercentage ? "percent" : "full")
+        : "percent";
+      const advVal = pkg ? (pkg.fixedAdvanceAmount || pkg.advancePercentage || 20) : 20;
+      const agenciesList = Object.values(adminState.agencies);
+
+      openModal(`
+        <div class="glass-panel rounded-3xl max-w-4xl w-full p-5 sm:p-7 bg-white shadow-2xl border border-rose-100 my-6">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-zinc-200">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-50 text-rose-600">
+                ${pkg ? `Editing Package: ${esc(pkg.id)}` : "Create New Marketplace Package"}
+              </span>
+              <h2 class="text-xl font-extrabold text-zinc-900 mt-1">${pkg ? esc(pkg.title) : "Super Admin Package Publisher"}</h2>
+            </div>
+            <button type="button" onclick="window.closeModal()" class="p-2 rounded-full bg-zinc-100 text-zinc-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+
+          <form onsubmit="event.preventDefault(); window.saveAdminPackage('${pkg ? esc(pkg.id) : ""}', this);" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Package Title *</label>
+                <input name="title" required value="${esc(pkg?.title || "")}" placeholder="e.g. Royal Rajasthan Heritage Tour" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Operating Agency *</label>
+                <select name="agentId" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
+                  <option value="ENYO-DIRECT">EnYo Trips Curated Direct</option>
+                  ${agenciesList.map((a) => `
+                    <option value="${esc(a.id)}" ${(pkg?.agentId === a.id || pkg?.agencyId === a.id) ? "selected" : ""}>
+                      ${esc(a.companyName || a.agencyName)} (${esc(a.id)})
+                    </option>
+                  `).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Primary Destination *</label>
+                <input name="destination" required value="${esc(pkg?.destination || "")}" placeholder="e.g. Rajasthan, Bali, Kerala" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Country *</label>
+                <input name="country" required value="${esc(pkg?.country || "India")}" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Domestic / International *</label>
+                <select name="scope" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
+                  <option value="domestic" ${(pkg?.scope || "domestic") === "domestic" ? "selected" : ""}>Domestic</option>
+                  <option value="international" ${pkg?.scope === "international" ? "selected" : ""}>International</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Trip Type *</label>
+                <select name="tripType" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
+                  ${TRIP_TYPES.map((t) => `<option value="${esc(t)}" ${(pkg?.tripType || "Family Trip") === t ? "selected" : ""}>${esc(t)}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Days &amp; Nights *</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <input name="days" type="number" min="1" max="60" required value="${esc(pkg?.days || 5)}" placeholder="Days" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+                  <input name="nights" type="number" min="0" max="60" required value="${esc(pkg?.nights ?? 4)}" placeholder="Nights" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Group Capacity (Min / Max Pax) *</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <input name="minGroupSize" type="number" min="1" required value="${esc(pkg?.minGroupSize || 2)}" placeholder="Min" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+                  <input name="maxGroupSize" type="number" min="1" required value="${esc(pkg?.maxGroupSize || 15)}" placeholder="Max" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Cities Covered (Comma Separated) *</label>
+                <input name="citiesCovered" required value="${esc(Array.isArray(pkg?.citiesCovered) ? pkg.citiesCovered.join(", ") : (pkg?.citiesCovered || ""))}" placeholder="Jaipur, Udaipur, Jodhpur" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+            </div>
+
+            <!-- Pricing & Advance Rules -->
+            <div class="p-4 rounded-2xl bg-rose-50/80 border border-rose-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-rose-900 mb-1">Base Rate Per Person (₹) *</label>
+                <input name="baseRate" type="number" min="0" required value="${esc(pkg?.originalPrice || pkg?.price || 19999)}" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-rose-900 mb-1">Discount (%)</label>
+                <input name="discountPercent" type="number" min="0" max="95" value="${esc(pkg?.discountPercent || 0)}" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-rose-900 mb-1">Advance Payment Rule *</label>
+                <select name="advanceType" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-sm font-bold">
+                  <option value="zero" ${advType === "zero" ? "selected" : ""}>@ ₹0 Booking Enabled</option>
+                  <option value="percent" ${advType === "percent" ? "selected" : ""}>Advance Percentage (%)</option>
+                  <option value="fixed" ${advType === "fixed" ? "selected" : ""}>Fixed Advance (₹)</option>
+                  <option value="full" ${advType === "full" ? "selected" : ""}>100% Full Payment</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-rose-900 mb-1">Advance Value (% or ₹)</label>
+                <input name="advanceValue" type="number" min="0" value="${esc(advVal)}" class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white text-sm font-bold" />
+              </div>
+            </div>
+
+            <!-- Interactive 3-Month Departure Calendar -->
+            <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <div class="text-xs font-extrabold text-zinc-900">Departure Calendar (Syncs to package_departures/ &amp; departureDates)</div>
+                  <div class="text-[11px] text-zinc-500">Click date: Available (Green) → Sold Out (Red) → Unscheduled (White)</div>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="font-bold text-zinc-600">Default Seats:</span>
+                  <input id="admin-cal-seats" type="number" min="1" max="200" value="15" class="w-16 px-2 py-1 rounded-lg border border-zinc-300 bg-white font-bold" />
+                </div>
+              </div>
+              <div id="admin-editor-calendar-wrap">${renderEditorCalendarHtml()}</div>
+            </div>
+
+            <!-- Cover Image & Description -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Cover Image URL *</label>
+                <input name="coverImage" required value="${esc(pkg?.coverImage || "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1600&q=80")}" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Publication Status *</label>
+                <select name="status" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm font-bold">
+                  <option value="published" ${(pkg?.status || "published") === "published" ? "selected" : ""}>Published (Live on Marketplace)</option>
+                  <option value="draft" ${pkg?.status === "draft" ? "selected" : ""}>Draft / Hidden</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Overview Description *</label>
+              <textarea name="description" rows="2" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">${esc(pkg?.description || "")}</textarea>
+            </div>
+
+            <!-- Stay, Cab, Meals, Other -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Stay / Hotel Details</label>
+                <input name="hotelInfo" value="${esc(pkg?.hotelInfo || "")}" placeholder="4-Star Boutique Hotels" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Cab / Transport</label>
+                <input name="transportation" value="${esc(pkg?.transportation || "")}" placeholder="Private AC Sedan / SUV" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Meals Plan</label>
+                <input name="mealsInfo" value="${esc(pkg?.mealsInfo || "")}" placeholder="Daily Breakfast & Dinner" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Other Perks</label>
+                <input name="otherDetails" value="${esc(pkg?.otherDetails || "")}" placeholder="24x7 Trip Coordinator" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+            </div>
+
+            <!-- Inclusions & Exclusions -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Inclusions (One per line) *</label>
+                <textarea name="inclusions" rows="3" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">${esc(Array.isArray(pkg?.inclusions) ? pkg.inclusions.join("\n") : "4-Star Hotel Stay\nDaily Breakfast & Dinner\nPrivate AC Transfers & Sightseeing")}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Exclusions (One per line) *</label>
+                <textarea name="exclusions" rows="3" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">${esc(Array.isArray(pkg?.exclusions) ? pkg.exclusions.join("\n") : "Airfare / Train Tickets\nPersonal Expenses & Entry Fees")}</textarea>
+              </div>
+            </div>
+
+            <!-- Day-by-Day Itinerary -->
+            <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-zinc-900">Day-by-Day Itinerary</span>
+                <button type="button" onclick="window.adminAddItineraryDay()" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">+ Add Day</button>
+              </div>
+              <div id="admin-itinerary-list" class="space-y-2">${renderEditorItineraryHtml()}</div>
+            </div>
+
+            <!-- Terms, Cancellation & Refund Policies -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Terms &amp; Conditions *</label>
+                <textarea name="termsAndConditions" rows="2" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-xs">${esc(pkg?.termsAndConditions || "Remaining balance due before 11:59 PM on the day prior to departure.")}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Cancellation Policy *</label>
+                <textarea name="cancellationPolicy" rows="2" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-xs">${esc(pkg?.cancellationPolicy || "Free cancellation up to 15 days prior to departure.")}</textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Refund Policy *</label>
+                <textarea name="refundPolicy" rows="2" required class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-xs">${esc(pkg?.refundPolicy || "Eligible refunds credited within 5-7 business days.")}</textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-zinc-200">
+              <button type="button" onclick="window.closeModal()" class="px-4 py-2.5 rounded-full border border-zinc-300 text-xs font-bold">Cancel</button>
+              <button type="submit" class="px-6 py-2.5 rounded-full btn-rose text-xs font-bold">Save &amp; Sync Package to RTDB</button>
+            </div>
+          </form>
+        </div>
+      `);
+    };
+
+    function renderEditorCalendarHtml() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      return `<div class="grid grid-cols-1 md:grid-cols-3 gap-3">` + [0, 1, 2].map((offset) => {
+        const refD = new Date(today.getFullYear(), today.getMonth() + offset, 1);
+        const yr = refD.getFullYear();
+        const mo = refD.getMonth();
+        const label = refD.toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+        const firstDay = refD.getDay();
+        const totalDays = new Date(yr, mo + 1, 0).getDate();
+        let cells = "";
+        for (let b = 0; b < firstDay; b++) cells += `<div class="cal-cell empty"></div>`;
+        for (let d = 1; d <= totalDays; d++) {
+          const cd = new Date(yr, mo, d);
+          const iso = `${yr}-${String(mo + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const isPast = cd < today;
+          const entry = adminState.editorDates[iso];
+          let cls = "";
+          let sub = "";
+          if (isPast) cls = "past";
+          else if (entry?.status === "available") { cls = "available"; sub = `<span class="text-[8px]">${entry.availableSeats || 15}s</span>`; }
+          else if (entry?.status === "unavailable") { cls = "unavailable"; sub = `<span class="text-[8px]">Full</span>`; }
+          cells += `<button type="button" class="cal-cell ${cls}" ${isPast ? "disabled" : `onclick="window.adminToggleEditorDate('${iso}')"`}><span>${d}</span>${sub}</button>`;
+        }
+        return `
+          <div class="p-3 rounded-xl bg-white border border-zinc-200">
+            <div class="text-xs font-extrabold text-center mb-2">${esc(label)}</div>
+            <div class="grid grid-cols-7 text-center text-[10px] font-bold text-zinc-400 mb-1"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+            <div class="grid grid-cols-7 gap-1">${cells}</div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    window.adminToggleEditorDate = function(iso) {
+      const seats = Number(document.getElementById("admin-cal-seats")?.value || 15);
+      const curr = adminState.editorDates[iso];
+      if (!curr) adminState.editorDates[iso] = { departureDate: iso, status: "available", availableSeats: seats };
+      else if (curr.status === "available") adminState.editorDates[iso] = { departureDate: iso, status: "unavailable", availableSeats: 0 };
+      else delete adminState.editorDates[iso];
+      const wrap = document.getElementById("admin-editor-calendar-wrap");
+      if (wrap) wrap.innerHTML = renderEditorCalendarHtml();
+    };
+
+    function renderEditorItineraryHtml() {
+      return adminState.editorItinerary.map((day, idx) => `
+        <div class="p-3 rounded-xl bg-white border border-zinc-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-rose-600">Day ${idx + 1}</span>
+            ${adminState.editorItinerary.length > 1 ? `<button type="button" onclick="window.adminRemoveItineraryDay(${idx})" class="text-[11px] font-bold text-rose-600">Remove</button>` : ""}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input value="${esc(day.title || "")}" oninput="window.adminUpdateItinerary(${idx}, 'title', this.value)" placeholder="Day Title" class="px-2.5 py-1.5 rounded-lg border border-zinc-300 text-xs" />
+            <input value="${esc(day.meals || "")}" oninput="window.adminUpdateItinerary(${idx}, 'meals', this.value)" placeholder="Meals" class="px-2.5 py-1.5 rounded-lg border border-zinc-300 text-xs" />
+            <input value="${esc(day.hotel || "")}" oninput="window.adminUpdateItinerary(${idx}, 'hotel', this.value)" placeholder="Hotel / Stay" class="px-2.5 py-1.5 rounded-lg border border-zinc-300 text-xs" />
+          </div>
+          <textarea rows="2" oninput="window.adminUpdateItinerary(${idx}, 'description', this.value)" placeholder="Day schedule & sightseeing..." class="w-full px-2.5 py-1.5 rounded-lg border border-zinc-300 text-xs">${esc(day.description || "")}</textarea>
+        </div>
+      `).join("");
+    }
+
+    window.adminAddItineraryDay = function() {
+      adminState.editorItinerary.push({ dayNumber: adminState.editorItinerary.length + 1, title: "", description: "", meals: "", hotel: "" });
+      const el = document.getElementById("admin-itinerary-list");
+      if (el) el.innerHTML = renderEditorItineraryHtml();
+    };
+
+    window.adminRemoveItineraryDay = function(idx) {
+      if (adminState.editorItinerary.length <= 1) return;
+      adminState.editorItinerary.splice(idx, 1);
+      adminState.editorItinerary.forEach((d, i) => { d.dayNumber = i + 1; });
+      const el = document.getElementById("admin-itinerary-list");
+      if (el) el.innerHTML = renderEditorItineraryHtml();
+    };
+
+    window.adminUpdateItinerary = function(idx, key, val) {
+      if (adminState.editorItinerary[idx]) adminState.editorItinerary[idx][key] = val;
+    };
+
+    window.saveAdminPackage = async function(existingId, form) {
+      const fd = new FormData(form);
+      const pkgId = existingId || ("PKG-" + Date.now().toString(36).toUpperCase());
+      const agentId = String(fd.get("agentId") || "ENYO-DIRECT");
+      const agObj = adminState.agencies[agentId] || {};
+      const agencyName = agentId === "ENYO-DIRECT" ? "EnYo Trips Curated" : (agObj.companyName || agObj.agencyName || "Verified Partner");
+
+      const days = Math.max(1, Number(fd.get("days") || 1));
+      const nights = Math.max(0, Number(fd.get("nights") ?? (days - 1)));
+      const baseRate = Math.max(0, Number(fd.get("baseRate") || 0));
+      const discountPercent = Math.min(95, Math.max(0, Number(fd.get("discountPercent") || 0)));
+      const finalPrice = discountPercent > 0 ? Math.round(baseRate - (baseRate * discountPercent) / 100) : baseRate;
+
+      const advType = String(fd.get("advanceType") || "full");
+      const advVal = Number(fd.get("advanceValue") || 0);
+      const status = String(fd.get("status") || "published");
+
+      const departureDatesArray = Object.entries(adminState.editorDates)
+        .filter(([, v]) => v && v.status === "available")
+        .map(([iso]) => iso)
+        .sort();
+
+      const pkgPayload = {
+        id: pkgId,
+        agentId,
+        agencyId: agentId,
+        agentName: agencyName,
+        agentAvatar: agObj.logoUrl || agObj.photoUrl || "",
+        title: String(fd.get("title") || "").trim(),
+        destination: String(fd.get("destination") || "").trim(),
+        country: String(fd.get("country") || "India").trim(),
+        scope: String(fd.get("scope") || "domestic"),
+        tripType: String(fd.get("tripType") || "Family Trip"),
+        days,
+        nights,
+        duration: `${days}D / ${nights}N`,
+        minGroupSize: Math.max(1, Number(fd.get("minGroupSize") || 2)),
+        maxGroupSize: Math.max(1, Number(fd.get("maxGroupSize") || 15)),
+        citiesCovered: String(fd.get("citiesCovered") || "").split(",").map((s) => s.trim()).filter(Boolean),
+        originalPrice: baseRate,
+        discountPercent,
+        price: finalPrice,
+        currency: "INR",
+        zeroBookingEnabled: advType === "zero",
+        advancePercentage: advType === "percent" ? advVal : null,
+        fixedAdvanceAmount: advType === "fixed" ? advVal : null,
+        coverImage: String(fd.get("coverImage") || "").trim(),
+        gallery: [String(fd.get("coverImage") || "").trim()],
+        description: String(fd.get("description") || "").trim(),
+        hotelInfo: String(fd.get("hotelInfo") || "").trim(),
+        transportation: String(fd.get("transportation") || "").trim(),
+        mealsInfo: String(fd.get("mealsInfo") || "").trim(),
+        otherDetails: String(fd.get("otherDetails") || "").trim(),
+        inclusions: String(fd.get("inclusions") || "").split("\n").map((s) => s.trim()).filter(Boolean),
+        exclusions: String(fd.get("exclusions") || "").split("\n").map((s) => s.trim()).filter(Boolean),
+        itinerary: adminState.editorItinerary.filter((d) => d.title || d.description).map((d, i) => ({ ...d, dayNumber: i + 1 })),
+        termsAndConditions: String(fd.get("termsAndConditions") || "").trim(),
+        cancellationPolicy: String(fd.get("cancellationPolicy") || "").trim(),
+        refundPolicy: String(fd.get("refundPolicy") || "").trim(),
+        departureDates: departureDatesArray,
+        status,
+        published: status === "published",
+        updatedAt: Date.now(),
+        createdAt: adminState.packages[pkgId]?.createdAt || Date.now()
+      };
+
+      const depMap = {};
+      Object.entries(adminState.editorDates).forEach(([iso, obj]) => {
+        if (obj && obj.status) {
+          depMap[iso] = {
+            packageId: pkgId,
+            agentId,
+            departureDate: iso,
+            status: obj.status,
+            availableSeats: obj.status === "available" ? Number(obj.availableSeats || 15) : 0
+          };
+        }
+      });
+
+      try {
+        await set(ref(db, `packages/${pkgId}`), pkgPayload);
+        if (status === "published") {
+          await set(ref(db, `public/packages/${pkgId}`), pkgPayload);
+        } else {
+          await remove(ref(db, `public/packages/${pkgId}`));
+        }
+        await set(ref(db, `package_departures/${pkgId}`), depMap);
+
+        await logAdminAudit(existingId ? "UPDATE_PACKAGE" : "CREATE_PACKAGE", "package", pkgId, `Saved package '${pkgPayload.title}' (${status})`);
+        window.closeModal();
+        showToast("Package & departure calendar synced to Firebase!", "success");
+      } catch (err) {
+        showToast("Failed to save package: " + (err?.message || "Error"), "error");
+      }
+    };
+
+    window.deleteAdminPackage = async function(pkgId) {
+      const pkg = adminState.packages[pkgId];
+      if (!pkg) return;
+      try {
+        await remove(ref(db, `packages/${pkgId}`));
+        await remove(ref(db, `public/packages/${pkgId}`));
+        await remove(ref(db, `package_departures/${pkgId}`));
+        delete adminState.packages[pkgId];
+        await logAdminAudit("DELETE_PACKAGE", "package", pkgId, `Removed package '${pkg.title || pkgId}' from marketplace`);
+        showToast("Package deleted from marketplace.", "info");
+        renderAdminApp();
+      } catch {
+        showToast("Unable to delete package.", "error");
+      }
+    };
+
+    /* ========================================================================
+       9. BOOKING STATUS GOVERNANCE (WITH MANDATORY AUDIT REASON)
+       ======================================================================== */
+    window.openBookingActionModal = function(bookingId) {
+      const b = adminState.bookings[bookingId];
+      if (!b) return;
+      openModal(`
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 bg-white shadow-2xl border border-rose-100">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-50 text-rose-600">#${esc(bookingId)}</span>
+            <button type="button" onclick="window.closeModal()" class="p-1.5 rounded-full bg-zinc-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <h2 class="text-lg font-extrabold text-zinc-900 mb-1">${esc(b.packageName || "Booking Governance")}</h2>
+          <p class="text-xs text-zinc-500 mb-4">Customer: ${esc(b.customerName || b.leadName || "Traveller")} • Departure: ${esc(b.departureDate || "—")}</p>
+
+          <form onsubmit="event.preventDefault(); window.submitBookingStatusChange('${esc(bookingId)}', this);" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Booking Status *</label>
+              <select name="status" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm font-bold">
+                ${["CONFIRMED", "FULLY PAID", "PARTIAL PAID", "@ ₹0 BOOKED", "COMPLETED", "CANCELLED", "REFUND PENDING", "REFUNDED"].map((st) => `
+                  <option value="${st}" ${(b.status || "").toUpperCase() === st ? "selected" : ""}>${st}</option>
+                `).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Payment Status *</label>
+              <select name="paymentStatus" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm font-bold">
+                ${["PAID", "PARTIAL", "PENDING", "@ ₹0 BOOKED", "REFUNDED"].map((ps) => `
+                  <option value="${ps}" ${(b.paymentStatus || "").toUpperCase() === ps ? "selected" : ""}>${ps}</option>
+                `).join("")}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Remaining Balance (₹)</label>
+              <input name="remainingAmount" type="number" min="0" value="${Number(b.remainingAmount ?? 0)}" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Mandatory Audit Reason *</label>
+              <input name="reason" required placeholder="e.g. Verified UTR balance settlement / Customer cancellation before cutoff" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm" />
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="flex-1 py-2.5 rounded-full btn-rose text-xs font-bold">Update &amp; Log Audit</button>
+              <button type="button" onclick="window.closeModal()" class="px-4 py-2.5 rounded-full border border-zinc-300 text-xs font-bold">Cancel</button>
+            </div>
+          </form>
+        </div>
+      `);
+    };
+
+    window.submitBookingStatusChange = async function(bookingId, form) {
+      const fd = new FormData(form);
+      const status = String(fd.get("status") || "CONFIRMED");
+      const paymentStatus = String(fd.get("paymentStatus") || "PAID");
+      const remainingAmount = Math.max(0, Number(fd.get("remainingAmount") || 0));
+      const reason = String(fd.get("reason") || "").trim();
+
+      try {
+        await update(ref(db, `bookings/${bookingId}`), {
+          status,
+          paymentStatus,
+          remainingAmount,
+          updatedAt: Date.now()
+        });
+        await logAdminAudit("UPDATE_BOOKING_STATUS", "booking", bookingId, reason, { status, paymentStatus, remainingAmount });
+        window.closeModal();
+        showToast(`Booking ${bookingId} updated & recorded in Audit Logs.`, "success");
+      } catch {
+        showToast("Failed to update booking.", "error");
+      }
+    };
+
+    /* ========================================================================
+       10. CSV EXPORT LEDGER (EnYo-Trips-Sales-Ledger-YYYY-MM-DD.csv)
+       ======================================================================== */
+    window.exportSalesCsv = function() {
+      const rows = [
+        ["Booking ID", "Package Title", "Agency Name", "Customer", "Departure Date", "Total Amount (INR)", "Paid Amount (INR)", "Remaining (INR)", "Status", "Payment Status"]
+      ];
+      Object.entries(adminState.bookings).forEach(([id, b]) => {
+        const total = Number(b.totalAmount ?? b.amount ?? 0);
+        const rem = Number(b.remainingAmount ?? 0);
+        const paid = Number(b.paidAmount ?? Math.max(0, total - rem));
+        const agName = adminState.agencies[b.agencyId]?.companyName || b.agencyName || "EnYo Trips Partner";
+        rows.push([
+          id,
+          b.packageName || "",
+          agName,
+          b.customerName || b.leadName || "",
+          b.departureDate || "",
+          total,
+          paid,
+          rem,
+          b.status || "",
+          b.paymentStatus || ""
+        ]);
+      });
+
+      const csvContent = rows.map((r) => r.map((cell) => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const todayIso = new Date().toISOString().split("T")[0];
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `EnYo-Trips-Sales-Ledger-${todayIso}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Exported EnYo-Trips-Sales-Ledger-${todayIso}.csv`, "success");
+    };
+
+    /* ========================================================================
+       11. TRAFFIC TELEMETRY AGGREGATOR & RESET
+       ======================================================================== */
+    function computeTelemetrySnapshot() {
+      const s = adminState.analyticsTraffic.summary || {};
+      const st = adminState.siteTraffic || {};
+
+      const totalPageViews = Number(s.totalPageViews || st.totalViews || 0);
+      const uniqueVisitors = Number(s.uniqueVisitors || st.uniqueVisitors || Object.keys(adminState.analyticsTraffic.visitors || {}).length || 0);
+      const acceptedCookies = Number(s.acceptedCookies || st.acceptedCookies || 0);
+      const essentialCookies = Number(s.essentialCookies || st.essentialCookies || 0);
+      const totalCookieResponses = acceptedCookies + essentialCookies;
+      const cookieAcceptRate = totalCookieResponses > 0 ? Math.round((acceptedCookies / totalCookieResponses) * 100) : 0;
+
+      const mobileViews = Number(s.mobileViews || st.mobileViews || 0);
+      const desktopViews = Number(s.desktopViews || st.desktopViews || 0);
+
+      // Routes
+      const routesList = Object.values(adminState.analyticsTraffic.routes || {})
+        .sort((a, b) => (b.hits || 0) - (a.hits || 0));
+
+      // Geo distribution (state / district from site_traffic/geo or logs)
+      const geoMap = {};
+      if (st.geo && typeof st.geo === "object") {
+        Object.entries(st.geo).forEach(([region, count]) => {
+          geoMap[region] = (geoMap[region] || 0) + Number(count || 0);
+        });
+      }
+      adminState.analyticsTraffic.logs.forEach((l) => {
+        const loc = l.location || l.state || l.city || "";
+        if (loc) geoMap[loc] = (geoMap[loc] || 0) + 1;
+      });
+      const geoList = Object.entries(geoMap)
+        .map(([region, hits]) => ({ region, hits }))
+        .sort((a, b) => b.hits - a.hits);
+
+      // Most viewed / searched packages
+      const pkgViews = Object.values(adminState.packages)
+        .map((p) => ({
+          id: p.id,
+          title: p.title || p.id,
+          destination: p.destination || "",
+          views: Number(p.views || p.viewCount || 0)
+        }))
+        .sort((a, b) => b.views - a.views)
+        .slice(0, 6);
+
+      return {
+        totalPageViews,
+        uniqueVisitors,
+        acceptedCookies,
+        essentialCookies,
+        cookieAcceptRate,
+        mobileViews,
+        desktopViews,
+        routesList,
+        geoList,
+        pkgViews,
+        logs: adminState.analyticsTraffic.logs
+      };
+    }
+
+    window.resetTrafficTelemetry = async function() {
+      try {
+        await set(ref(db, "analytics/traffic"), {
+          summary: {
+            totalPageViews: 0,
+            uniqueVisitors: 0,
+            acceptedCookies: 0,
+            essentialCookies: 0,
+            mobileViews: 0,
+            desktopViews: 0,
+            resetAt: Date.now()
+          },
+          daily: {},
+          routes: {},
+          visitors: {},
+          logs: {}
+        });
+        await set(ref(db, "site_traffic"), { totalViews: 0, uniqueVisitors: 0, resetAt: Date.now() });
+        await logAdminAudit("RESET_TRAFFIC_TELEMETRY", "telemetry", "analytics/traffic", "Admin reset live traffic & cookie counters");
+        showToast("Traffic & cookie telemetry counters reset.", "info");
+      } catch {
+        showToast("Unable to reset telemetry right now.", "error");
+      }
+    };
+
+    /* ========================================================================
+       12. TAB VIEW RENDERERS
+       ======================================================================== */
+    function renderOverviewTab() {
+      const bookingsArr = Object.entries(adminState.bookings).map(([id, b]) => ({ id, ...b }));
+      const totalGmv = bookingsArr.reduce((sum, b) => sum + Number(b.totalAmount ?? b.amount ?? 0), 0);
+      const totalCollected = bookingsArr.reduce((sum, b) => {
+        const tot = Number(b.totalAmount ?? b.amount ?? 0);
+        const rem = Number(b.remainingAmount ?? 0);
+        return sum + Number(b.paidAmount ?? Math.max(0, tot - rem));
+      }, 0);
+      const pendingApps = Object.values(adminState.agencyApplications).filter((a) => String(a.status || "").toUpperCase() === "PENDING");
+      const activeAgencies = Object.values(adminState.agencies).filter((a) => a.verified === true || String(a.status || "").toLowerCase() === "approved");
+      const telemetry = computeTelemetrySnapshot();
+      const checkoutSessionsCount = Object.keys(adminState.checkoutSessions).length + Object.keys(adminState.bookingIntents).length;
+
+      return `
+        <div class="space-y-6">
+          <!-- KPI Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-zinc-400">
+                <span>Total Booking GMV</span>
+                <span class="p-2 rounded-xl bg-rose-50 text-rose-600"><i data-lucide="indian-rupee" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-zinc-900 mt-2">${fmtINR(totalGmv)}</div>
+              <div class="text-xs text-emerald-700 font-bold mt-1">Collected: ${fmtINR(totalCollected)} (${bookingsArr.length} bookings)</div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-zinc-400">
+                <span>Verified Agencies</span>
+                <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600"><i data-lucide="building-2" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-zinc-900 mt-2">${activeAgencies.length}</div>
+              <div class="text-xs text-amber-700 font-bold mt-1">${pendingApps.length} pending applications</div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-zinc-400">
+                <span>Live Packages &amp; Checkouts</span>
+                <span class="p-2 rounded-xl bg-rose-50 text-rose-600"><i data-lucide="map-pinned" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-zinc-900 mt-2">${Object.keys(adminState.packages).length}</div>
+              <div class="text-xs text-zinc-500 font-bold mt-1">${checkoutSessionsCount} checkout handoff sessions</div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-zinc-400">
+                <span>Site Views &amp; Cookie Rate</span>
+                <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600"><i data-lucide="activity" class="w-4 h-4"></i></span>
+              </div>
+              <div class="text-2xl font-extrabold text-zinc-900 mt-2">${telemetry.totalPageViews.toLocaleString("en-IN")}</div>
+              <div class="text-xs text-emerald-700 font-bold mt-1">${telemetry.uniqueVisitors} Unique • ${telemetry.cookieAcceptRate}% Cookie Accepted</div>
+            </div>
+          </div>
+
+          <!-- Two Column Summary: Pending Agency Approvals & Recent Bookings -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-base font-extrabold text-zinc-900">Pending Agency Applications</h2>
+                  <p class="text-xs text-zinc-500">Approve &amp; issue official AGT-XXXXXX IDs</p>
+                </div>
+                <button type="button" onclick="window.setAdminTab('agencies')" class="text-xs font-bold text-rose-600">View All →</button>
+              </div>
+              ${pendingApps.length === 0 ? `
+                <div class="p-6 rounded-2xl bg-zinc-50 text-center text-xs text-zinc-500 font-semibold">No pending agency applications in queue.</div>
+              ` : `
+                <div class="space-y-3">
+                  ${pendingApps.slice(0, 4).map((app) => `
+                    <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div class="text-sm font-extrabold text-zinc-900">${esc(app.companyName)}</div>
+                        <div class="text-xs text-zinc-500">${esc(app.ownerName)} • ${esc(app.city)} • GST: ${esc(app.registrationNumber || "—")}</div>
+                      </div>
+                      <button type="button" onclick="window.openApproveApplicationModal('${esc(app.id)}')" class="px-3.5 py-1.5 rounded-full btn-rose text-xs font-bold">
+                        Approve &amp; Issue ID
+                      </button>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h2 class="text-base font-extrabold text-zinc-900">Recent Bookings &amp; Checkout Handoffs</h2>
+                  <p class="text-xs text-zinc-500">Live reservations from index.html → checkout.html</p>
+                </div>
+                <button type="button" onclick="window.setAdminTab('bookings')" class="text-xs font-bold text-rose-600">Manage →</button>
+              </div>
+              ${bookingsArr.length === 0 ? `
+                <div class="p-6 rounded-2xl bg-zinc-50 text-center text-xs text-zinc-500 font-semibold">No confirmed bookings yet. (${checkoutSessionsCount} checkout intents recorded)</div>
+              ` : `
+                <div class="space-y-2.5">
+                  ${bookingsArr.slice(0, 5).map((b) => `
+                    <div class="p-3 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-zinc-900 truncate">${esc(b.packageName || b.id)}</div>
+                        <div class="text-[11px] text-zinc-500">${esc(b.customerName || b.leadName || "Traveller")} • ${esc(b.departureDate || "—")}</div>
+                      </div>
+                      <div class="text-right shrink-0">
+                        <div class="text-xs font-extrabold text-rose-600">${fmtINR(b.totalAmount ?? b.amount ?? 0)}</div>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">${esc(b.status || "CONFIRMED")}</span>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAgenciesTab() {
+      const apps = Object.values(adminState.agencyApplications);
+      const agencies = Object.values(adminState.agencies);
+
+      return `
+        <div class="space-y-6">
+          <!-- Pending & Reviewed Applications -->
+          <div class="glass-panel rounded-3xl p-5">
+            <h2 class="text-base font-extrabold text-zinc-900 mb-1">Partner Onboarding Applications (${apps.length})</h2>
+            <p class="text-xs text-zinc-500 mb-4">Approving generates an official AGT-XXXXXX ID and syncs verified status to agencies/ and public/agents/.</p>
+
+            ${apps.length === 0 ? `<div class="p-6 rounded-2xl bg-zinc-50 text-center text-xs text-zinc-500 font-semibold">No partner applications submitted yet.</div>` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-zinc-200 text-zinc-400 uppercase text-[10px]">
+                      <th class="py-2.5 px-3">Agency &amp; Owner</th>
+                      <th class="py-2.5 px-3">Contact &amp; City</th>
+                      <th class="py-2.5 px-3">GST / Reg</th>
+                      <th class="py-2.5 px-3">Status</th>
+                      <th class="py-2.5 px-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-zinc-100">
+                    ${apps.map((a) => {
+                      const st = String(a.status || "PENDING").toUpperCase();
+                      return `
+                        <tr>
+                          <td class="py-3 px-3">
+                            <div class="font-extrabold text-zinc-900">${esc(a.companyName)}</div>
+                            <div class="text-zinc-500">${esc(a.ownerName)}</div>
+                          </td>
+                          <td class="py-3 px-3">
+                            <div>${esc(a.businessEmail)}</div>
+                            <div class="text-zinc-500">${esc(a.mobile)} • ${esc(a.city)}</div>
+                          </td>
+                          <td class="py-3 px-3 font-mono">${esc(a.registrationNumber || "—")}</td>
+                          <td class="py-3 px-3">
+                            <span class="px-2.5 py-0.5 rounded-full font-extrabold ${st === "APPROVED" ? "bg-emerald-50 text-emerald-700" : st === "REJECTED" ? "bg-rose-50 text-rose-700" : "bg-amber-50 text-amber-800"}">
+                              ${esc(st)} ${a.issuedAgentId ? `(${esc(a.issuedAgentId)})` : ""}
+                            </span>
+                          </td>
+                          <td class="py-3 px-3 text-right space-x-1.5">
+                            ${st !== "APPROVED" ? `
+                              <button type="button" onclick="window.openApproveApplicationModal('${esc(a.id)}')" class="px-3 py-1.5 rounded-full btn-rose font-bold">Approve</button>
+                              <button type="button" onclick="window.rejectApplication('${esc(a.id)}')" class="px-3 py-1.5 rounded-full border border-zinc-300 font-bold text-zinc-700">Reject</button>
+                            ` : `<span class="text-emerald-700 font-bold">Verified</span>`}
+                          </td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+
+          <!-- Active & Verified Agencies Directory -->
+          <div class="glass-panel rounded-3xl p-5">
+            <h2 class="text-base font-extrabold text-zinc-900 mb-1">Registered &amp; Verified Travel Agencies (${agencies.length})</h2>
+            <p class="text-xs text-zinc-500 mb-4">Manage verification badges and account access across EnYo Trips.</p>
+
+            ${agencies.length === 0 ? `<div class="p-6 rounded-2xl bg-zinc-50 text-center text-xs text-zinc-500 font-semibold">No agencies registered yet.</div>` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${agencies.map((ag) => {
+                  const isVerified = ag.verified === true || String(ag.status || "").toLowerCase() === "approved";
+                  const pkgCount = Object.values(adminState.packages).filter((p) => p.agentId === ag.id || p.agencyId === ag.id).length;
+                  return `
+                    <div class="p-4 rounded-2xl bg-white border border-zinc-200 flex flex-col justify-between gap-3">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-700">${esc(ag.agentId || ag.id)}</span>
+                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${isVerified ? "bg-emerald-50 text-emerald-700" : "bg-rose-100 text-rose-800"}">
+                            ${isVerified ? "VERIFIED ACTIVE" : "SUSPENDED"}
+                          </span>
+                        </div>
+                        <div class="text-sm font-extrabold text-zinc-900">${esc(ag.companyName || ag.agencyName)}</div>
+                        <div class="text-xs text-zinc-500">${esc(ag.ownerName || ag.fullName || "")} • ${esc(ag.city || "")}</div>
+                        <div class="text-xs text-zinc-500 mt-1">${esc(ag.businessEmail || ag.email || "")} • <strong>${pkgCount} Packages</strong></div>
+                      </div>
+                      <div class="pt-2 border-t border-zinc-100 flex justify-between items-center">
+                        ${isVerified
+                          ? `<button type="button" onclick="window.toggleAgencyAccountStatus('${esc(ag.id)}', 'SUSPENDED')" class="px-3 py-1.5 rounded-full border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-50">Suspend Agency</button>`
+                          : `<button type="button" onclick="window.toggleAgencyAccountStatus('${esc(ag.id)}', 'ACTIVE')" class="px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold">Re-Activate Agency</button>`
+                        }
+                        <a href="index.html#/agent/${encodeURIComponent(ag.id)}" target="_blank" class="text-xs font-bold text-rose-600">Public Profile →</a>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPackagesTab() {
+      const q = adminState.packageSearch.toLowerCase().trim();
+      const pkgs = Object.values(adminState.packages).filter((p) => {
+        if (!q) return true;
+        return [p.title, p.destination, p.agentName, p.id, p.tripType].filter(Boolean).join(" ").toLowerCase().includes(q);
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="glass-panel rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <input type="text" value="${esc(adminState.packageSearch)}" oninput="window.setPkgSearch(this.value)" placeholder="Search packages by title, destination, ID, or agency..." class="flex-1 min-w-[220px] px-4 py-2 rounded-full border border-zinc-300 text-xs font-medium bg-white" />
+            <button type="button" onclick="window.openPackageEditorModal(null)" class="btn-rose px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> Create Package
+            </button>
+          </div>
+
+          ${pkgs.length === 0 ? `
+            <div class="glass-panel rounded-3xl p-10 text-center text-xs text-zinc-500 font-semibold">No packages match your search. Click "Create Package" to add one.</div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${pkgs.map((p) => {
+                const depCount = Object.values(adminState.departures[p.id] || {}).filter((d) => d && d.status === "available").length;
+                return `
+                  <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                      <div class="relative aspect-16/9 bg-zinc-100 overflow-hidden">
+                        <img src="${esc(p.coverImage || "")}" alt="${esc(p.title)}" class="w-full h-full object-cover" />
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-zinc-900/80 text-white">${esc(p.duration || `${p.days}D/${p.nights}N`)}</span>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold ${p.status === "published" ? "bg-emerald-500 text-white" : "bg-amber-400 text-zinc-900"}">${esc((p.status || "published").toUpperCase())}</span>
+                      </div>
+                      <div class="p-4">
+                        <div class="flex flex-wrap gap-1.5 mb-1.5">
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700">${esc(p.destination || "")}</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">${depCount} Green Dates</span>
+                          ${p.zeroBookingEnabled ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800">@ ₹0 Booking</span>` : ""}
+                        </div>
+                        <h3 class="text-sm font-extrabold text-zinc-900 line-clamp-1">${esc(p.title)}</h3>
+                        <div class="text-xs text-zinc-500 mt-0.5">By: ${esc(p.agentName || p.agentId || "Partner")}</div>
+                        <div class="text-sm font-extrabold text-rose-600 mt-2">
+                          ${fmtINR(p.price)}
+                          ${p.discountPercent > 0 ? `<span class="text-[11px] text-zinc-400 line-through ml-1">${fmtINR(p.originalPrice)}</span>` : ""}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="px-4 py-3 bg-zinc-50 border-t border-zinc-200/70 flex items-center justify-between gap-2">
+                      <div class="flex gap-1.5">
+                        <button type="button" onclick="window.openPackageEditorModal('${esc(p.id)}')" class="px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100">Edit</button>
+                        <button type="button" onclick="window.deleteAdminPackage('${esc(p.id)}')" class="px-3 py-1.5 rounded-full border border-rose-200 text-rose-700 text-xs font-bold hover:bg-rose-50">Delete</button>
+                      </div>
+                      <a href="index.html#/package/${encodeURIComponent(p.id)}" target="_blank" class="text-xs font-bold text-zinc-600 hover:text-rose-600">Preview →</a>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    window.setPkgSearch = function(val) {
+      adminState.packageSearch = val;
+      renderAdminApp();
+    };
+
+    function renderBookingsTab() {
+      const q = adminState.bookingSearch.toLowerCase().trim();
+      const bookingsArr = Object.entries(adminState.bookings).map(([id, b]) => ({ id, ...b })).filter((b) => {
+        if (adminState.bookingStatusFilter !== "all" && String(b.status || "").toUpperCase() !== adminState.bookingStatusFilter) return false;
+        if (!q) return true;
+        return [b.id, b.packageName, b.customerName, b.leadName, b.email, b.phone].filter(Boolean).join(" ").toLowerCase().includes(q);
+      });
+
+      const checkoutArr = [
+        ...Object.entries(adminState.checkoutSessions).map(([id, s]) => ({ id, ...s })),
+        ...Object.entries(adminState.bookingIntents).map(([id, s]) => ({ id, ...s }))
+      ].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 12);
+
+      return `
+        <div class="space-y-6">
+          <div class="glass-panel rounded-3xl p-4 flex flex-wrap items-center gap-3">
+            <input type="text" value="${esc(adminState.bookingSearch)}" oninput="window.setBookingFilter('search', this.value)" placeholder="Search booking ID, traveller, email, or package..." class="flex-1 min-w-[220px] px-4 py-2 rounded-full border border-zinc-300 text-xs bg-white" />
+            <select onchange="window.setBookingFilter('status', this.value)" class="px-4 py-2 rounded-full border border-zinc-300 text-xs font-bold bg-white">
+              <option value="all">All Statuses</option>
+              ${["CONFIRMED", "FULLY PAID", "PARTIAL PAID", "@ ₹0 BOOKED", "COMPLETED", "CANCELLED", "REFUND PENDING", "REFUNDED"].map((st) => `
+                <option value="${st}" ${adminState.bookingStatusFilter === st ? "selected" : ""}>${st}</option>
+              `).join("")}
+            </select>
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5">
+            <h2 class="text-base font-extrabold text-zinc-900 mb-3">Confirmed &amp; Active Bookings (${bookingsArr.length})</h2>
+            ${bookingsArr.length === 0 ? `<div class="p-6 rounded-2xl bg-zinc-50 text-center text-xs text-zinc-500 font-semibold">No bookings match your current filter.</div>` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-zinc-200 text-zinc-400 uppercase text-[10px]">
+                      <th class="py-2.5 px-3">Booking ID</th>
+                      <th class="py-2.5 px-3">Package &amp; Date</th>
+                      <th class="py-2.5 px-3">Traveller</th>
+                      <th class="py-2.5 px-3">Total / Remaining</th>
+                      <th class="py-2.5 px-3">Status</th>
+                      <th class="py-2.5 px-3 text-right">Governance</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-zinc-100">
+                    ${bookingsArr.map((b) => {
+                      const rem = Number(b.remainingAmount ?? 0);
+                      return `
+                        <tr>
+                          <td class="py-3 px-3 font-mono font-bold text-rose-600">#${esc(b.id)}</td>
+                          <td class="py-3 px-3">
+                            <div class="font-extrabold text-zinc-900">${esc(b.packageName || "Package")}</div>
+                            <div class="text-zinc-500">Departure: ${esc(b.departureDate || "—")}</div>
+                          </td>
+                          <td class="py-3 px-3">
+                            <div class="font-bold">${esc(b.customerName || b.leadName || "Traveller")}</div>
+                            <div class="text-zinc-500">${esc(b.phone || b.email || "")}</div>
+                          </td>
+                          <td class="py-3 px-3">
+                            <div class="font-extrabold">${fmtINR(b.totalAmount ?? b.amount ?? 0)}</div>
+                            <div class="${rem > 0 ? "text-rose-600 font-bold" : "text-emerald-700 font-bold"}">
+                              ${rem > 0 ? `Due: ${fmtINR(rem)}` : "Settled"}
+                            </div>
+                          </td>
+                          <td class="py-3 px-3">
+                            <span class="px-2.5 py-0.5 rounded-full font-extrabold bg-rose-50 text-rose-700">${esc(b.status || "CONFIRMED")}</span>
+                          </td>
+                          <td class="py-3 px-3 text-right">
+                            <button type="button" onclick="window.openBookingActionModal('${esc(b.id)}')" class="px-3 py-1.5 rounded-full btn-rose font-bold">Manage</button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+
+          <!-- Live Checkout Sessions & Handoff Intents -->
+          <div class="glass-panel rounded-3xl p-5">
+            <h2 class="text-base font-extrabold text-zinc-900 mb-1">Live Checkout Handoff Sessions (${checkoutArr.length})</h2>
+            <p class="text-xs text-zinc-500 mb-3">Real-time intents transferred from index.html to checkout.html</p>
+            ${checkoutArr.length === 0 ? `<div class="p-5 rounded-2xl bg-zinc-50 text-center text-xs text-zinc-500">No checkout handoffs recorded yet.</div>` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                ${checkoutArr.map((s) => `
+                  <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200 text-xs">
+                    <div class="flex justify-between font-extrabold mb-1">
+                      <span class="text-rose-600 font-mono">${esc(s.id)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">${esc(s.status || "INTENT")}</span>
+                    </div>
+                    <div class="font-bold text-zinc-900 truncate">${esc(s.packageName || s.packageId || "Package")}</div>
+                    <div class="text-zinc-500 mt-0.5">${esc(s.customerDetails?.name || "Guest")} • Dep: ${esc(s.departureDate || "—")}</div>
+                    <div class="text-[11px] text-zinc-400 mt-1">${fmtDate(s.createdAt)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    window.setBookingFilter = function(key, val) {
+      if (key === "search") adminState.bookingSearch = val;
+      if (key === "status") adminState.bookingStatusFilter = val;
+      renderAdminApp();
+    };
+
+    function renderTrafficTab() {
+      const t = computeTelemetrySnapshot();
+      const totalDevices = t.mobileViews + t.desktopViews;
+      const mobilePct = totalDevices > 0 ? Math.round((t.mobileViews / totalDevices) * 100) : 0;
+      const desktopPct = totalDevices > 0 ? 100 - mobilePct : 0;
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-zinc-900">Cookie Consent &amp; Live Traffic Telemetry</h2>
+              <p class="text-xs text-zinc-500">Synced with analytics/traffic/, site_traffic/, and users/ nodes from index.html</p>
+            </div>
+            <button type="button" onclick="window.resetTrafficTelemetry()" class="px-4 py-2 rounded-full border border-rose-200 bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100">
+              Reset Telemetry Counters
+            </button>
+          </div>
+
+          <!-- Telemetry KPI Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="text-xs font-extrabold uppercase text-zinc-400">Total Page Views</div>
+              <div class="text-2xl font-extrabold text-rose-600 mt-1">${t.totalPageViews.toLocaleString("en-IN")}</div>
+              <div class="text-xs text-zinc-500 mt-1">Registered Users: ${Object.keys(adminState.users).length}</div>
+            </div>
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="text-xs font-extrabold uppercase text-zinc-400">Unique Visitors</div>
+              <div class="text-2xl font-extrabold text-zinc-900 mt-1">${t.uniqueVisitors.toLocaleString("en-IN")}</div>
+              <div class="text-xs text-zinc-500 mt-1">Tracked via EnYo Cookie ID</div>
+            </div>
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="text-xs font-extrabold uppercase text-zinc-400">Cookie Acceptance Rate</div>
+              <div class="text-2xl font-extrabold text-emerald-600 mt-1">${t.cookieAcceptRate}%</div>
+              <div class="text-xs text-zinc-500 mt-1">${t.acceptedCookies} Accepted • ${t.essentialCookies} Essential</div>
+            </div>
+            <div class="glass-panel rounded-3xl p-5">
+              <div class="text-xs font-extrabold uppercase text-zinc-400">Mobile vs Desktop</div>
+              <div class="text-xl font-extrabold text-zinc-900 mt-1">${mobilePct}% Mobile / ${desktopPct}% Desktop</div>
+              <div class="text-xs text-zinc-500 mt-1">${t.mobileViews} Mobile • ${t.desktopViews} Desktop</div>
+            </div>
+          </div>
+
+          <!-- Routes, Geo Distribution & Top Packages -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="glass-panel rounded-3xl p-5">
+              <h3 class="text-sm font-extrabold text-zinc-900 mb-3">Top Visited Routes</h3>
+              ${t.routesList.length === 0 ? `<p class="text-xs text-zinc-500">No route hits recorded yet.</p>` : `
+                <div class="space-y-2">
+                  ${t.routesList.slice(0, 7).map((r) => `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-50 text-xs">
+                      <code class="font-bold text-rose-600">#${esc(r.path)}</code>
+                      <span class="px-2 py-0.5 rounded-full bg-white border border-zinc-200 font-extrabold">${Number(r.hits || 0)}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5">
+              <h3 class="text-sm font-extrabold text-zinc-900 mb-3">State &amp; District Geo Distribution</h3>
+              ${t.geoList.length === 0 ? `<p class="text-xs text-zinc-500">Geo telemetry populates as visitors browse from Indian states &amp; districts.</p>` : `
+                <div class="space-y-2">
+                  ${t.geoList.slice(0, 7).map((g) => `
+                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-zinc-50 text-xs">
+                      <span class="font-bold text-zinc-800">${esc(g.region)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-extrabold">${g.hits} visits</span>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+
+            <div class="glass-panel rounded-3xl p-5">
+              <h3 class="text-sm font-extrabold text-zinc-900 mb-3">Most Viewed &amp; Featured Packages</h3>
+              ${t.pkgViews.length === 0 ? `<p class="text-xs text-zinc-500">No package view metrics yet.</p>` : `
+                <div class="space-y-2">
+                  ${t.pkgViews.map((pv) => `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-zinc-50 text-xs">
+                      <span class="font-bold text-zinc-800 truncate">${esc(pv.title)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-white border border-zinc-200 font-extrabold shrink-0">${pv.views} views</span>
+                    </div>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Recent Visitor Traffic Log Table -->
+          <div class="glass-panel rounded-3xl p-5">
+            <h3 class="text-sm font-extrabold text-zinc-900 mb-3">Recent Visitor Traffic Log (${t.logs.length})</h3>
+            ${t.logs.length === 0 ? `<div class="p-6 rounded-2xl bg-zinc-50 text-center text-xs text-zinc-500">Live visitor logs will stream here automatically.</div>` : `
+              <div class="overflow-x-auto max-h-96 custom-scroll">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="border-b border-zinc-200 text-zinc-400 uppercase text-[10px]">
+                      <th class="py-2 px-3">Visitor ID</th>
+                      <th class="py-2 px-3">Consent Status</th>
+                      <th class="py-2 px-3">Route</th>
+                      <th class="py-2 px-3">Device</th>
+                      <th class="py-2 px-3">Location / Referrer</th>
+                      <th class="py-2 px-3">Timestamp</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-zinc-100">
+                    ${t.logs.slice(0, 25).map((l) => `
+                      <tr>
+                        <td class="py-2.5 px-3 font-mono font-bold text-zinc-800">${esc(l.visitorId || "Guest")}</td>
+                        <td class="py-2.5 px-3">
+                          <span class="px-2 py-0.5 rounded-full font-bold ${l.cookieConsent === "accepted" ? "bg-emerald-50 text-emerald-700" : "bg-zinc-100 text-zinc-600"}">
+                            ${esc(l.cookieConsent || "pending")}
+                          </span>
+                        </td>
+                        <td class="py-2.5 px-3 font-mono text-rose-600">#${esc(l.route || "/home")}</td>
+                        <td class="py-2.5 px-3">${esc(l.device || "Web")}</td>
+                        <td class="py-2.5 px-3 text-zinc-500">${esc(l.location || l.referrer || "Direct")}</td>
+                        <td class="py-2.5 px-3 text-zinc-500">${fmtDate(l.timestamp)}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInquiriesTab() {
+      const customReqs = Object.entries(adminState.customTripRequests).map(([id, r]) => ({ id, ...r }));
+      const tickets = Object.entries(adminState.supportTickets).map(([id, t]) => ({ id, ...t }));
+      const generalInq = Object.entries(adminState.inquiries).map(([id, i]) => ({ id, ...i }));
+
+      return `
+        <div class="space-y-6">
+          <div class="glass-panel rounded-3xl p-5">
+            <h2 class="text-base font-extrabold text-zinc-900 mb-3">Custom Trip Inquiries (${customReqs.length})</h2>
+            ${customReqs.length === 0 ? `<p class="text-xs text-zinc-500">No custom trip requests submitted yet.</p>` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${customReqs.map((r) => `
+                  <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 text-xs space-y-1.5">
+                    <div class="flex justify-between font-extrabold">
+                      <span class="text-rose-600">${esc(r.inquiryId || r.id)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">${esc(r.status || "NEW")}</span>
+                    </div>
+                    <div class="text-sm font-extrabold text-zinc-900">${esc(r.customerName)} • ${esc(r.phone)}</div>
+                    <div class="text-zinc-600">Destination: <strong>${esc(r.destination)}</strong> • Date: ${esc(r.preferredDate)} • ${r.days || 1} Days</div>
+                    <div class="text-zinc-600">Pax: ${r.adults || 1} Adults, ${r.children || 0} Children • Budget: ${esc(r.budgetRange || "—")}</div>
+                    ${r.message ? `<p class="text-zinc-500 italic">"${esc(r.message)}"</p>` : ""}
+                    <div class="pt-2 flex gap-2">
+                      <button type="button" onclick="window.markInquiryResolved('custom_trip_requests', '${esc(r.id)}')" class="px-3 py-1 rounded-full bg-emerald-600 text-white font-bold">Mark Quote Sent</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+
+          <div class="glass-panel rounded-3xl p-5">
+            <h2 class="text-base font-extrabold text-zinc-900 mb-3">Help Centre &amp; Support Tickets (${tickets.length + generalInq.length})</h2>
+            ${(tickets.length + generalInq.length) === 0 ? `<p class="text-xs text-zinc-500">No support tickets pending.</p>` : `
+              <div class="space-y-3">
+                ${[...tickets, ...generalInq].map((t) => `
+                  <div class="p-4 rounded-2xl bg-zinc-50 border border-zinc-200 text-xs flex flex-wrap justify-between items-start gap-3">
+                    <div>
+                      <div class="font-extrabold text-zinc-900">${esc(t.subject || "Support Inquiry")} — ${esc(t.name || "Traveller")} (${esc(t.email || "")})</div>
+                      <p class="text-zinc-600 mt-1">${esc(t.message || "")}</p>
+                      <div class="text-[11px] text-zinc-400 mt-1">${fmtDate(t.createdAt)}</div>
+                    </div>
+                    <button type="button" onclick="window.markInquiryResolved('supportTickets', '${esc(t.id)}')" class="px-3 py-1.5 rounded-full btn-rose font-bold">Resolve Ticket</button>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    window.markInquiryResolved = async function(nodeName, itemId) {
+      try {
+        await update(ref(db, `${nodeName}/${itemId}`), { status: "RESOLVED", resolvedAt: Date.now() });
+        await logAdminAudit("RESOLVE_INQUIRY", nodeName, itemId, "Marked inquiry/ticket as resolved");
+        showToast("Marked as resolved.", "success");
+      } catch {
+        showToast("Unable to update status.", "error");
+      }
+    };
+
+    function renderReportsTab() {
+      const agencyPerf = {};
+      Object.values(adminState.bookings).forEach((b) => {
+        const aid = b.agencyId || "ENYO-DIRECT";
+        if (!agencyPerf[aid]) {
+          agencyPerf[aid] = {
+            agencyId: aid,
+            name: adminState.agencies[aid]?.companyName || b.agencyName || "EnYo Trips Direct",
+            bookings: 0,
+            gmv: 0,
+            collected: 0
+          };
+        }
+        const tot = Number(b.totalAmount ?? b.amount ?? 0);
+        const rem = Number(b.remainingAmount ?? 0);
+        const paid = Number(b.paidAmount ?? Math.max(0, tot - rem));
+        agencyPerf[aid].bookings += 1;
+        agencyPerf[aid].gmv += tot;
+        agencyPerf[aid].collected += paid;
+      });
+      const rows = Object.values(agencyPerf).sort((a, b) => b.gmv - a.gmv);
+
+      return `
+        <div class="glass-panel rounded-3xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-zinc-900">Agency-Wise Sales &amp; Settlement Ledger</h2>
+              <p class="text-xs text-zinc-500">Download full transaction ledger as EnYo-Trips-Sales-Ledger-YYYY-MM-DD.csv</p>
+            </div>
+            <button type="button" onclick="window.exportSalesCsv()" class="btn-rose px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i> Download CSV Ledger
+            </button>
+          </div>
+
+          ${rows.length === 0 ? `<div class="p-8 rounded-2xl bg-zinc-50 text-center text-xs text-zinc-500">No agency booking sales recorded yet.</div>` : `
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-zinc-200 text-zinc-400 uppercase text-[10px]">
+                    <th class="py-2.5 px-3">Agency ID</th>
+                    <th class="py-2.5 px-3">Agency Name</th>
+                    <th class="py-2.5 px-3">Bookings</th>
+                    <th class="py-2.5 px-3">Gross GMV</th>
+                    <th class="py-2.5 px-3">Collected</th>
+                    <th class="py-2.5 px-3">Pending Due</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-100">
+                  ${rows.map((r) => `
+                    <tr>
+                      <td class="py-3 px-3 font-mono font-bold text-rose-600">${esc(r.agencyId)}</td>
+                      <td class="py-3 px-3 font-extrabold text-zinc-900">${esc(r.name)}</td>
+                      <td class="py-3 px-3 font-bold">${r.bookings}</td>
+                      <td class="py-3 px-3 font-extrabold">${fmtINR(r.gmv)}</td>
+                      <td class="py-3 px-3 font-bold text-emerald-700">${fmtINR(r.collected)}</td>
+                      <td class="py-3 px-3 font-bold text-amber-700">${fmtINR(Math.max(0, r.gmv - r.collected))}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderCouponsTab() {
+      const list = Object.entries(adminState.coupons).map(([code, c]) => ({ code, ...c }));
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="glass-panel rounded-3xl p-5">
+            <h2 class="text-base font-extrabold text-zinc-900 mb-3">Create Promo Coupon</h2>
+            <form onsubmit="event.preventDefault(); window.saveAdminCoupon(this);" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Coupon Code *</label>
+                <input name="code" required placeholder="ENYOFIRST10" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm uppercase font-extrabold" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Type *</label>
+                  <select name="discountType" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm">
+                    <option value="percent">Percentage (%)</option>
+                    <option value="flat">Flat Amount (₹)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Discount Value *</label>
+                  <input name="discountValue" type="number" min="1" required value="10" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm font-bold" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Minimum Order Amount (₹)</label>
+                <input name="minOrderAmount" type="number" min="0" value="10000" class="w-full px-3 py-2 rounded-xl border border-zinc-300 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-full btn-rose text-xs font-bold">Publish Coupon to Checkout</button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-2 glass-panel rounded-3xl p-5">
+            <h2 class="text-base font-extrabold text-zinc-900 mb-3">Active Checkout Coupons (${list.length})</h2>
+            ${list.length === 0 ? `<p class="text-xs text-zinc-500">No coupons published yet.</p>` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${list.map((c) => `
+                  <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="text-sm font-extrabold text-rose-700 font-mono">${esc(c.code)}</div>
+                      <div class="text-xs font-bold text-zinc-800">
+                        ${c.discountType === "flat" ? `${fmtINR(c.discountValue)} OFF` : `${c.discountValue}% OFF`} • Min ${fmtINR(c.minOrderAmount || 0)}
+                      </div>
+                    </div>
+                    <button type="button" onclick="window.deleteAdminCoupon('${esc(c.code)}')" class="px-3 py-1 rounded-full bg-white border border-rose-200 text-rose-700 text-xs font-bold">Delete</button>
+                  </div>
+                `).join("")}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    window.saveAdminCoupon = async function(form) {
+      const fd = new FormData(form);
+      const code = String(fd.get("code") || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      if (!code) return;
+      const payload = {
+        code,
+        discountType: String(fd.get("discountType") || "percent"),
+        discountValue: Number(fd.get("discountValue") || 10),
+        minOrderAmount: Number(fd.get("minOrderAmount") || 0),
+        active: true,
+        createdAt: Date.now()
+      };
+      try {
+        await set(ref(db, `coupons/${code}`), payload);
+        await logAdminAudit("CREATE_COUPON", "coupon", code, `Published coupon ${code}`);
+        form.reset();
+        showToast(`Coupon ${code} synced with checkout.html!`, "success");
+      } catch {
+        showToast("Failed to save coupon.", "error");
+      }
+    };
+
+    window.deleteAdminCoupon = async function(code) {
+      try {
+        await remove(ref(db, `coupons/${code}`));
+        await logAdminAudit("DELETE_COUPON", "coupon", code, `Deleted coupon ${code}`);
+        showToast(`Coupon ${code} removed.`, "info");
+      } catch {
+        showToast("Failed to remove coupon.", "error");
+      }
+    };
+
+    function renderCmsTab() {
+      const keys = [
+        { id: "about", label: "About EnYo Trips" },
+        { id: "booking", label: "Booking Policy" },
+        { id: "payment", label: "Payment Policy" },
+        { id: "cancellation", label: "Cancellation Policy" },
+        { id: "refund", label: "Refund Policy" },
+        { id: "terms", label: "Terms & Conditions" },
+        { id: "privacy", label: "Privacy Policy" }
+      ];
+
+      return `
+        <div class="glass-panel rounded-3xl p-6 space-y-5">
+          <div>
+            <h2 class="text-base font-extrabold text-zinc-900">Live Policies &amp; Website Content CMS</h2>
+            <p class="text-xs text-zinc-500">Updates sync directly to public/policies/ and policies/ read by index.html</p>
+          </div>
+
+          <form onsubmit="event.preventDefault(); window.saveAdminPolicy(this);" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Select Policy Section *</label>
+                <select id="cms-policy-key" name="policyKey" onchange="window.loadPolicyIntoCms(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm font-bold">
+                  ${keys.map((k) => `<option value="${k.id}">${k.label}</option>`).join("")}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Display Title *</label>
+                <input id="cms-policy-title" name="title" required value="${esc(adminState.policies.about?.title || "About EnYo Trips")}" class="w-full px-3 py-2.5 rounded-xl border border-zinc-300 text-sm font-bold" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-zinc-700 mb-1">Policy Content *</label>
+              <textarea id="cms-policy-body" name="content" rows="6" required class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-300 text-sm">${esc(adminState.policies.about?.content || adminState.policies.about?.body || "EnYo Trips is a curated domestic and international travel marketplace connecting discerning travellers with admin-verified travel agencies.")}</textarea>
+            </div>
+            <button type="submit" class="btn-rose px-5 py-2.5 rounded-full text-xs font-bold">Publish Policy Update Live</button>
+          </form>
+        </div>
+      `;
+    }
+
+    window.loadPolicyIntoCms = function(key) {
+      const p = adminState.policies[key] || {};
+      const tEl = document.getElementById("cms-policy-title");
+      const bEl = document.getElementById("cms-policy-body");
+      if (tEl) tEl.value = p.title || key.toUpperCase();
+      if (bEl) bEl.value = p.content || p.body || "";
+    };
+
+    window.saveAdminPolicy = async function(form) {
+      const fd = new FormData(form);
+      const key = String(fd.get("policyKey") || "terms");
+      const payload = {
+        title: String(fd.get("title") || "").trim(),
+        content: String(fd.get("content") || "").trim(),
+        updatedAt: Date.now()
+      };
+      try {
+        await set(ref(db, `public/policies/${key}`), payload);
+        await set(ref(db, `policies/${key}`), payload);
+        await logAdminAudit("UPDATE_POLICY_CMS", "policy", key, `Updated ${payload.title}`);
+        showToast(`${payload.title} published live!`, "success");
+      } catch {
+        showToast("Failed to publish policy.", "error");
+      }
+    };
+
+    function renderAuditTab() {
+      const logs = adminState.auditLogs || [];
+      return `
+        <div class="glass-panel rounded-3xl p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-base font-extrabold text-zinc-900">Immutable Admin Audit Logs (${logs.length})</h2>
+              <p class="text-xs text-zinc-500">Chronological governance trail stored in admin_audit_logs/</p>
+            </div>
+          </div>
+
+          ${logs.length === 0 ? `<div class="p-8 rounded-2xl bg-zinc-50 text-center text-xs text-zinc-500">No audit entries recorded yet.</div>` : `
+            <div class="space-y-2.5">
+              ${logs.map((l) => `
+                <div class="p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">${esc(l.action)}</span>
+                      <span class="font-mono font-bold text-zinc-700">${esc(l.targetType)}:${esc(l.targetId)}</span>
+                    </div>
+                    <div class="text-zinc-700 font-semibold mt-1">${esc(l.reason)}</div>
+                  </div>
+                  <div class="text-right text-[11px] text-zinc-500">
+                    <div class="font-bold text-zinc-700">${esc(l.actorEmail || "admin@enyotrips.in")}</div>
+                    <div>${fmtDate(l.timestamp)}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       13. MASTER RENDER LOOP
+       ======================================================================== */
+    function updateSidebarBadges() {
+      const pendingApps = Object.values(adminState.agencyApplications).filter((a) => String(a.status || "").toUpperCase() === "PENDING").length;
+      const totalPkgs = Object.keys(adminState.packages).length;
+      const totalBookings = Object.keys(adminState.bookings).length;
+      const openInq = Object.keys(adminState.customTripRequests).length + Object.keys(adminState.supportTickets).length + Object.keys(adminState.inquiries).length;
+
+      const bAg = document.getElementById("badge-pending-agencies");
+      const bPk = document.getElementById("badge-total-packages");
+      const bBk = document.getElementById("badge-total-bookings");
+      const bIn = document.getElementById("badge-open-inquiries");
+      if (bAg) bAg.textContent = String(pendingApps);
+      if (bPk) bPk.textContent = String(totalPkgs);
+      if (bBk) bBk.textContent = String(totalBookings);
+      if (bIn) bIn.textContent = String(openInq);
+    }
+
+    function renderAdminApp() {
+      updateSidebarBadges();
+      const vp = document.getElementById("admin-viewport");
+      if (!vp) return;
+
+      const tab = adminState.activeTab;
+      if (tab === "overview") vp.innerHTML = renderOverviewTab();
+      else if (tab === "agencies") vp.innerHTML = renderAgenciesTab();
+      else if (tab === "packages") vp.innerHTML = renderPackagesTab();
+      else if (tab === "bookings") vp.innerHTML = renderBookingsTab();
+      else if (tab === "traffic") vp.innerHTML = renderTrafficTab();
+      else if (tab === "inquiries") vp.innerHTML = renderInquiriesTab();
+      else if (tab === "reports") vp.innerHTML = renderReportsTab();
+      else if (tab === "coupons") vp.innerHTML = renderCouponsTab();
+      else if (tab === "cms") vp.innerHTML = renderCmsTab();
+      else if (tab === "audit") vp.innerHTML = renderAuditTab();
+      else vp.innerHTML = renderOverviewTab();
+
+      refreshIcons();
+    }
+
+    // Boot
+    initRealtimeDatabaseSync();
+    renderAdminApp();
+  </script>
+</body>
+</html>

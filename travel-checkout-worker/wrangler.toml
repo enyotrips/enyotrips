@@ -1,0 +1,5 @@
+﻿name = "travel-checkout-worker"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+[vars]
+FIREBASE_DATABASE_URL = "https://enyo-trips-default-rtdb.asia-southeast1.firebasedatabase.app"

@@ -1,0 +1,7 @@
+﻿.wrangler/
+travel-checkout-worker/.wrangler/
+node_modules/
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,3168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff1f2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EnYo Trips Checkout" />
+  <title>EnYo Trips — Secure Checkout &amp; Add-Ons</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --brand-primary: #e11d48;
+      --brand-primary-hover: #be123c;
+      --brand-primary-soft: #fff1f2;
+      --brand-primary-border: #fecdd3;
+      --brand-accent: #fb7185;
+      --brand-gradient: linear-gradient(135deg, #e11d48 0%, #f43f5e 52%, #fb7185 100%);
+      --brand-gradient-subtle: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+
+      --bg-app: #f6f5f7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f2f1f4;
+      --bg-glass-heavy: rgba(255, 255, 255, 0.88);
+
+      --text-primary: #141418;
+      --text-secondary: #52525b;
+      --text-tertiary: #71717a;
+
+      --border-light: rgba(20, 20, 24, 0.065);
+      --border-medium: rgba(20, 20, 24, 0.12);
+      --border-rose: rgba(225, 29, 72, 0.22);
+
+      --shadow-xs: 0 1px 2px rgba(20, 20, 24, 0.04);
+      --shadow-sm: 0 4px 16px rgba(20, 20, 24, 0.045), 0 1px 3px rgba(20, 20, 24, 0.03);
+      --shadow-md: 0 14px 36px rgba(20, 20, 24, 0.075), 0 4px 12px rgba(225, 29, 72, 0.05);
+      --shadow-lg: 0 24px 56px rgba(20, 20, 24, 0.12), 0 8px 20px rgba(225, 29, 72, 0.07);
+      --shadow-pink: 0 10px 26px -6px rgba(225, 29, 72, 0.36);
+
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 30px;
+      --radius-pill: 9999px;
+
+      --header-height: 72px;
+      --mobile-header-height: 58px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: 16px;
+      color: var(--text-primary);
+      background-color: var(--bg-app);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+      width: 100%;
+    }
+
+    body {
+      min-height: 100dvh;
+      width: 100%;
+      background:
+        radial-gradient(ellipse 65% 45% at 8% 0%, rgba(251, 113, 133, 0.065), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 92% 12%, rgba(225, 29, 72, 0.045), transparent 55%),
+        var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.52;
+      overflow-x: clip;
+      overscroll-behavior-y: none;
+      padding-bottom: calc(20px + var(--safe-bottom));
+    }
+
+    img, video, svg { max-width: 100%; display: block; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; max-width: 100%; }
+    button { cursor: pointer; border: none; background: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .ey-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      min-height: 68px;
+      height: calc(var(--mobile-header-height) + var(--safe-top));
+      padding-top: var(--safe-top);
+      background: var(--bg-glass-heavy);
+      backdrop-filter: saturate(190%) blur(24px);
+      -webkit-backdrop-filter: saturate(190%) blur(24px);
+      border-bottom: 0.5px solid var(--border-medium);
+      box-shadow: 0 2px 14px rgba(20, 20, 24, 0.04);
+    }
+
+    @media (min-width: 960px) {
+      .ey-header { height: var(--header-height); padding-top: 0; }
+    }
+
+    .ey-header-inner {
+      max-width: 1200px;
+      height: 100%;
+      min-height: 68px;
+      margin: 0 auto;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .ey-header-inner { padding: 0 22px; }
+    }
+
+    .ey-brand-pill,
+    .ey-brand-pill::before,
+    .ey-brand-pill::after,
+    .ey-brand-mark,
+    .ey-brand-mark::before,
+    .ey-brand-mark::after {
+      background: transparent !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
+
+    .ey-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px 5px 7px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.18s var(--ease-spring);
+    }
+
+    .ey-brand-pill:active { transform: scale(0.94); }
+
+    .ey-brand-mark {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+
+    .ey-brand-mark img {
+      height: 7cqh !important;
+      width: auto !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain;
+    }
+
+    .ey-brand-text {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .checkout-main {
+      padding-top: calc(var(--mobile-header-height) + var(--safe-top) + 18px);
+      min-height: 100dvh;
+    }
+
+    @media (min-width: 960px) {
+      .checkout-main { padding-top: calc(var(--header-height) + 28px); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 22px; }
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .checkout-grid {
+        grid-template-columns: 1.38fr 0.92fr;
+        gap: 28px;
+      }
+    }
+
+    .sticky-summary-col { position: static; }
+    @media (min-width: 960px) {
+      .sticky-summary-col { position: sticky; top: calc(var(--header-height) + 24px); }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .step-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--brand-gradient);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(225, 29, 72, 0.25);
+    }
+
+    .step-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: transform 0.16s var(--ease-spring), box-shadow 0.18s var(--ease-snappy), background-color 0.18s var(--ease-snappy), filter 0.18s var(--ease-snappy);
+      min-height: 44px;
+      text-align: center;
+    }
+
+    .btn:active { transform: scale(0.94); }
+    .btn-primary { background: var(--brand-gradient); color: #ffffff; box-shadow: var(--shadow-pink); }
+    .btn-primary:hover { filter: brightness(1.04); }
+    .btn-primary:disabled { opacity: 0.52; cursor: not-allowed; transform: none; filter: none; box-shadow: none; }
+    .btn-secondary { background: var(--brand-primary-soft); color: var(--brand-primary); border: 1px solid var(--brand-primary-border); }
+    .btn-secondary:hover { background: #ffe4e6; }
+    .btn-outline { background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-medium); }
+    .btn-outline:hover { background: var(--bg-subtle); border-color: var(--border-rose); }
+    .btn-sm { padding: 7px 14px; font-size: 12.5px; min-height: 36px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-pink { background: var(--brand-primary-soft); color: var(--brand-primary); border: 1px solid var(--brand-primary-border); }
+    .badge-verified { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+    .badge-warning { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px 7px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary);
+      border: 1px solid var(--brand-primary-border);
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 36px;
+      margin-bottom: 16px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .form-label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
+    .form-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface);
+      font-size: 14.5px;
+      color: var(--text-primary);
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+
+    .locked-field {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--brand-primary-border);
+      background: var(--brand-primary-soft);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .auto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+      gap: 12px;
+    }
+
+    /* ========================================================================
+       ADD-ON CATEGORY TABS, CARDS & MINUTE SLIDERS
+       ======================================================================== */
+    .addon-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .addon-tabs::-webkit-scrollbar { display: none; }
+
+    .addon-tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      transition: all 0.16s var(--ease-snappy);
+    }
+    .addon-tab-btn.active {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: var(--shadow-pink);
+    }
+
+    .addon-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr));
+      gap: 14px;
+    }
+
+    .addon-item-card {
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s var(--ease-spring), border-color 0.18s var(--ease-snappy), box-shadow 0.18s var(--ease-snappy);
+    }
+    .addon-item-card:hover {
+      border-color: var(--brand-primary-border);
+      box-shadow: var(--shadow-md);
+    }
+    .addon-item-card.in-cart {
+      border-color: var(--brand-primary);
+      background: #fffafb;
+    }
+
+    .addon-media-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .addon-media-wrap img,
+    .addon-media-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .addon-details-trigger {
+      cursor: pointer;
+    }
+    .addon-details-trigger:hover .addon-card-title {
+      color: var(--brand-primary);
+    }
+
+    .minute-range {
+      width: 100%;
+      accent-color: var(--brand-primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* ========================================================================
+       ADD-ON DETAILS & CLOUDINARY VIDEO GALLERY MODAL / SHEET
+       ======================================================================== */
+    .detail-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2600;
+      background: rgba(20, 20, 24, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .detail-modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      max-width: 680px;
+      width: 100%;
+      max-height: 88dvh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-rose);
+    }
+
+    .gallery-video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .gallery-video-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-medium);
+      background: #09090b;
+    }
+    .gallery-video-box video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .traveller-card {
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      background: #fafafa;
+    }
+    .traveller-card.complete {
+      border-color: #a7f3d0;
+      background: #ffffff;
+    }
+    .traveller-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .id-upload-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--border-medium);
+      background: var(--bg-surface);
+      cursor: pointer;
+    }
+    .id-upload-box.uploaded {
+      border-style: solid;
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    .id-upload-box input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .coupon-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+    }
+
+    .coupon-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .coupon-input {
+      flex: 1;
+      min-height: 42px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .payment-tile {
+      border: 1.5px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      background: var(--bg-surface);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-spring), border-color 0.18s var(--ease-snappy), background 0.18s var(--ease-snappy);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      width: 100%;
+    }
+    .payment-tile.selected {
+      border-color: var(--brand-primary);
+      background: var(--brand-gradient-subtle);
+      box-shadow: var(--shadow-md);
+    }
+
+    .radio-dot {
+      width: 19px; height: 19px;
+      border-radius: 50%;
+      border: 2px solid var(--border-medium);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .payment-tile.selected .radio-dot { border-color: var(--brand-primary); }
+    .radio-dot-inner {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      transform: scale(0);
+      transition: transform 0.2s var(--ease-spring);
+    }
+    .payment-tile.selected .radio-dot-inner { transform: scale(1); }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-pill);
+      padding: 3px 7px;
+    }
+    .qty-btn {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      font-weight: 800;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover:not(:disabled) { background: var(--brand-primary-soft); color: var(--brand-primary); }
+    .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .consent-checkbox {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .policy-link-btn {
+      color: var(--brand-primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @keyframes skeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skeleton-box {
+      background: linear-gradient(90deg, #f3f1f0 25%, #eae6e4 45%, #f3f1f0 65%);
+      background-size: 200% 100%;
+      animation: skeletonShimmer 1.25s linear infinite;
+      border-radius: var(--radius-md);
+    }
+
+    .toast-container {
+      position: fixed;
+      top: calc(var(--mobile-header-height) + var(--safe-top) + 12px);
+      right: 14px; left: 14px;
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      .toast-container { left: auto; align-items: flex-end; max-width: 380px; }
+    }
+    .toast {
+      pointer-events: auto;
+      background: rgba(20, 20, 24, 0.94);
+      backdrop-filter: blur(16px);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast.success { border-left: 4px solid #10b981; }
+    .toast.error { border-left: 4px solid #f43f5e; }
+  </style>
+</head>
+<body>
+  <header class="ey-header" role="banner">
+    <div class="ey-header-inner">
+      <a href="index.html#/home" class="ey-brand-pill" aria-label="EnYo Trips Home">
+        <span class="ey-brand-mark" aria-hidden="true">
+          <img src="EnYo Trips Logo.png" alt="EnYo Trips Logo" />
+        </span>
+        <span class="ey-brand-text" id="brand-name-text"></span>
+      </a>
+
+      <span class="badge badge-verified" aria-label="Secured by Razorpay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        <span>Secured by Razorpay</span>
+      </span>
+    </div>
+  </header>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="detail-modal-root"></div>
+
+  <main id="checkout-root" class="checkout-main">
+    <div class="container">
+      <div class="card" style="padding:24px;">
+        <div class="skeleton-box" style="height:26px; width:200px; margin-bottom:14px;"></div>
+        <div class="skeleton-box" style="height:120px; width:100%; margin-bottom:14px;"></div>
+        <div class="skeleton-box" style="height:180px; width:100%;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      set,
+      update,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const API_BASE_URL = "https://travel-checkout-worker.enyo-travels.workers.dev";
+    const HOME_PAGE = "index.html";
+    const SMART_CART_KEY = "enyotrips_smart_cart_v1";
+    const CHECKOUT_SEL_KEY = "checkout_selection";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBOpQhgkyhXwvFlLBTXmOitRT10QHGyxcI",
+      authDomain: "enyo-trips.firebaseapp.com",
+      databaseURL: "https://enyo-trips-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "enyo-trips",
+      messagingSenderId: "315157346123",
+      appId: "1:315157346123:web:af6c111323c64c17a2dace",
+      measurementId: "G-0ZT62855C4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    /* ========================================================================
+       FALLBACK / DEFAULT CATALOG IF RTDB NODES ARE EMPTY
+       - Videos & gallery demo videos use Cloudinary URLs
+       - Dishes, meals, water bottles, cold drinks & others load from RTDB
+         (`addons/dishes`, `addons/videos`, `addons/meals`, `addons/water_bottles`,
+          `addons/cold_drinks`, `addons/others` + `addons` flat map)
+       ======================================================================== */
+    const DEFAULT_RTDB_ADDONS = {
+      videos: [
+        {
+          id: "vid_cinematic_drone",
+          category: "videos",
+          title: "Cinematic Drone & 4K Trip Reel",
+          subtitle: "Aerial + Gimbal Highlight Edit",
+          description: "Professional cinematic travel film shot in 4K 60fps with drone aerials, smooth gimbal transitions, color grading, and licensed background score. Price scales live per minute.",
+          pricePerMinute: 450,
+          minMinutes: 2,
+          maxMinutes: 30,
+          stepMinutes: 1,
+          defaultMinutes: 5,
+          othersInfo: "Delivered in 4K MP4 + vertical Reels cut within 72 hours after trip completion.",
+          mediaUrl: "https://res.cloudinary.com/demo/video/upload/q_auto,f_auto/dog.mp4",
+          posterUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80",
+          galleryVideos: [
+            {
+              title: "Sample 1 — Mountain & Valley Aerial Cut",
+              url: "https://res.cloudinary.com/demo/video/upload/q_auto,f_auto/dog.mp4"
+            },
+            {
+              title: "Sample 2 — Sunset & Campfire Cinematic Reel",
+              url: "https://res.cloudinary.com/demo/video/upload/q_auto,f_auto/elephants.mp4"
+            }
+          ]
+        },
+        {
+          id: "vid_couple_story",
+          category: "videos",
+          title: "Couple & Group Memory Film",
+          subtitle: "Candid Moments & Story Edit",
+          description: "Tailored storytelling edit highlighting candid reactions, scenic drives, and group celebrations. Adjust duration in minutes to increase or decrease price.",
+          pricePerMinute: 350,
+          minMinutes: 2,
+          maxMinutes: 20,
+          stepMinutes: 1,
+          defaultMinutes: 3,
+          othersInfo: "Includes raw clip backup link and custom title overlay.",
+          mediaUrl: "https://res.cloudinary.com/demo/video/upload/q_auto,f_auto/elephants.mp4",
+          posterUrl: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80",
+          galleryVideos: [
+            {
+              title: "Sample 1 — Golden Hour Candid Edit",
+              url: "https://res.cloudinary.com/demo/video/upload/q_auto,f_auto/elephants.mp4"
+            },
+            {
+              title: "Sample 2 — Adventure Highlight Sample",
+              url: "https://res.cloudinary.com/demo/video/upload/q_auto,f_auto/dog.mp4"
+            }
+          ]
+        }
+      ],
+      meals: [
+        {
+          id: "meal_lunch_add",
+          category: "meals",
+          title: "Lunch Upgrade Add-On",
+          subtitle: "When package only has Breakfast",
+          description: "Add wholesome daytime lunch on tour days when your base package includes only breakfast. Fresh regional & multi-cuisine lunch arrangements.",
+          unitPrice: 450,
+          unitLabel: "guest",
+          othersInfo: "Veg & Jain options available on advance request.",
+          imageUrl: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: "meal_dinner_add",
+          category: "meals",
+          title: "Dinner Upgrade Add-On",
+          subtitle: "Evening feast when only Breakfast included",
+          description: "Complete your day with hot evening dinner at stay or partner dining spot when your package only covers breakfast.",
+          unitPrice: 550,
+          unitLabel: "guest",
+          othersInfo: "Served between 8:00 PM – 10:30 PM on itinerary days.",
+          imageUrl: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      dishes: [
+        {
+          id: "dish_tandoori_platter",
+          category: "dishes",
+          title: "Royal Tandoori & Grill Platter",
+          subtitle: "Chef Signature Dish",
+          description: "Charcoal-grilled platters served hot with mint chutney, pickled onions, and warm breads.",
+          unitPrice: 690,
+          unitLabel: "platter",
+          othersInfo: "Prep time ~25 mins • Serves 2–3 guests.",
+          imageUrl: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          id: "dish_artisan_pasta",
+          category: "dishes",
+          title: "Truffle Herb Pasta Bowl",
+          subtitle: "House Special Dish",
+          description: "Slow-simmered herb & cheese sauce tossed with al-dente pasta and toasted garlic bread.",
+          unitPrice: 480,
+          unitLabel: "bowl",
+          othersInfo: "Freshly prepared • Vegetarian.",
+          imageUrl: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      water_bottles: [
+        {
+          id: "wb_pack_12",
+          category: "water_bottles",
+          title: "Packaged Water Bottles (12 × 1L)",
+          subtitle: "Sealed Mineral Drinking Water",
+          description: "Pack of 12 sealed 1-litre mineral water bottles kept ready for transit and sightseeing.",
+          unitPrice: 240,
+          unitLabel: "pack",
+          othersInfo: "12 × 1000 ml sealed bottles per pack.",
+          imageUrl: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      cold_drinks: [
+        {
+          id: "cd_chilled_pack",
+          category: "cold_drinks",
+          title: "Chilled Cold Drinks & Sodas (Pack of 6)",
+          subtitle: "Ice-Chilled Beverages",
+          description: "Assorted chilled soft drinks & sparkling sodas ready for your journey.",
+          unitPrice: 270,
+          unitLabel: "pack",
+          othersInfo: "6 chilled cans/bottles per pack.",
+          imageUrl: "https://images.unsplash.com/photo-1527960471264-932f39eb5846?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      others: [
+        {
+          id: "oth_travel_kit",
+          category: "others",
+          title: "Travel Comfort & Snack Hamper",
+          subtitle: "Roadtrip Essentials",
+          description: "Curated travel munchies, wet wipes, and travel pouch for a comfortable journey.",
+          unitPrice: 320,
+          unitLabel: "kit",
+          othersInfo: "Packed fresh before departure.",
+          imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80"
+        }
+      ]
+    };
+
+    const CHILD_AGE_SLABS = [
+      { age: 2, label: "2 Years — Free (0%)", factor: 0 },
+      { age: 3, label: "3 Years — 15% of Adult Fare", factor: 0.15 },
+      { age: 4, label: "4 Years — 25% of Adult Fare", factor: 0.25 },
+      { age: 5, label: "5 Years — 35% of Adult Fare", factor: 0.35 },
+      { age: 6, label: "6 Years — 45% of Adult Fare", factor: 0.45 },
+      { age: 7, label: "7 Years (7–8 Slab) — 60% of Adult Fare", factor: 0.60 },
+      { age: 8, label: "8 Years — 100% Adult Fare", factor: 1.0 },
+      { age: 9, label: "9 Years — 100% Adult Fare", factor: 1.0 },
+      { age: 10, label: "10 Years — 100% Adult Fare", factor: 1.0 },
+      { age: 11, label: "11 Years — 100% Adult Fare", factor: 1.0 },
+      { age: 12, label: "12 Years — 100% Adult Fare", factor: 1.0 },
+      { age: 13, label: "13 Years — 100% Adult Fare", factor: 1.0 },
+      { age: 14, label: "14 Years — 100% Adult Fare", factor: 1.0 },
+      { age: 15, label: "15 Years — 100% Adult Fare", factor: 1.0 },
+      { age: 16, label: "16 Years — 100% Adult Fare", factor: 1.0 },
+      { age: 17, label: "17 Years — 100% Adult Fare", factor: 1.0 }
+    ];
+
+    function getChildFactorByAge(ageVal) {
+      const age = Number(ageVal);
+      if (age <= 2) return 0;
+      if (age === 3) return 0.15;
+      if (age === 4) return 0.25;
+      if (age === 5) return 0.35;
+      if (age === 6) return 0.45;
+      if (age === 7) return 0.60;
+      return 1.0;
+    }
+
+    function readInitialSelection() {
+      const params = new URLSearchParams(window.location.search);
+      let sessionSel = null;
+      let localSel = null;
+      let smartCart = null;
+
+      try { sessionSel = JSON.parse(sessionStorage.getItem(CHECKOUT_SEL_KEY) || "null"); } catch (_) {}
+      try { localSel = JSON.parse(localStorage.getItem(CHECKOUT_SEL_KEY) || "null"); } catch (_) {}
+      try { smartCart = JSON.parse(localStorage.getItem(SMART_CART_KEY) || sessionStorage.getItem(SMART_CART_KEY) || "null"); } catch (_) {}
+
+      const merged = { ...(smartCart || {}), ...(localSel || {}), ...(sessionSel || {}) };
+
+      return {
+        packageId: params.get("packageId") || merged.packageId || "",
+        departureDate: params.get("date") || params.get("departureDate") || merged.departureDate || "",
+        adults: Math.max(1, Number(params.get("adults") || params.get("travellers") || merged.adults || 2)),
+        children: Math.max(0, Number(params.get("children") || merged.children || 0)),
+        selectedOption: params.get("option") || merged.selectedOption || "Standard Package"
+      };
+    }
+
+    function createBlankAdult(idx) {
+      return {
+        type: "adult",
+        index: idx,
+        fullName: "",
+        phone: "",
+        age: 25,
+        idType: "Aadhaar Card",
+        idFile: null,
+        idFileName: "",
+        idFileType: "",
+        idFileUrl: "",
+        idRtdbPath: "",
+        idDataUrl: ""
+      };
+    }
+
+    function createBlankChild(idx) {
+      return {
+        type: "child",
+        index: idx,
+        fullName: "",
+        phone: "",
+        age: 5,
+        idType: "Aadhaar Card",
+        idFile: null,
+        idFileName: "",
+        idFileType: "",
+        idFileUrl: "",
+        idRtdbPath: "",
+        idDataUrl: ""
+      };
+    }
+
+    const state = {
+      user: null,
+      authResolved: false,
+      loadingPkg: true,
+      pkg: null,
+      agency: null,
+      departures: {},
+      selection: readInitialSelection(),
+      paymentChoice: "advance",
+      contactMeta: {
+        email: "",
+        city: "",
+        specialRequests: ""
+      },
+      adultTravellers: [],
+      childTravellers: [],
+      // RTDB-loaded add-ons catalog grouped by category
+      addonCatalog: {
+        videos: [],
+        meals: [],
+        dishes: [],
+        water_bottles: [],
+        cold_drinks: [],
+        others: []
+      },
+      activeAddonCategory: "all",
+      // Selected add-ons map: { [addonId]: { ...addon, qty, minutes, computedPrice } }
+      selectedAddons: {},
+      // Minute draft sliders before/after adding to cart: { [addonId]: minutes }
+      videoMinuteDrafts: {},
+      // Detail modal object when user clicks a Dish / Video / Meal / Water Bottle / Cold Drink / Others card
+      activeDetailAddon: null,
+      couponInput: "",
+      appliedCoupon: null,
+      verifyingCoupon: false,
+      agreedPolicies: false,
+      isSubmitting: false,
+      confirmedBooking: null
+    };
+
+    function syncTravellerArrays() {
+      const targetAdults = Math.max(1, state.selection.adults);
+      const targetChildren = Math.max(0, state.selection.children);
+
+      while (state.adultTravellers.length < targetAdults) {
+        state.adultTravellers.push(createBlankAdult(state.adultTravellers.length + 1));
+      }
+      if (state.adultTravellers.length > targetAdults) {
+        state.adultTravellers.length = targetAdults;
+      }
+      state.adultTravellers.forEach((t, i) => { t.index = i + 1; });
+
+      while (state.childTravellers.length < targetChildren) {
+        state.childTravellers.push(createBlankChild(state.childTravellers.length + 1));
+      }
+      if (state.childTravellers.length > targetChildren) {
+        state.childTravellers.length = targetChildren;
+      }
+      state.childTravellers.forEach((t, i) => { t.index = i + 1; });
+
+      if (state.user && state.adultTravellers[0] && !state.adultTravellers[0].fullName && state.user.displayName) {
+        state.adultTravellers[0].fullName = state.user.displayName;
+      }
+    }
+
+    syncTravellerArrays();
+
+    function esc(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatCurrency(amount, currency = "INR") {
+      const num = Number(amount || 0);
+      try {
+        return new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: currency || "INR",
+          maximumFractionDigits: 0
+        }).format(num);
+      } catch {
+        return `₹${num.toLocaleString("en-IN")}`;
+      }
+    }
+
+    function optimizeCloudinaryUrl(url, width = 900) {
+      if (!url || typeof url !== "string") return "";
+      if (url.includes("res.cloudinary.com") && url.includes("/upload/") && !url.includes("/upload/f_auto")) {
+        return url.replace("/upload/", `/upload/f_auto,q_auto,w_${width}/`);
+      }
+      return url;
+    }
+
+    function computePaymentDeadline(departureDateStr) {
+      if (!departureDateStr) return "11:59 PM on the day before departure";
+      const d = new Date(departureDateStr + "T00:00:00");
+      if (Number.isNaN(d.getTime())) return "11:59 PM on the day before departure";
+      d.setDate(d.getDate() - 1);
+      const formatted = d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      return `11:59 PM, ${formatted}`;
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const el = document.createElement("div");
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    /* ========================================================================
+       ADD-ONS RTDB LOADER & MINUTE / QUANTITY PRICE CALCULATOR
+       ======================================================================== */
+    function normalizeAddonEntry(id, raw, fallbackCategory = "others") {
+      if (!raw || typeof raw !== "object") return null;
+      const catKey = (raw.category || fallbackCategory || "others").toLowerCase().replace(/\s+/g, "_");
+      const isVideo = catKey === "videos" || catKey === "video" || catKey === "cinematic_video";
+      const normalizedCategory = isVideo
+        ? "videos"
+        : ["meals", "dishes", "water_bottles", "cold_drinks", "others"].includes(catKey)
+          ? catKey
+          : "others";
+
+      const pricePerMinute = Math.max(0, Number(raw.pricePerMinute ?? raw.perMinutePrice ?? raw.ratePerMin ?? 350));
+      const minMinutes = Math.max(1, Number(raw.minMinutes ?? 1));
+      const maxMinutes = Math.max(minMinutes, Number(raw.maxMinutes ?? 60));
+      const stepMinutes = Math.max(1, Number(raw.stepMinutes ?? 1));
+      const defaultMinutes = Math.min(maxMinutes, Math.max(minMinutes, Number(raw.defaultMinutes ?? raw.minutes ?? 5)));
+      const unitPrice = Math.max(0, Number(raw.unitPrice ?? raw.price ?? 0));
+
+      let galleryVideos = [];
+      if (Array.isArray(raw.galleryVideos)) {
+        galleryVideos = raw.galleryVideos.filter((v) => v && v.url);
+      } else if (raw.galleryVideos && typeof raw.galleryVideos === "object") {
+        galleryVideos = Object.values(raw.galleryVideos).filter((v) => v && v.url);
+      }
+
+      return {
+        id: String(raw.id || id),
+        category: normalizedCategory,
+        isVideo,
+        title: String(raw.title || raw.name || "Add-On Item"),
+        subtitle: String(raw.subtitle || raw.tag || ""),
+        description: String(raw.description || raw.desc || ""),
+        othersInfo: String(raw.othersInfo || raw.extraInfo || raw.notes || ""),
+        unitPrice,
+        unitLabel: String(raw.unitLabel || "item"),
+        pricePerMinute,
+        minMinutes,
+        maxMinutes,
+        stepMinutes,
+        defaultMinutes,
+        imageUrl: String(raw.imageUrl || raw.image || raw.coverImage || ""),
+        mediaUrl: String(raw.mediaUrl || raw.videoUrl || raw.cloudinaryUrl || raw.url || ""),
+        posterUrl: String(raw.posterUrl || raw.imageUrl || raw.image || ""),
+        galleryVideos
+      };
+    }
+
+    async function loadAddonsFromRTDB() {
+      const merged = {
+        videos: [...DEFAULT_RTDB_ADDONS.videos],
+        meals: [...DEFAULT_RTDB_ADDONS.meals],
+        dishes: [...DEFAULT_RTDB_ADDONS.dishes],
+        water_bottles: [...DEFAULT_RTDB_ADDONS.water_bottles],
+        cold_drinks: [...DEFAULT_RTDB_ADDONS.cold_drinks],
+        others: [...DEFAULT_RTDB_ADDONS.others]
+      };
+
+      try {
+        const snap = await get(ref(db, "addons"));
+        if (snap.exists()) {
+          const rootVal = snap.val() || {};
+          const categories = ["videos", "meals", "dishes", "water_bottles", "cold_drinks", "others"];
+          const rtdbByCat = {
+            videos: [],
+            meals: [],
+            dishes: [],
+            water_bottles: [],
+            cold_drinks: [],
+            others: []
+          };
+
+          categories.forEach((cat) => {
+            const bucket = rootVal[cat];
+            if (bucket && typeof bucket === "object") {
+              Object.entries(bucket).forEach(([k, v]) => {
+                const item = normalizeAddonEntry(k, v, cat);
+                if (item) rtdbByCat[item.category].push(item);
+              });
+            }
+          });
+
+          // Also support flat items under /addons/<itemId>
+          Object.entries(rootVal).forEach(([k, v]) => {
+            if (!categories.includes(k) && v && typeof v === "object") {
+              const item = normalizeAddonEntry(k, v, v.category || "others");
+              if (item) rtdbByCat[item.category].push(item);
+            }
+          });
+
+          categories.forEach((cat) => {
+            if (rtdbByCat[cat].length > 0) {
+              merged[cat] = rtdbByCat[cat];
+            }
+          });
+        }
+      } catch (_) {}
+
+      state.addonCatalog = merged;
+
+      // Initialize minute drafts for all video items
+      (merged.videos || []).forEach((v) => {
+        if (state.videoMinuteDrafts[v.id] === undefined) {
+          state.videoMinuteDrafts[v.id] = v.defaultMinutes;
+        }
+      });
+    }
+
+    function computeAddonItemPrice(addon, minutesOrQty) {
+      if (!addon) return 0;
+      if (addon.isVideo) {
+        const mins = Math.max(addon.minMinutes || 1, Number(minutesOrQty || addon.defaultMinutes || 1));
+        return Math.round(mins * Number(addon.pricePerMinute || 0));
+      }
+      const qty = Math.max(0, Number(minutesOrQty || 0));
+      return Math.round(qty * Number(addon.unitPrice || 0));
+    }
+
+    function getAddonCurrentMinutes(addon) {
+      if (state.selectedAddons[addon.id]) {
+        return Number(state.selectedAddons[addon.id].minutes ?? addon.defaultMinutes);
+      }
+      if (state.videoMinuteDrafts[addon.id] !== undefined) {
+        return Number(state.videoMinuteDrafts[addon.id]);
+      }
+      return addon.defaultMinutes;
+    }
+
+    function getAddonCurrentQty(addon) {
+      if (state.selectedAddons[addon.id]) {
+        return Number(state.selectedAddons[addon.id].qty || 0);
+      }
+      return 0;
+    }
+
+    window.eySelectAddonCategory = function(cat) {
+      state.activeAddonCategory = cat;
+      renderCheckoutPage();
+    };
+
+    window.eyChangeVideoMinutes = function(addonId, newMinutes) {
+      const allVideos = state.addonCatalog.videos || [];
+      const addon = allVideos.find((x) => x.id === addonId) || state.selectedAddons[addonId];
+      if (!addon) return;
+
+      const clamped = Math.min(addon.maxMinutes || 60, Math.max(addon.minMinutes || 1, Number(newMinutes)));
+      state.videoMinuteDrafts[addonId] = clamped;
+
+      if (state.selectedAddons[addonId]) {
+        const updatedPrice = computeAddonItemPrice(addon, clamped);
+        state.selectedAddons[addonId] = {
+          ...state.selectedAddons[addonId],
+          minutes: clamped,
+          computedPrice: updatedPrice
+        };
+        if (state.appliedCoupon) state.appliedCoupon = null;
+      }
+
+      if (state.activeDetailAddon && state.activeDetailAddon.id === addonId) {
+        state.activeDetailAddon = { ...state.activeDetailAddon };
+        renderDetailModal();
+      }
+      renderCheckoutPage();
+    };
+
+    window.eyToggleVideoAddon = function(addonId) {
+      const addon = (state.addonCatalog.videos || []).find((x) => x.id === addonId);
+      if (!addon) return;
+
+      if (state.selectedAddons[addonId]) {
+        delete state.selectedAddons[addonId];
+        showToast(`${addon.title} removed from package.`, "info");
+      } else {
+        const mins = getAddonCurrentMinutes(addon);
+        const price = computeAddonItemPrice(addon, mins);
+        state.selectedAddons[addonId] = {
+          ...addon,
+          qty: 1,
+          minutes: mins,
+          computedPrice: price
+        };
+        showToast(`${addon.title} (${mins} min • ${formatCurrency(price)}) added!`, "success");
+      }
+
+      if (state.appliedCoupon) state.appliedCoupon = null;
+      renderCheckoutPage();
+      if (state.activeDetailAddon) renderDetailModal();
+    };
+
+    window.eyStepStandardAddonQty = function(addonId, delta) {
+      const allItems = [
+        ...(state.addonCatalog.meals || []),
+        ...(state.addonCatalog.dishes || []),
+        ...(state.addonCatalog.water_bottles || []),
+        ...(state.addonCatalog.cold_drinks || []),
+        ...(state.addonCatalog.others || [])
+      ];
+      const addon = allItems.find((x) => x.id === addonId) || state.selectedAddons[addonId];
+      if (!addon) return;
+
+      const currentQty = getAddonCurrentQty(addon);
+      const nextQty = Math.max(0, currentQty + Number(delta));
+
+      if (nextQty === 0) {
+        delete state.selectedAddons[addonId];
+      } else {
+        state.selectedAddons[addonId] = {
+          ...addon,
+          qty: nextQty,
+          minutes: 0,
+          computedPrice: computeAddonItemPrice(addon, nextQty)
+        };
+      }
+
+      if (state.appliedCoupon) state.appliedCoupon = null;
+      renderCheckoutPage();
+      if (state.activeDetailAddon) renderDetailModal();
+    };
+
+    window.eyOpenAddonDetails = function(addonId) {
+      const allAddons = [
+        ...(state.addonCatalog.videos || []),
+        ...(state.addonCatalog.meals || []),
+        ...(state.addonCatalog.dishes || []),
+        ...(state.addonCatalog.water_bottles || []),
+        ...(state.addonCatalog.cold_drinks || []),
+        ...(state.addonCatalog.others || [])
+      ];
+      const found = allAddons.find((item) => item.id === addonId) || state.selectedAddons[addonId] || null;
+      if (!found) return;
+      state.activeDetailAddon = found;
+      renderDetailModal();
+    };
+
+    window.eyCloseAddonDetails = function() {
+      state.activeDetailAddon = null;
+      renderDetailModal();
+    };
+
+    function renderDetailModal() {
+      const root = document.getElementById("detail-modal-root");
+      if (!root) return;
+      const addon = state.activeDetailAddon;
+      if (!addon) {
+        root.innerHTML = "";
+        return;
+      }
+
+      const cur = state.pkg?.currency || "INR";
+      const isSelected = Boolean(state.selectedAddons[addon.id]);
+
+      if (addon.isVideo) {
+        const mins = getAddonCurrentMinutes(addon);
+        const price = computeAddonItemPrice(addon, mins);
+        const gallery = Array.isArray(addon.galleryVideos) && addon.galleryVideos.length > 0
+          ? addon.galleryVideos
+          : (addon.mediaUrl ? [{ title: "Sample Cinematic Preview", url: addon.mediaUrl }] : []);
+
+        root.innerHTML = `
+          <div class="detail-modal-backdrop" onclick="if(event.target===this) window.eyCloseAddonDetails()">
+            <div class="detail-modal-card">
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px;">
+                <div>
+                  <span class="badge badge-pink" style="margin-bottom:6px;">Cinematic Video • Cloudinary Preview</span>
+                  <h3 style="font-size:20px; font-weight:800;">${esc(addon.title)}</h3>
+                  <p style="font-size:13px; color:var(--text-secondary);">${esc(addon.subtitle)}</p>
+                </div>
+                <button type="button" onclick="window.eyCloseAddonDetails()" class="btn btn-outline btn-sm">Close</button>
+              </div>
+
+              <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.6; margin-bottom:12px;">
+                ${esc(addon.description)}
+              </p>
+
+              ${addon.othersInfo ? `
+                <div style="padding:11px 14px; border-radius:var(--radius-md); background:var(--brand-primary-soft); border:1px solid var(--brand-primary-border); font-size:12.5px; color:var(--text-primary); margin-bottom:14px;">
+                  <strong>Other Details:</strong> ${esc(addon.othersInfo)}
+                </div>
+              ` : ""}
+
+              <!-- Live Duration & Price Adjuster Inside Details -->
+              <div style="padding:14px; border-radius:var(--radius-md); background:var(--bg-subtle); margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+                  <span style="font-size:13px; font-weight:800;">Duration: ${mins} Minute(s) (${formatCurrency(addon.pricePerMinute, cur)}/min)</span>
+                  <span style="font-size:17px; font-weight:800; color:var(--brand-primary);">${formatCurrency(price, cur)}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <button type="button" class="qty-btn" ${mins <= addon.minMinutes ? "disabled" : ""} onclick="window.eyChangeVideoMinutes('${esc(addon.id)}', ${mins - (addon.stepMinutes || 1)})">−</button>
+                  <input type="range" class="minute-range" min="${addon.minMinutes}" max="${addon.maxMinutes}" step="${addon.stepMinutes || 1}" value="${mins}" oninput="window.eyChangeVideoMinutes('${esc(addon.id)}', this.value)" />
+                  <button type="button" class="qty-btn" ${mins >= addon.maxMinutes ? "disabled" : ""} onclick="window.eyChangeVideoMinutes('${esc(addon.id)}', ${mins + (addon.stepMinutes || 1)})">+</button>
+                </div>
+              </div>
+
+              <!-- Cloudinary Sample / Gallery Videos -->
+              <div style="margin-bottom:16px;">
+                <div style="font-size:13.5px; font-weight:800; margin-bottom:4px;">Sample Gallery Videos (Cloudinary)</div>
+                <div style="font-size:12px; color:var(--text-tertiary);">Watch sample edits to preview quality before adding</div>
+                <div class="gallery-video-grid">
+                  ${gallery.map((gv) => `
+                    <div class="gallery-video-box">
+                      <video src="${esc(gv.url)}" controls preload="metadata" playsinline></video>
+                      <div style="padding:8px 10px; background:#18181b; color:#ffffff; font-size:11.5px; font-weight:700;">
+                        ${esc(gv.title || "Demo Video")}
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; justify-content:flex-end;">
+                <button type="button" onclick="window.eyToggleVideoAddon('${esc(addon.id)}')" class="btn ${isSelected ? "btn-outline" : "btn-primary"}">
+                  ${isSelected ? `Remove (${formatCurrency(price, cur)})` : `Add Video (${formatCurrency(price, cur)})`}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const qty = getAddonCurrentQty(addon);
+        const displayQty = qty > 0 ? qty : 1;
+        const unitPrice = Number(addon.unitPrice || 0);
+        const totalPreview = unitPrice * displayQty;
+        const imgSrc = optimizeCloudinaryUrl(addon.imageUrl || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80", 900);
+
+        root.innerHTML = `
+          <div class="detail-modal-backdrop" onclick="if(event.target===this) window.eyCloseAddonDetails()">
+            <div class="detail-modal-card">
+              <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px;">
+                <div>
+                  <span class="badge badge-pink" style="margin-bottom:6px;">${esc(addon.category.replace("_", " ").toUpperCase())}</span>
+                  <h3 style="font-size:20px; font-weight:800;">${esc(addon.title)}</h3>
+                  <p style="font-size:13px; color:var(--text-secondary);">${esc(addon.subtitle)}</p>
+                </div>
+                <button type="button" onclick="window.eyCloseAddonDetails()" class="btn btn-outline btn-sm">Close</button>
+              </div>
+
+              <div style="border-radius:var(--radius-md); overflow:hidden; aspect-ratio:16/9; background:var(--bg-subtle); margin-bottom:14px;">
+                <img src="${esc(imgSrc)}" alt="${esc(addon.title)}" style="width:100%; height:100%; object-fit:cover;" />
+              </div>
+
+              <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.6; margin-bottom:12px;">
+                ${esc(addon.description)}
+              </p>
+
+              ${addon.othersInfo ? `
+                <div style="padding:11px 14px; border-radius:var(--radius-md); background:var(--bg-subtle); font-size:12.5px; color:var(--text-primary); margin-bottom:14px;">
+                  <strong>Other Details:</strong> ${esc(addon.othersInfo)}
+                </div>
+              ` : ""}
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px; border-radius:var(--radius-md); background:var(--brand-primary-soft); border:1px solid var(--brand-primary-border); margin-bottom:16px; flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:12px; font-weight:700; color:var(--text-secondary);">${formatCurrency(unitPrice, cur)} per ${esc(addon.unitLabel)}</div>
+                  <div style="font-size:18px; font-weight:800; color:var(--brand-primary);">${formatCurrency(totalPreview, cur)} (${displayQty} ${esc(addon.unitLabel)})</div>
+                </div>
+                <div class="qty-stepper">
+                  <button type="button" class="qty-btn" ${qty <= 0 ? "disabled" : ""} onclick="window.eyStepStandardAddonQty('${esc(addon.id)}', -1)">−</button>
+                  <span style="font-weight:800; min-width:20px; text-align:center;">${qty}</span>
+                  <button type="button" class="qty-btn" onclick="window.eyStepStandardAddonQty('${esc(addon.id)}', 1)">+</button>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:10px;">
+                ${qty === 0 ? `
+                  <button type="button" onclick="window.eyStepStandardAddonQty('${esc(addon.id)}', 1)" class="btn btn-primary">
+                    Add 1 (${formatCurrency(unitPrice, cur)})
+                  </button>
+                ` : `
+                  <button type="button" onclick="window.eyCloseAddonDetails()" class="btn btn-primary">
+                    Done (${formatCurrency(unitPrice * qty, cur)} Added)
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function getSelectedAddonsList() {
+      return Object.values(state.selectedAddons).filter((item) => Number(item.computedPrice || 0) > 0);
+    }
+
+    function getAddonsTotalAmount() {
+      return getSelectedAddonsList().reduce((sum, item) => sum + Number(item.computedPrice || 0), 0);
+    }
+
+    /* ========================================================================
+       DEPARTURE DATE SEAT CAPACITY HELPERS
+       ======================================================================== */
+    function getSelectedDepartureRecord() {
+      if (!state.selection.departureDate) return null;
+      return state.departures[state.selection.departureDate] || null;
+    }
+
+    function getMaxSeatsForSelectedDate() {
+      const dep = getSelectedDepartureRecord();
+      if (dep && dep.availableSeats !== undefined && dep.availableSeats !== null) {
+        return Math.max(0, Number(dep.availableSeats));
+      }
+      if (state.pkg && state.pkg.availableSeats !== undefined && state.pkg.availableSeats !== null) {
+        return Math.max(0, Number(state.pkg.availableSeats));
+      }
+      return 25;
+    }
+
+    function enforceSeatCapacityClamp() {
+      const maxSeats = getMaxSeatsForSelectedDate();
+      if (maxSeats <= 0) return;
+
+      let total = state.selection.adults + state.selection.children;
+      if (total > maxSeats) {
+        if (state.selection.adults >= maxSeats) {
+          state.selection.adults = Math.max(1, maxSeats);
+          state.selection.children = 0;
+        } else {
+          state.selection.children = Math.max(0, maxSeats - state.selection.adults);
+        }
+        syncTravellerArrays();
+        showToast(`Maximum ${maxSeats} seat(s) available for this date. Traveller count adjusted.`, "info");
+      }
+    }
+
+    function syncSelectionToStorage() {
+      const sel = state.selection;
+      const payload = {
+        packageId: sel.packageId,
+        mode: "new_booking",
+        departureDate: sel.departureDate,
+        adults: sel.adults,
+        children: sel.children,
+        selectedOption: sel.selectedOption
+      };
+      try {
+        sessionStorage.setItem(CHECKOUT_SEL_KEY, JSON.stringify(payload));
+        localStorage.setItem(CHECKOUT_SEL_KEY, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function clearSmartCartAfterBooking() {
+      try {
+        localStorage.removeItem(SMART_CART_KEY);
+        sessionStorage.removeItem(SMART_CART_KEY);
+        sessionStorage.removeItem(CHECKOUT_SEL_KEY);
+        localStorage.removeItem(CHECKOUT_SEL_KEY);
+      } catch (_) {}
+    }
+
+    function getUnitEffectiveRate(pkg) {
+      if (!pkg) return 0;
+      const base = Number(pkg.originalPrice ?? pkg.mrp ?? pkg.price ?? pkg.amount ?? 0);
+      const explicitFinal = Number(pkg.price ?? pkg.amount ?? 0);
+      const discPct = Number(pkg.discountPercent ?? 0);
+      const discAmt = Number(pkg.discountAmount ?? 0);
+
+      if (discPct > 0 && base > 0) return Math.max(0, Math.round(base - (base * discPct) / 100));
+      if (discAmt > 0 && base > 0) return Math.max(0, Math.round(base - discAmt));
+      return explicitFinal;
+    }
+
+    function calculatePricingBreakdown() {
+      const pkg = state.pkg || {};
+      const sel = state.selection;
+      const depRecord = sel.departureDate ? state.departures[sel.departureDate] : null;
+      const baseAdultRate = Number(depRecord?.price || getUnitEffectiveRate(pkg) || 0);
+
+      let optionMultiplier = 1;
+      if (sel.selectedOption === "Deluxe Upgrade") optionMultiplier = 1.18;
+      else if (sel.selectedOption === "Luxury Suite") optionMultiplier = 1.38;
+
+      const adultUnitRate = Math.round(baseAdultRate * optionMultiplier);
+      const adultsTotal = adultUnitRate * sel.adults;
+
+      const childBreakdown = state.childTravellers.map((c) => {
+        const factor = getChildFactorByAge(c.age);
+        const fare = Math.round(adultUnitRate * factor);
+        return {
+          index: c.index,
+          age: Number(c.age),
+          factor,
+          percent: Math.round(factor * 100),
+          fare
+        };
+      });
+
+      const childrenTotal = childBreakdown.reduce((sum, item) => sum + item.fare, 0);
+      const packageFareTotal = Math.max(0, adultsTotal + childrenTotal);
+      const addonsTotal = getAddonsTotalAmount();
+      const subtotalAmount = Math.max(0, packageFareTotal + addonsTotal);
+
+      let discountAmount = 0;
+      if (state.appliedCoupon && Number(state.appliedCoupon.discountAmount) > 0) {
+        discountAmount = Math.min(subtotalAmount, Math.round(Number(state.appliedCoupon.discountAmount)));
+      }
+
+      const totalAmount = Math.max(0, subtotalAmount - discountAmount);
+
+      let requiredAdvanceAmount = 0;
+      let advanceLabel = "50% Advance";
+      let advancePercentDisplay = 50;
+
+      if (pkg.zeroBookingEnabled === true) {
+        requiredAdvanceAmount = 0;
+        advancePercentDisplay = 0;
+        advanceLabel = "₹0 Advance";
+      } else if (Number(pkg.fixedAdvanceAmount) > 0) {
+        requiredAdvanceAmount = Math.min(totalAmount, Math.round(Number(pkg.fixedAdvanceAmount)));
+        advancePercentDisplay = totalAmount > 0 ? Math.round((requiredAdvanceAmount / totalAmount) * 100) : 0;
+        advanceLabel = `Advance (${formatCurrency(requiredAdvanceAmount, pkg.currency)})`;
+      } else if (Number(pkg.advancePercentage) > 0) {
+        const pct = Math.min(100, Math.max(1, Number(pkg.advancePercentage)));
+        requiredAdvanceAmount = Math.round((totalAmount * pct) / 100);
+        advancePercentDisplay = pct;
+        advanceLabel = `${pct}% Advance`;
+      } else {
+        requiredAdvanceAmount = Math.round(totalAmount * 0.5);
+        advancePercentDisplay = 50;
+        advanceLabel = "50% Advance";
+      }
+
+      const isFullChoice = state.paymentChoice === "full" || requiredAdvanceAmount >= totalAmount;
+      const payableNow = isFullChoice ? totalAmount : requiredAdvanceAmount;
+      const remainingAmount = Math.max(0, totalAmount - payableNow);
+
+      return {
+        adultUnitRate,
+        adultsTotal,
+        childBreakdown,
+        childrenTotal,
+        packageFareTotal,
+        addonsTotal,
+        subtotalAmount,
+        discountAmount,
+        totalAmount,
+        requiredAdvanceAmount,
+        advanceLabel,
+        advancePercentDisplay,
+        isFullChoice,
+        payableNow,
+        remainingAmount,
+        confirmedStatusLabel: remainingAmount === 0 ? "Confirmed" : `Advance Confirmed (${advancePercentDisplay}%)`,
+        paymentStatusLabel: remainingAmount === 0 ? "Paid" : "Due"
+      };
+    }
+
+    async function loadCheckoutData() {
+      await loadAddonsFromRTDB();
+
+      const pkgId = state.selection.packageId;
+      if (!pkgId) {
+        state.loadingPkg = false;
+        renderCheckoutPage();
+        return;
+      }
+
+      try {
+        let pkgData = null;
+        const pubSnap = await get(ref(db, `public/packages/${pkgId}`));
+        if (pubSnap.exists()) {
+          pkgData = { id: pkgId, ...pubSnap.val() };
+        } else {
+          const privSnap = await get(ref(db, `packages/${pkgId}`));
+          if (privSnap.exists()) pkgData = { id: pkgId, ...privSnap.val() };
+        }
+
+        state.pkg = pkgData;
+
+        if (pkgData) {
+          const agentId = pkgData.agentId || pkgData.agencyId || pkgData.operatorId || "";
+          if (agentId) {
+            const agSnap = await get(ref(db, `public/agents/${agentId}`));
+            if (agSnap.exists()) {
+              state.agency = { id: agentId, ...agSnap.val() };
+            } else {
+              const agAlt = await get(ref(db, `agencies/${agentId}`));
+              if (agAlt.exists()) state.agency = { id: agentId, ...agAlt.val() };
+            }
+          }
+
+          const depSnap = await get(ref(db, `package_departures/${pkgId}`));
+          if (depSnap.exists()) {
+            const rawDeps = depSnap.val() || {};
+            const byDate = {};
+            Object.entries(rawDeps).forEach(([k, val]) => {
+              if (val && val.departureDate) byDate[val.departureDate] = { id: k, ...val };
+            });
+            state.departures = byDate;
+
+            if (!state.selection.departureDate) {
+              const firstAvail = Object.values(byDate).find(
+                (d) => d && d.status === "available" && (d.availableSeats === undefined || Number(d.availableSeats) > 0)
+              );
+              if (firstAvail) {
+                state.selection.departureDate = firstAvail.departureDate;
+                syncSelectionToStorage();
+              }
+            }
+          }
+          enforceSeatCapacityClamp();
+        }
+      } catch (_) {
+        showToast("Unable to load package details.", "error");
+      } finally {
+        state.loadingPkg = false;
+        renderCheckoutPage();
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      state.user = user;
+      state.authResolved = true;
+      if (user) {
+        state.contactMeta.email = state.contactMeta.email || user.email || "";
+        syncTravellerArrays();
+        if (state.adultTravellers[0] && !state.adultTravellers[0].fullName && user.displayName) {
+          state.adultTravellers[0].fullName = user.displayName;
+        }
+        try {
+          const profSnap = await get(ref(db, `users/${user.uid}/profile`));
+          if (profSnap.exists()) {
+            const p = profSnap.val();
+            if (state.adultTravellers[0]) {
+              if (!state.adultTravellers[0].fullName && p.fullName) state.adultTravellers[0].fullName = p.fullName;
+              if (!state.adultTravellers[0].phone && p.phone) state.adultTravellers[0].phone = p.phone;
+            }
+            if (!state.contactMeta.city && p.city) state.contactMeta.city = p.city;
+          }
+        } catch (_) {}
+      }
+      renderCheckoutPage();
+    });
+
+    window.eyUpdateCount = function(kind, delta) {
+      const maxSeats = getMaxSeatsForSelectedDate();
+      const currentTotal = state.selection.adults + state.selection.children;
+
+      if (delta > 0 && currentTotal >= maxSeats) {
+        showToast(`Only ${maxSeats} seat(s) available for this departure date.`, "error");
+        return;
+      }
+
+      if (kind === "adults") {
+        const nextAdults = state.selection.adults + delta;
+        if (nextAdults < 1 || nextAdults + state.selection.children > maxSeats) return;
+        state.selection.adults = nextAdults;
+      } else {
+        const nextChildren = state.selection.children + delta;
+        if (nextChildren < 0 || state.selection.adults + nextChildren > maxSeats) return;
+        state.selection.children = nextChildren;
+      }
+
+      syncTravellerArrays();
+      if (state.appliedCoupon) state.appliedCoupon = null;
+      syncSelectionToStorage();
+      renderCheckoutPage();
+    };
+
+    window.eyUpdateDate = function(val) {
+      state.selection.departureDate = val;
+      enforceSeatCapacityClamp();
+      if (state.appliedCoupon) state.appliedCoupon = null;
+      syncSelectionToStorage();
+      renderCheckoutPage();
+    };
+
+    window.eySelectPayment = function(choice) {
+      state.paymentChoice = choice === "full" ? "full" : "advance";
+      renderCheckoutPage();
+    };
+
+    window.eySyncMetaField = function(field, val) {
+      state.contactMeta[field] = val;
+      updatePayButtonState();
+    };
+
+    window.eyUpdateTravellerField = function(group, idx, field, val) {
+      const list = group === "adult" ? state.adultTravellers : state.childTravellers;
+      const item = list[idx];
+      if (!item) return;
+
+      if (field === "age") {
+        item.age = Number(val);
+        if (group === "child" && state.appliedCoupon) state.appliedCoupon = null;
+        renderCheckoutPage();
+        return;
+      }
+
+      item[field] = val;
+      updatePayButtonState();
+    };
+
+    function compressImageToDataUrl(file, maxWidth = 1200, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Failed to read image file."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image file."));
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              resolve(typeof reader.result === "string" ? reader.result : "");
+              return;
+            }
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = typeof reader.result === "string" ? reader.result : "";
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readPdfToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Failed to read PDF file."));
+        reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.eyHandleTravellerIdUpload = async function(group, idx, inputEl) {
+      const file = inputEl?.files?.[0];
+      if (!file) return;
+
+      const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+      const isImage = file.type.startsWith("image/") || /\.(jpg|jpeg|png|webp)$/i.test(file.name);
+
+      if (!isPdf && !isImage) {
+        showToast("Please upload a valid JPG, PNG, WebP image or PDF document.", "error");
+        inputEl.value = "";
+        return;
+      }
+
+      const list = group === "adult" ? state.adultTravellers : state.childTravellers;
+      const item = list[idx];
+      if (!item) return;
+
+      try {
+        const processedDataUrl = isImage
+          ? await compressImageToDataUrl(file, 1200, 0.78)
+          : await readPdfToDataUrl(file);
+        const processedMimeType = isImage ? "image/jpeg" : "application/pdf";
+
+        item.idFile = file;
+        item.idFileName = file.name;
+        item.idFileType = processedMimeType;
+        item.idDataUrl = processedDataUrl;
+        item.idFileUrl = "";
+        item.idRtdbPath = "";
+
+        showToast(`${item.idType} ready for ${group === "adult" ? `Adult ${idx + 1}` : `Child ${idx + 1}`}.`, "success");
+        renderCheckoutPage();
+      } catch (err) {
+        inputEl.value = "";
+        showToast(err.message || "Unable to process Govt ID file.", "error");
+      }
+    };
+
+    async function saveAllTravellerIdsToRTDB(bookingId) {
+      const uid = state.user.uid;
+      const saveOne = async (t, label) => {
+        if (!t.idDataUrl && !t.idFileUrl) {
+          return { idDocumentUrl: "", idRtdbPath: "" };
+        }
+        const rtdbNodePath = `booking_ids/${uid}/${bookingId}/${label}`;
+        const rtdbRefUri = `rtdb://${rtdbNodePath}`;
+        if (t.idDataUrl) {
+          await set(ref(db, rtdbNodePath), {
+            bookingId,
+            uid,
+            travellerLabel: label,
+            fullName: t.fullName.trim(),
+            idType: t.idType,
+            idFileName: t.idFileName || "govt_id",
+            idFileType: t.idFileType || "image/jpeg",
+            idDataUrl: t.idDataUrl,
+            uploadedAt: Date.now()
+          });
+        }
+        t.idRtdbPath = rtdbRefUri;
+        t.idFileUrl = t.idDataUrl || rtdbRefUri;
+        return { idDocumentUrl: t.idDataUrl || rtdbRefUri, idRtdbPath: rtdbRefUri };
+      };
+
+      const adultResults = await Promise.all(
+        state.adultTravellers.map(async (t, i) => {
+          const { idDocumentUrl, idRtdbPath } = await saveOne(t, `adult_${i + 1}`);
+          return {
+            role: "Adult",
+            travellerNumber: i + 1,
+            fullName: t.fullName.trim(),
+            phone: t.phone.trim(),
+            age: Number(t.age),
+            idType: t.idType,
+            idFileName: t.idFileName,
+            idFileType: t.idFileType || "image/jpeg",
+            idRtdbPath,
+            idDocumentUrl
+          };
+        })
+      );
+
+      const childResults = await Promise.all(
+        state.childTravellers.map(async (t, i) => {
+          const { idDocumentUrl, idRtdbPath } = await saveOne(t, `child_${i + 1}`);
+          const factor = getChildFactorByAge(t.age);
+          return {
+            role: Number(t.age) >= 8 ? "Youth (8–17 yrs)" : "Child (2–7 yrs)",
+            travellerNumber: i + 1,
+            fullName: t.fullName.trim(),
+            phone: t.phone.trim(),
+            age: Number(t.age),
+            farePercentage: Math.round(factor * 100),
+            idType: t.idType,
+            idFileName: t.idFileName,
+            idFileType: t.idFileType || "image/jpeg",
+            idRtdbPath,
+            idDocumentUrl
+          };
+        })
+      );
+
+      return [...adultResults, ...childResults];
+    }
+
+    window.eySyncCouponInput = function(val) {
+      state.couponInput = String(val || "").toUpperCase();
+    };
+
+    window.eyRemoveCoupon = function() {
+      state.appliedCoupon = null;
+      state.couponInput = "";
+      showToast("Promo code removed.", "info");
+      renderCheckoutPage();
+    };
+
+    window.eyApplyCoupon = async function() {
+      const code = String(state.couponInput || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      if (!code) {
+        showToast("Please enter a promo code.", "error");
+        return;
+      }
+      if (!state.user || !state.user.uid) {
+        showToast("Please sign in to apply promo codes.", "error");
+        return;
+      }
+
+      const pricing = calculatePricingBreakdown();
+      const subtotalAmount = Number(pricing.subtotalAmount ?? 0);
+      if (!Number.isFinite(subtotalAmount) || subtotalAmount <= 0) {
+        showToast("Invalid booking amount for coupon.", "error");
+        return;
+      }
+
+      state.verifyingCoupon = true;
+      renderCheckoutPage();
+
+      try {
+        const idToken = typeof state.user.getIdToken === "function" ? await state.user.getIdToken() : "";
+        const res = await fetch(`${API_BASE_URL}/api/coupons/verify`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {})
+          },
+          body: JSON.stringify({
+            code,
+            packageId: state.pkg?.id || "",
+            uid: state.user.uid,
+            subtotal: subtotalAmount,
+            departureDate: state.selection?.departureDate || "",
+            adults: Number(state.selection?.adults || 1),
+            children: Number(state.selection?.children || 0)
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.valid) {
+          throw new Error(data.error || data.message || "Invalid or expired promo code.");
+        }
+
+        const serverDiscount = Math.max(0, Math.min(subtotalAmount, Math.round(Number(data.discountAmount || 0))));
+        if (serverDiscount <= 0) {
+          throw new Error("Coupon discount is not applicable.");
+        }
+
+        state.appliedCoupon = Object.freeze({
+          code: String(data.code || code).toUpperCase(),
+          discountAmount: serverDiscount,
+          label: String(data.label || `${code} Applied`),
+          serverVerified: true
+        });
+
+        state.verifyingCoupon = false;
+        showToast(`Promo code ${state.appliedCoupon.code} verified! Saved ${formatCurrency(state.appliedCoupon.discountAmount, state.pkg?.currency)}.`, "success");
+        renderCheckoutPage();
+      } catch (err) {
+        state.appliedCoupon = null;
+        state.verifyingCoupon = false;
+        renderCheckoutPage();
+        showToast(err?.message || "Invalid promo code.", "error");
+      }
+    };
+
+    window.eyTogglePolicyConsent = function(checked) {
+      state.agreedPolicies = Boolean(checked);
+      updatePayButtonState();
+    };
+
+    function validateCheckoutReady() {
+      if (!state.user) return { ok: false, reason: "Please sign in first." };
+      if (!state.pkg) return { ok: false, reason: "No package selected." };
+      if (!state.selection.departureDate) return { ok: false, reason: "Please select a departure date." };
+
+      const maxSeats = getMaxSeatsForSelectedDate();
+      const totalPax = state.selection.adults + state.selection.children;
+      if (maxSeats <= 0 || totalPax > maxSeats) {
+        return { ok: false, reason: `Only ${maxSeats} seat(s) available for this date.` };
+      }
+
+      if (!state.contactMeta.email.trim()) {
+        return { ok: false, reason: "Please enter contact email." };
+      }
+
+      for (let i = 0; i < state.adultTravellers.length; i++) {
+        const a = state.adultTravellers[i];
+        if (!a.fullName.trim()) return { ok: false, reason: `Enter full name for Adult ${i + 1}.` };
+        if (!a.phone.trim() || a.phone.trim().length < 7) return { ok: false, reason: `Enter valid contact number for Adult ${i + 1}.` };
+        if (Number(a.age) < 18) return { ok: false, reason: `Adult ${i + 1} must be 18+ years.` };
+        if (!a.idDataUrl && !a.idFileUrl) return { ok: false, reason: `Upload Govt Issued ID for Adult ${i + 1}.` };
+      }
+
+      for (let i = 0; i < state.childTravellers.length; i++) {
+        const c = state.childTravellers[i];
+        if (!c.fullName.trim()) return { ok: false, reason: `Enter full name for Child ${i + 1}.` };
+        if (!c.phone.trim() || c.phone.trim().length < 7) return { ok: false, reason: `Enter valid contact number for Child ${i + 1}.` };
+        if (Number(c.age) < 2 || Number(c.age) > 17) return { ok: false, reason: `Select valid age (2–17 yrs) for Child ${i + 1}.` };
+        if (!c.idDataUrl && !c.idFileUrl) return { ok: false, reason: `Upload Govt Issued ID for Child ${i + 1}.` };
+      }
+
+      if (!state.agreedPolicies) {
+        return { ok: false, reason: "Please agree to Cancellation, Refund & Privacy Policies." };
+      }
+
+      return { ok: true, reason: "" };
+    }
+
+    function updatePayButtonState() {
+      const btn = document.getElementById("ey-pay-btn");
+      if (!btn) return;
+      const check = validateCheckoutReady();
+      btn.disabled = state.isSubmitting || !check.ok;
+    }
+
+    async function persistBookingToFirebase(bookingId, bookingRecord) {
+      const uid = state.user.uid;
+      await Promise.all([
+        set(ref(db, `bookings/${bookingId}`), bookingRecord),
+        set(ref(db, `users/${uid}/bookings/${bookingId}`), bookingRecord),
+        set(ref(db, `users/${uid}/bookingReferences/${bookingId}`), {
+          bookingId,
+          packageId: bookingRecord.packageId,
+          packageName: bookingRecord.packageName,
+          departureDate: bookingRecord.departureDate,
+          addonsCount: (bookingRecord.addons || []).length,
+          addonsTotal: bookingRecord.addonsTotal || 0,
+          totalAmount: bookingRecord.totalAmount,
+          paidAmount: bookingRecord.paidAmount,
+          remainingAmount: bookingRecord.remainingAmount,
+          paymentStatus: bookingRecord.paymentStatus,
+          status: bookingRecord.status,
+          createdAt: bookingRecord.createdAt
+        }),
+        update(ref(db, `users/${uid}/profile`), {
+          fullName: bookingRecord.customerName,
+          phone: bookingRecord.customerPhone,
+          city: bookingRecord.customerCity,
+          updatedAt: Date.now()
+        })
+      ]);
+
+      if (bookingRecord.packageId && bookingRecord.departureDate && state.departures[bookingRecord.departureDate]) {
+        const totalPax = Number(bookingRecord.adults || 1) + Number(bookingRecord.children || 0);
+        try {
+          await runTransaction(
+            ref(db, `package_departures/${bookingRecord.packageId}/${bookingRecord.departureDate}/availableSeats`),
+            (curr) => (typeof curr === "number" ? Math.max(0, curr - totalPax) : curr)
+          );
+        } catch (_) {}
+      }
+
+      clearSmartCartAfterBooking();
+    }
+
+    window.eyConfirmBooking = async function() {
+      const check = validateCheckoutReady();
+      if (!check.ok) {
+        showToast(check.reason, "error");
+        return;
+      }
+
+      const pkg = state.pkg;
+      const sel = state.selection;
+      const pricing = calculatePricingBreakdown();
+      const addonsList = getSelectedAddonsList().map((a) => ({
+        id: a.id,
+        category: a.category,
+        title: a.title,
+        isVideo: Boolean(a.isVideo),
+        minutes: a.isVideo ? Number(a.minutes || 1) : 0,
+        qty: a.isVideo ? 1 : Number(a.qty || 1),
+        unitPrice: Number(a.unitPrice || 0),
+        pricePerMinute: Number(a.pricePerMinute || 0),
+        totalPrice: Number(a.computedPrice || 0)
+      }));
+
+      const bookingId = "EYB-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const nowTs = Date.now();
+      const deadline = computePaymentDeadline(sel.departureDate);
+
+      state.isSubmitting = true;
+      renderCheckoutPage();
+
+      let uploadedTravellers = [];
+      try {
+        uploadedTravellers = await saveAllTravellerIdsToRTDB(bookingId);
+      } catch (_) {
+        state.isSubmitting = false;
+        renderCheckoutPage();
+        showToast("Failed to save Govt ID documents to Realtime Database. Please try again.", "error");
+        return;
+      }
+
+      const leadAdult = state.adultTravellers[0];
+      const baseRecord = {
+        id: bookingId,
+        bookingId,
+        uid: state.user.uid,
+        userId: state.user.uid,
+        packageId: pkg.id,
+        packageName: pkg.title || "Holiday Package",
+        packageImage: pkg.coverImage || "",
+        destination: pkg.destination || "",
+        agentId: pkg.agentId || pkg.agencyId || pkg.operatorId || "",
+        agentName: state.agency?.companyName || state.agency?.agencyName || pkg.agentName || "Travel Specialist",
+        departureDate: sel.departureDate,
+        adults: sel.adults,
+        children: sel.children,
+        selectedOption: sel.selectedOption,
+        addons: addonsList,
+        packageFareTotal: pricing.packageFareTotal,
+        addonsTotal: pricing.addonsTotal,
+        customerName: leadAdult.fullName.trim(),
+        customerEmail: state.contactMeta.email.trim(),
+        customerPhone: leadAdult.phone.trim(),
+        customerCity: state.contactMeta.city.trim(),
+        specialRequests: state.contactMeta.specialRequests.trim(),
+        travellers: uploadedTravellers,
+        policyConsent: {
+          agreed: true,
+          agreedAt: nowTs,
+          policies: ["Cancellation Policy", "Refund Policy", "Privacy Policy"]
+        },
+        couponCode: state.appliedCoupon ? state.appliedCoupon.code : "",
+        discountAmount: pricing.discountAmount,
+        subtotalAmount: pricing.subtotalAmount,
+        currency: pkg.currency || "INR",
+        totalAmount: pricing.totalAmount,
+        paidAmount: pricing.payableNow,
+        advancePaid: pricing.payableNow,
+        remainingAmount: pricing.remainingAmount,
+        paymentMode: pricing.isFullChoice ? "full_100" : (pricing.payableNow === 0 ? "zero_advance" : "agency_advance"),
+        advancePercentage: pricing.isFullChoice ? 100 : pricing.advancePercentDisplay,
+        paymentStatus: pricing.paymentStatusLabel,
+        status: pricing.confirmedStatusLabel,
+        paymentDeadline: pricing.remainingAmount > 0 ? deadline : "",
+        createdAt: nowTs,
+        updatedAt: nowTs
+      };
+
+      if (pricing.payableNow === 0) {
+        try {
+          const zeroRecord = { ...baseRecord, paymentStatus: "Due", status: "Advance Confirmed (0%)" };
+          await persistBookingToFirebase(bookingId, zeroRecord);
+          state.isSubmitting = false;
+          state.confirmedBooking = zeroRecord;
+          showToast("Booking confirmed.", "success");
+          renderCheckoutPage();
+        } catch (err) {
+          state.isSubmitting = false;
+          renderCheckoutPage();
+          showToast(err.message || "Booking failed.", "error");
+        }
+        return;
+      }
+
+      if (typeof window.Razorpay === "undefined") {
+        state.isSubmitting = false;
+        renderCheckoutPage();
+        showToast("Payment gateway loading. Please try again.", "error");
+        return;
+      }
+
+      try {
+        const orderRes = await fetch(`${API_BASE_URL}/api/payments/create-order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            bookingId,
+            packageId: pkg.id,
+            uid: state.user.uid,
+            amount: pricing.payableNow,
+            packageFareTotal: pricing.packageFareTotal,
+            addonsTotal: pricing.addonsTotal,
+            addons: addonsList,
+            subtotalAmount: pricing.subtotalAmount,
+            discountAmount: pricing.discountAmount,
+            couponCode: baseRecord.couponCode,
+            totalAmount: pricing.totalAmount,
+            remainingAmount: pricing.remainingAmount,
+            paymentMode: baseRecord.paymentMode,
+            currency: pkg.currency || "INR",
+            customer: {
+              name: baseRecord.customerName,
+              email: baseRecord.customerEmail,
+              phone: baseRecord.customerPhone
+            }
+          })
+        });
+
+        const orderData = await orderRes.json().catch(() => ({}));
+        if (!orderRes.ok || !orderData.orderId) {
+          throw new Error(orderData.error || "Unable to create payment order.");
+        }
+
+        const rzp = new window.Razorpay({
+          key: orderData.keyId || orderData.razorpayKeyId,
+          amount: orderData.amount || Math.round(pricing.payableNow * 100),
+          currency: orderData.currency || pkg.currency || "INR",
+          name: "EnYo Trips",
+          description: pkg.title || "Holiday Package",
+          order_id: orderData.orderId,
+          prefill: {
+            name: baseRecord.customerName,
+            email: baseRecord.customerEmail,
+            contact: baseRecord.customerPhone
+          },
+          notes: {
+            bookingId,
+            packageId: pkg.id,
+            addonsCount: String(addonsList.length),
+            couponCode: baseRecord.couponCode || "NONE"
+          },
+          theme: { color: "#e11d48" },
+          modal: {
+            ondismiss: () => {
+              state.isSubmitting = false;
+              renderCheckoutPage();
+            }
+          },
+          handler: async function(rzpResp) {
+            try {
+              const verifyRes = await fetch(`${API_BASE_URL}/api/payments/verify`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  bookingId,
+                  packageId: pkg.id,
+                  uid: state.user.uid,
+                  razorpay_order_id: rzpResp.razorpay_order_id,
+                  razorpay_payment_id: rzpResp.razorpay_payment_id,
+                  razorpay_signature: rzpResp.razorpay_signature
+                })
+              });
+
+              const verifyData = await verifyRes.json().catch(() => ({}));
+              if (!verifyRes.ok || !verifyData.verified) {
+                throw new Error(verifyData.error || "Payment verification failed.");
+              }
+
+              const finalized = {
+                ...baseRecord,
+                razorpayOrderId: rzpResp.razorpay_order_id,
+                razorpayPaymentId: rzpResp.razorpay_payment_id,
+                verifiedAt: Date.now(),
+                updatedAt: Date.now()
+              };
+
+              await persistBookingToFirebase(bookingId, finalized);
+              state.isSubmitting = false;
+              state.confirmedBooking = finalized;
+              showToast("Payment verified & booking confirmed.", "success");
+              renderCheckoutPage();
+            } catch (vErr) {
+              state.isSubmitting = false;
+              renderCheckoutPage();
+              showToast(vErr.message || "Payment verification failed.", "error");
+            }
+          }
+        });
+
+        rzp.on("payment.failed", (resp) => {
+          state.isSubmitting = false;
+          renderCheckoutPage();
+          showToast(resp?.error?.description || "Payment failed.", "error");
+        });
+
+        rzp.open();
+      } catch (err) {
+        state.isSubmitting = false;
+        renderCheckoutPage();
+        showToast(err.message || "Unable to initiate payment.", "error");
+      }
+    };
+
+    window.eyDownloadVoucher = function() {
+      const b = state.confirmedBooking;
+      if (!b || !window.jspdf?.jsPDF) return;
+
+      const doc = new window.jspdf.jsPDF();
+      doc.setFillColor(225, 29, 72);
+      doc.rect(0, 0, 210, 34, "F");
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(19);
+      doc.text("EnYo Trips — Travel Voucher", 14, 16);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text(`Booking ID: #${b.id}  |  Issued: ${new Date().toLocaleDateString("en-IN")}`, 14, 25);
+
+      doc.setTextColor(20, 20, 24);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(14);
+      doc.text(String(b.packageName), 14, 48);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10.5);
+      let y = 58;
+      const rows = [
+        ["Lead Traveller", b.customerName],
+        ["Email", b.customerEmail],
+        ["Mobile", b.customerPhone],
+        ["Destination", b.destination || "—"],
+        ["Operator", b.agentName],
+        ["Departure", b.departureDate],
+        ["Guests", `${b.adults} Adult(s), ${b.children} Child(ren)`],
+        ["Package Tier", b.selectedOption],
+        ["Status", b.status],
+        ["Package Fare", `INR ${Number(b.packageFareTotal ?? b.subtotalAmount ?? 0).toLocaleString("en-IN")}`],
+        ["Add-Ons Total", `INR ${Number(b.addonsTotal || 0).toLocaleString("en-IN")}`],
+        ["Subtotal", `INR ${Number(b.subtotalAmount || b.totalAmount || 0).toLocaleString("en-IN")}`]
+      ];
+      if (Number(b.discountAmount) > 0) {
+        rows.push(["Coupon Discount", `- INR ${Number(b.discountAmount).toLocaleString("en-IN")} (${b.couponCode})`]);
+      }
+      rows.push(
+        ["Total Fare", `INR ${Number(b.totalAmount || 0).toLocaleString("en-IN")}`],
+        ["Paid Amount", `INR ${Number(b.paidAmount || 0).toLocaleString("en-IN")}`],
+        ["Balance Due", Number(b.remainingAmount || 0) > 0 ? `INR ${Number(b.remainingAmount).toLocaleString("en-IN")} (Before ${b.paymentDeadline})` : "INR 0"]
+      );
+      if (b.razorpayPaymentId) rows.push(["Payment Ref", b.razorpayPaymentId]);
+
+      rows.forEach(([label, val]) => {
+        if (y > 275) { doc.addPage(); y = 20; }
+        doc.setFont("helvetica", "bold");
+        doc.text(`${label}:`, 14, y);
+        doc.setFont("helvetica", "normal");
+        doc.text(String(val), 72, y);
+        y += 7.5;
+      });
+
+      if (Array.isArray(b.addons) && b.addons.length > 0) {
+        y += 4;
+        if (y > 270) { doc.addPage(); y = 20; }
+        doc.setFont("helvetica", "bold");
+        doc.text("Selected Add-Ons:", 14, y);
+        y += 7;
+        doc.setFont("helvetica", "normal");
+        b.addons.forEach((ad, idx) => {
+          if (y > 275) { doc.addPage(); y = 20; }
+          const spec = ad.isVideo ? `${ad.minutes} min` : `Qty ${ad.qty}`;
+          doc.text(`${idx + 1}. ${ad.title} (${spec}) — INR ${Number(ad.totalPrice || 0).toLocaleString("en-IN")}`, 14, y);
+          y += 7;
+        });
+      }
+
+      if (Array.isArray(b.travellers) && b.travellers.length > 0) {
+        y += 4;
+        if (y > 270) { doc.addPage(); y = 20; }
+        doc.setFont("helvetica", "bold");
+        doc.text("Verified Travellers & Govt IDs:", 14, y);
+        y += 7;
+        doc.setFont("helvetica", "normal");
+        b.travellers.forEach((t, idx) => {
+          if (y > 275) { doc.addPage(); y = 20; }
+          doc.text(`${idx + 1}. ${t.fullName} (${t.role}, Age ${t.age}) | ${t.phone} | ID: ${t.idType}`, 14, y);
+          y += 7;
+        });
+      }
+
+      doc.save(`EnYo-Trips-Voucher-${b.id}.pdf`);
+    };
+
+    function renderAddonsSectionHtml(currency) {
+      const cat = state.activeAddonCategory;
+      const allByCategory = {
+        videos: state.addonCatalog.videos || [],
+        meals: state.addonCatalog.meals || [],
+        dishes: state.addonCatalog.dishes || [],
+        water_bottles: state.addonCatalog.water_bottles || [],
+        cold_drinks: state.addonCatalog.cold_drinks || [],
+        others: state.addonCatalog.others || []
+      };
+
+      const visibleList = cat === "all"
+        ? [
+            ...allByCategory.videos,
+            ...allByCategory.meals,
+            ...allByCategory.dishes,
+            ...allByCategory.water_bottles,
+            ...allByCategory.cold_drinks,
+            ...allByCategory.others
+          ]
+        : (allByCategory[cat] || []);
+
+      const selectedCount = getSelectedAddonsList().length;
+      const addonsTotal = getAddonsTotalAmount();
+
+      const tabs = [
+        { id: "all", label: "All Add-Ons" },
+        { id: "videos", label: "Cinematic Videos" },
+        { id: "meals", label: "Meals (Lunch/Dinner)" },
+        { id: "dishes", label: "Dishes" },
+        { id: "water_bottles", label: "Water Bottles" },
+        { id: "cold_drinks", label: "Cold Drinks" },
+        { id: "others", label: "Others" }
+      ];
+
+      return `
+        <div class="card" style="padding:20px;">
+          <div class="step-header">
+            <div class="step-header-left">
+              <span class="step-num">3</span>
+              <h2 class="step-title">Add-Ons (Videos, Meals, Dishes &amp; Drinks)</h2>
+            </div>
+            <span class="badge ${selectedCount > 0 ? "badge-verified" : "badge-pink"}">
+              ${selectedCount > 0 ? `${selectedCount} Added • ${formatCurrency(addonsTotal, currency)}` : "Optional Add-Ons"}
+            </span>
+          </div>
+
+          <div class="addon-tabs" role="tablist" aria-label="Add-On Categories">
+            ${tabs.map((t) => `
+              <button type="button"
+                      class="addon-tab-btn ${cat === t.id ? "active" : ""}"
+                      onclick="window.eySelectAddonCategory('${t.id}')">
+                ${esc(t.label)}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="addon-cards-grid">
+            ${visibleList.map((item) => {
+              const isAdded = Boolean(state.selectedAddons[item.id]);
+
+              if (item.isVideo) {
+                const mins = getAddonCurrentMinutes(item);
+                const livePrice = computeAddonItemPrice(item, mins);
+                const poster = optimizeCloudinaryUrl(item.posterUrl || item.imageUrl || "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80", 800);
+
+                return `
+                  <div class="addon-item-card ${isAdded ? "in-cart" : ""}">
+                    <div>
+                      <div class="addon-media-wrap" onclick="window.eyOpenAddonDetails('${esc(item.id)}')">
+                        <img src="${esc(poster)}" alt="${esc(item.title)}" />
+                        <span style="position:absolute; top:8px; left:8px;" class="badge badge-pink">VIDEO • ${formatCurrency(item.pricePerMinute, currency)}/min</span>
+                        <span style="position:absolute; bottom:8px; right:8px; padding:4px 9px; border-radius:var(--radius-pill); background:rgba(20,20,24,0.82); color:#fff; font-size:11px; font-weight:700;">
+                          Preview &amp; Details
+                        </span>
+                      </div>
+
+                      <div style="padding:13px 14px 8px;">
+                        <div class="addon-details-trigger" onclick="window.eyOpenAddonDetails('${esc(item.id)}')">
+                          <div class="addon-card-title" style="font-size:14.5px; font-weight:800; transition:color 0.15s;">${esc(item.title)}</div>
+                          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">${esc(item.subtitle || item.description)}</div>
+                        </div>
+
+                        <!-- Minute Duration Slider Inside Card -->
+                        <div style="margin-top:10px; padding:10px; border-radius:var(--radius-sm); background:var(--bg-subtle);">
+                          <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; margin-bottom:6px;">
+                            <span>Duration: ${mins} min</span>
+                            <span style="color:var(--brand-primary);">${formatCurrency(livePrice, currency)}</span>
+                          </div>
+                          <input type="range"
+                                 class="minute-range"
+                                 min="${item.minMinutes}"
+                                 max="${item.maxMinutes}"
+                                 step="${item.stepMinutes || 1}"
+                                 value="${mins}"
+                                 oninput="window.eyChangeVideoMinutes('${esc(item.id)}', this.value)" />
+                          <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--text-tertiary); margin-top:3px;">
+                            <span>${item.minMinutes}m</span>
+                            <span>${item.maxMinutes}m</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div style="padding:8px 14px 14px; display:flex; gap:8px;">
+                      <button type="button" onclick="window.eyOpenAddonDetails('${esc(item.id)}')" class="btn btn-outline btn-sm" style="flex:0 0 auto;">
+                        Samples
+                      </button>
+                      <button type="button" onclick="window.eyToggleVideoAddon('${esc(item.id)}')" class="btn btn-sm ${isAdded ? "btn-secondary" : "btn-primary"}" style="flex:1;">
+                        ${isAdded ? `Added (${formatCurrency(livePrice, currency)}) • Remove` : `Add ${mins}m (${formatCurrency(livePrice, currency)})`}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }
+
+              const qty = getAddonCurrentQty(item);
+              const unitPrice = Number(item.unitPrice || 0);
+              const itemTotal = unitPrice * qty;
+              const imgUrl = optimizeCloudinaryUrl(item.imageUrl || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80", 800);
+
+              return `
+                <div class="addon-item-card ${qty > 0 ? "in-cart" : ""}">
+                  <div>
+                    <div class="addon-media-wrap" onclick="window.eyOpenAddonDetails('${esc(item.id)}')">
+                      <img src="${esc(imgUrl)}" alt="${esc(item.title)}" />
+                      <span style="position:absolute; top:8px; left:8px;" class="badge badge-pink">
+                        ${esc(item.category.replace("_", " ").toUpperCase())}
+                      </span>
+                    </div>
+
+                    <div style="padding:13px 14px 8px;">
+                      <div class="addon-details-trigger" onclick="window.eyOpenAddonDetails('${esc(item.id)}')">
+                        <div class="addon-card-title" style="font-size:14.5px; font-weight:800; transition:color 0.15s;">${esc(item.title)}</div>
+                        <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">${esc(item.subtitle || "")}</div>
+                      </div>
+                      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:13px;">
+                        <span style="font-weight:800;">${formatCurrency(unitPrice, currency)} <span style="font-size:11px; font-weight:600; color:var(--text-tertiary);">/ ${esc(item.unitLabel)}</span></span>
+                        ${qty > 0 ? `<span style="font-weight:800; color:var(--brand-primary);">${formatCurrency(itemTotal, currency)}</span>` : ""}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="padding:8px 14px 14px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                    <button type="button" onclick="window.eyOpenAddonDetails('${esc(item.id)}')" class="btn btn-outline btn-sm">
+                      Details
+                    </button>
+
+                    ${qty === 0 ? `
+                      <button type="button" onclick="window.eyStepStandardAddonQty('${esc(item.id)}', 1)" class="btn btn-primary btn-sm">
+                        + Add
+                      </button>
+                    ` : `
+                      <div class="qty-stepper">
+                        <button type="button" class="qty-btn" onclick="window.eyStepStandardAddonQty('${esc(item.id)}', -1)">−</button>
+                        <span style="font-weight:800; min-width:18px; text-align:center;">${qty}</span>
+                        <button type="button" class="qty-btn" onclick="window.eyStepStandardAddonQty('${esc(item.id)}', 1)">+</button>
+                      </div>
+                    `}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCheckoutPage() {
+      const root = document.getElementById("checkout-root");
+      if (!root) return;
+
+      if (state.loadingPkg || !state.authResolved) {
+        root.innerHTML = `
+          <div class="container">
+            <div class="card" style="padding:24px;">
+              <div class="skeleton-box" style="height:26px; width:220px; margin-bottom:14px;"></div>
+              <div class="skeleton-box" style="height:140px; width:100%; margin-bottom:14px;"></div>
+              <div class="skeleton-box" style="height:200px; width:100%;"></div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (!state.pkg) {
+        root.innerHTML = `
+          <div class="container" style="max-width:540px;">
+            <div class="card" style="padding:36px 24px; text-align:center;">
+              <h1 style="font-size:20px; font-weight:800; margin-bottom:8px;">No Package Selected</h1>
+              <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">
+                Select a holiday package and departure date to proceed with checkout.
+              </p>
+              <a href="${HOME_PAGE}#/explore" class="btn btn-primary">Explore Packages</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (!state.user) {
+        root.innerHTML = `
+          <div class="container" style="max-width:540px;">
+            <a href="${HOME_PAGE}#/package/${encodeURIComponent(state.pkg.id)}" class="back-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              <span>Back to Package</span>
+            </a>
+            <div class="card" style="padding:36px 24px; text-align:center;">
+              <span class="badge badge-pink" style="margin-bottom:10px;">Authentication Required</span>
+              <h1 style="font-size:20px; font-weight:800; margin-bottom:8px;">Sign In Required to Book</h1>
+              <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">
+                Please sign in to your EnYo Trips account from the package page before completing your checkout.
+              </p>
+              <a href="${HOME_PAGE}#/package/${encodeURIComponent(state.pkg.id)}" class="btn btn-primary">Return &amp; Sign In</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.confirmedBooking) {
+        const b = state.confirmedBooking;
+        const isFullPaid = Number(b.remainingAmount || 0) === 0;
+        const bookedAddons = Array.isArray(b.addons) ? b.addons : [];
+
+        root.innerHTML = `
+          <div class="container" style="max-width:760px;">
+            <a href="${HOME_PAGE}#/mybookings" class="back-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              <span>My Bookings</span>
+            </a>
+
+            <div class="card" style="padding:26px; border:1.5px solid ${isFullPaid ? "#6ee7b7" : "var(--brand-primary-border)"};">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border-light); margin-bottom:20px;">
+                <div>
+                  <span class="badge ${isFullPaid ? "badge-verified" : "badge-pink"}" style="margin-bottom:8px;">${esc(b.status)}</span>
+                  <h1 style="font-size:clamp(1.35rem, 3vw, 1.8rem); font-weight:800;">Booking #${esc(b.id)}</h1>
+                  <p style="font-size:14px; color:var(--text-secondary); margin-top:2px;">
+                    ${esc(b.packageName)} • ${esc(b.departureDate)}
+                  </p>
+                </div>
+              </div>
+
+              <div class="auto-grid" style="margin-bottom:18px;">
+                <div style="padding:14px; border-radius:var(--radius-md); background:var(--bg-subtle);">
+                  <div style="font-size:11px; font-weight:700; color:var(--text-tertiary);">TOTAL FARE</div>
+                  <div style="font-size:18px; font-weight:800; margin-top:2px;">${formatCurrency(b.totalAmount, b.currency)}</div>
+                </div>
+                <div style="padding:14px; border-radius:var(--radius-md); background:#ecfdf5;">
+                  <div style="font-size:11px; font-weight:700; color:#047857;">PAID</div>
+                  <div style="font-size:18px; font-weight:800; color:#047857; margin-top:2px;">${formatCurrency(b.paidAmount, b.currency)}</div>
+                </div>
+                <div style="padding:14px; border-radius:var(--radius-md); background:${isFullPaid ? "#ecfdf5" : "var(--brand-primary-soft)"};">
+                  <div style="font-size:11px; font-weight:700; color:${isFullPaid ? "#047857" : "var(--brand-primary)"};">BALANCE DUE</div>
+                  <div style="font-size:18px; font-weight:800; color:${isFullPaid ? "#047857" : "var(--brand-primary)"}; margin-top:2px;">
+                    ${isFullPaid ? "₹0" : formatCurrency(b.remainingAmount, b.currency)}
+                  </div>
+                </div>
+              </div>
+
+              ${bookedAddons.length > 0 ? `
+                <div style="padding:14px; border-radius:var(--radius-md); background:var(--bg-subtle); margin-bottom:18px;">
+                  <div style="font-size:12.5px; font-weight:800; margin-bottom:8px;">Included Add-Ons (${bookedAddons.length})</div>
+                  <div style="display:flex; flex-direction:column; gap:6px; font-size:13px;">
+                    ${bookedAddons.map((ad) => `
+                      <div style="display:flex; justify-content:space-between; gap:10px;">
+                        <span>${esc(ad.title)} <strong>(${ad.isVideo ? `${ad.minutes} min` : `×${ad.qty}`})</strong></span>
+                        <strong>${formatCurrency(ad.totalPrice, b.currency)}</strong>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              ${!isFullPaid ? `
+                <div style="padding:13px 15px; border-radius:var(--radius-md); background:#fffbeb; border:1px solid #fde68a; font-size:13px; color:#92400e; margin-bottom:20px;">
+                  Remaining balance of <strong>${formatCurrency(b.remainingAmount, b.currency)}</strong> is due before <strong>${esc(b.paymentDeadline)}</strong>.
+                </div>
+              ` : ""}
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" onclick="window.eyDownloadVoucher()" class="btn btn-primary">Download Voucher (PDF)</button>
+                <a href="${HOME_PAGE}#/mybookings" class="btn btn-outline">My Bookings</a>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const pkg = state.pkg;
+      const agency = state.agency;
+      const sel = state.selection;
+      const pricing = calculatePricingBreakdown();
+      const selectedAddonsList = getSelectedAddonsList();
+      const coverUrl = optimizeCloudinaryUrl(pkg.coverImage || "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1000&q=80", 900);
+      const agencyName = agency?.companyName || agency?.agencyName || pkg.agentName || "Verified Travel Specialist";
+      const availableDeps = Object.values(state.departures).filter(
+        (d) => d && d.status === "available" && (d.availableSeats === undefined || Number(d.availableSeats) > 0)
+      );
+
+      const maxSeats = getMaxSeatsForSelectedDate();
+      const totalSelectedPax = sel.adults + sel.children;
+      const seatsRemainingToAdd = Math.max(0, maxSeats - totalSelectedPax);
+      const readyCheck = validateCheckoutReady();
+
+      root.innerHTML = `
+        <div class="container">
+          <a href="${HOME_PAGE}#/package/${encodeURIComponent(pkg.id)}" class="back-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>Back to Package</span>
+          </a>
+
+          <div class="checkout-grid">
+            <div style="display:flex; flex-direction:column; gap:18px;">
+              <!-- STEP 1: DEPARTURE & TRAVELLERS -->
+              <div class="card" style="padding:20px;">
+                <div class="step-header">
+                  <div class="step-header-left">
+                    <span class="step-num">1</span>
+                    <h2 class="step-title">Departure &amp; Travellers</h2>
+                  </div>
+                  <span class="badge ${seatsRemainingToAdd === 0 ? "badge-warning" : "badge-verified"}">
+                    ${maxSeats} Seat(s) Left • ${totalSelectedPax}/${maxSeats} Selected
+                  </span>
+                </div>
+
+                <div class="auto-grid" style="margin-bottom:14px;">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Departure Date *</label>
+                    ${availableDeps.length > 0 ? `
+                      <select class="form-control" onchange="window.eyUpdateDate(this.value)">
+                        <option value="">Select date</option>
+                        ${availableDeps.map((d) => `
+                          <option value="${esc(d.departureDate)}" ${sel.departureDate === d.departureDate ? "selected" : ""}>
+                            ${esc(d.departureDate)} ${d.availableSeats !== undefined ? `(${d.availableSeats} seats left)` : ""}
+                          </option>
+                        `).join("")}
+                      </select>
+                    ` : `
+                      <input type="date" class="form-control" value="${esc(sel.departureDate)}" min="${new Date().toISOString().split("T")[0]}" onchange="window.eyUpdateDate(this.value)" />
+                    `}
+                  </div>
+
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Package Tier (Locked)</label>
+                    <div class="locked-field">
+                      <span>${esc(sel.selectedOption)}</span>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                        <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+                        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border-radius:var(--radius-md); background:var(--bg-subtle); flex:1 1 220px;">
+                    <div>
+                      <div style="font-weight:700; font-size:13.5px;">Adults (18+ yrs)</div>
+                      <div style="font-size:12px; color:var(--text-secondary);">${formatCurrency(pricing.adultUnitRate, pkg.currency)} / adult</div>
+                    </div>
+                    <div class="qty-stepper">
+                      <button type="button" class="qty-btn" ${sel.adults <= 1 ? "disabled" : ""} onclick="window.eyUpdateCount('adults', -1)">−</button>
+                      <span style="font-weight:800; min-width:18px; text-align:center;">${sel.adults}</span>
+                      <button type="button" class="qty-btn" ${totalSelectedPax >= maxSeats ? "disabled" : ""} onclick="window.eyUpdateCount('adults', 1)">+</button>
+                    </div>
+                  </div>
+
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border-radius:var(--radius-md); background:var(--bg-subtle); flex:1 1 220px;">
+                    <div>
+                      <div style="font-weight:700; font-size:13.5px;">Children &amp; Youth (2–17 yrs)</div>
+                      <div style="font-size:11.5px; color:var(--text-secondary);">2y Free • 3–7y (15%–60%) • 8–17y Full</div>
+                    </div>
+                    <div class="qty-stepper">
+                      <button type="button" class="qty-btn" ${sel.children <= 0 ? "disabled" : ""} onclick="window.eyUpdateCount('children', -1)">−</button>
+                      <span style="font-weight:800; min-width:18px; text-align:center;">${sel.children}</span>
+                      <button type="button" class="qty-btn" ${totalSelectedPax >= maxSeats ? "disabled" : ""} onclick="window.eyUpdateCount('children', 1)">+</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- STEP 2: ALL TRAVELLERS & MANDATORY GOVT ID UPLOAD -->
+              <div class="card" style="padding:20px;">
+                <div class="step-header">
+                  <div class="step-header-left">
+                    <span class="step-num">2</span>
+                    <h2 class="step-title">Travellers &amp; Govt ID Verification (${totalSelectedPax})</h2>
+                  </div>
+                  <span class="badge badge-pink">Mandatory for All ${totalSelectedPax}</span>
+                </div>
+
+                <div class="auto-grid" style="margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border-light);">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Booking Confirmation Email *</label>
+                    <input type="email" class="form-control" required value="${esc(state.contactMeta.email)}" oninput="window.eySyncMetaField('email', this.value)" placeholder="you@example.com" />
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Departure City</label>
+                    <input class="form-control" value="${esc(state.contactMeta.city)}" oninput="window.eySyncMetaField('city', this.value)" placeholder="Mumbai, Delhi..." />
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                  ${state.adultTravellers.map((t, idx) => {
+                    const hasId = Boolean(t.idDataUrl || t.idFileUrl);
+                    const isCardComplete = t.fullName.trim() && t.phone.trim().length >= 7 && Number(t.age) >= 18 && hasId;
+                    return `
+                      <div class="traveller-card ${isCardComplete ? "complete" : ""}">
+                        <div class="traveller-card-header">
+                          <div style="display:flex; align-items:center; gap:8px;">
+                            <span class="badge badge-pink">Adult ${idx + 1} (18+ yrs)</span>
+                            ${idx === 0 ? `<span class="badge badge-neutral">Lead Traveller</span>` : ""}
+                          </div>
+                          <span class="badge ${isCardComplete ? "badge-verified" : "badge-warning"}">
+                            ${isCardComplete ? "ID & Details Ready" : "Required"}
+                          </span>
+                        </div>
+
+                        <div class="auto-grid">
+                          <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Full Name (as per Govt ID) *</label>
+                            <input class="form-control" required value="${esc(t.fullName)}" oninput="window.eyUpdateTravellerField('adult', ${idx}, 'fullName', this.value)" placeholder="Enter full name" />
+                          </div>
+                          <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Contact Number *</label>
+                            <input type="tel" class="form-control" required value="${esc(t.phone)}" oninput="window.eyUpdateTravellerField('adult', ${idx}, 'phone', this.value)" placeholder="+91 98765 43210" />
+                          </div>
+                        </div>
+
+                        <div class="auto-grid" style="margin-top:10px;">
+                          <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Age (18+ Years) *</label>
+                            <input type="number" min="18" max="110" class="form-control" required value="${esc(t.age)}" onchange="window.eyUpdateTravellerField('adult', ${idx}, 'age', this.value)" />
+                          </div>
+                          <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Govt Issued ID Type *</label>
+                            <select class="form-control" onchange="window.eyUpdateTravellerField('adult', ${idx}, 'idType', this.value)">
+                              <option value="Aadhaar Card" ${t.idType === "Aadhaar Card" ? "selected" : ""}>Aadhaar Card</option>
+                              <option value="PAN Card" ${t.idType === "PAN Card" ? "selected" : ""}>PAN Card</option>
+                              <option value="Passport" ${t.idType === "Passport" ? "selected" : ""}>Passport</option>
+                              <option value="Driving Licence" ${t.idType === "Driving Licence" ? "selected" : ""}>Driving Licence</option>
+                              <option value="Voter ID" ${t.idType === "Voter ID" ? "selected" : ""}>Voter ID</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top:10px; margin-bottom:0;">
+                          <label class="form-label">Upload ${esc(t.idType)} (JPG, PNG, PDF) *</label>
+                          <label class="id-upload-box ${hasId ? "uploaded" : ""}">
+                            <span style="font-size:13px; font-weight:700; color:${hasId ? "#047857" : "var(--text-primary)"}; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                              ${hasId ? esc(t.idFileName) : `Tap to upload ${esc(t.idType)}`}
+                            </span>
+                            <span class="badge ${hasId ? "badge-verified" : "badge-pink"}">${hasId ? "Uploaded" : "Choose File"}</span>
+                            <input type="file" accept="image/*,.pdf" onchange="window.eyHandleTravellerIdUpload('adult', ${idx}, this)" />
+                          </label>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+
+                  ${state.childTravellers.map((t, idx) => {
+                    const hasId = Boolean(t.idDataUrl || t.idFileUrl);
+                    const factor = getChildFactorByAge(t.age);
+                    const childFare = Math.round(pricing.adultUnitRate * factor);
+                    const pctLabel = factor === 0 ? "FREE (0%)" : `${Math.round(factor * 100)}% of Adult Fare`;
+                    const isCardComplete = t.fullName.trim() && t.phone.trim().length >= 7 && hasId;
+
+                    return `
+                      <div class="traveller-card ${isCardComplete ? "complete" : ""}">
+                        <div class="traveller-card-header">
+                          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span class="badge badge-pink">Child / Youth ${idx + 1}</span>
+                            <span class="badge badge-neutral">${pctLabel} • ${formatCurrency(childFare, pkg.currency)}</span>
+                          </div>
+                          <span class="badge ${isCardComplete ? "badge-verified" : "badge-warning"}">
+                            ${isCardComplete ? "ID & Details Ready" : "Required"}
+                          </span>
+                        </div>
+
+                        <div class="auto-grid">
+                          <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Child Full Name (as per Govt ID) *</label>
+                            <input class="form-control" required value="${esc(t.fullName)}" oninput="window.eyUpdateTravellerField('child', ${idx}, 'fullName', this.value)" placeholder="Enter child full name" />
+                          </div>
+                          <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Contact Number (Parent / Guardian) *</label>
+                            <input type="tel" class="form-control" required value="${esc(t.phone)}" oninput="window.eyUpdateTravellerField('child', ${idx}, 'phone', this.value)" placeholder="+91 98765 43210" />
+                          </div>
+                        </div>
+
+                        <div class="auto-grid" style="margin-top:10px;">
+                          <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Age &amp; Fare Slab *</label>
+                            <select class="form-control" onchange="window.eyUpdateTravellerField('child', ${idx}, 'age', this.value)">
+                              ${CHILD_AGE_SLABS.map((s) => `
+                                <option value="${s.age}" ${Number(t.age) === s.age ? "selected" : ""}>${esc(s.label)}</option>
+                              `).join("")}
+                            </select>
+                          </div>
+                          <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Govt Issued ID Type *</label>
+                            <select class="form-control" onchange="window.eyUpdateTravellerField('child', ${idx}, 'idType', this.value)">
+                              <option value="Aadhaar Card" ${t.idType === "Aadhaar Card" ? "selected" : ""}>Aadhaar Card</option>
+                              <option value="Passport" ${t.idType === "Passport" ? "selected" : ""}>Passport</option>
+                              <option value="Birth Certificate" ${t.idType === "Birth Certificate" ? "selected" : ""}>Birth Certificate</option>
+                              <option value="PAN Card" ${t.idType === "PAN Card" ? "selected" : ""}>PAN Card</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top:10px; margin-bottom:0;">
+                          <label class="form-label">Upload ${esc(t.idType)} (JPG, PNG, PDF) *</label>
+                          <label class="id-upload-box ${hasId ? "uploaded" : ""}">
+                            <span style="font-size:13px; font-weight:700; color:${hasId ? "#047857" : "var(--text-primary)"}; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                              ${hasId ? esc(t.idFileName) : `Tap to upload ${esc(t.idType)}`}
+                            </span>
+                            <span class="badge ${hasId ? "badge-verified" : "badge-pink"}">${hasId ? "Uploaded" : "Choose File"}</span>
+                            <input type="file" accept="image/*,.pdf" onchange="window.eyHandleTravellerIdUpload('child', ${idx}, this)" />
+                          </label>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+
+                <div class="form-group" style="margin-top:14px; margin-bottom:0;">
+                  <label class="form-label">Special Requests</label>
+                  <textarea class="form-control" rows="2" oninput="window.eySyncMetaField('specialRequests', this.value)" placeholder="Optional notes for your trip (dietary preferences, room requests...)">${esc(state.contactMeta.specialRequests)}</textarea>
+                </div>
+              </div>
+
+              <!-- STEP 3: RTDB ADD-ONS (CINEMATIC VIDEOS, MEALS, DISHES, WATER BOTTLES, COLD DRINKS, OTHERS) -->
+              ${renderAddonsSectionHtml(pkg.currency)}
+
+              <!-- STEP 4: PAYMENT PLAN & SERVER-VERIFIED COUPON CODE -->
+              <div class="card" style="padding:20px;">
+                <div class="step-header">
+                  <div class="step-header-left">
+                    <span class="step-num">4</span>
+                    <h2 class="step-title">Payment Option &amp; Promo Code</h2>
+                  </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap:12px;">
+                  <button type="button" onclick="window.eySelectPayment('advance')" class="payment-tile ${!pricing.isFullChoice ? "selected" : ""}">
+                    <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+                      <span class="badge badge-pink">${esc(pricing.advanceLabel)}</span>
+                      <span class="radio-dot"><span class="radio-dot-inner"></span></span>
+                    </div>
+                    <div style="font-size:20px; font-weight:800; margin-top:4px;">
+                      ${formatCurrency(pricing.requiredAdvanceAmount, pkg.currency)}
+                    </div>
+                    <div style="font-size:12.5px; color:var(--text-secondary);">
+                      Balance ${formatCurrency(Math.max(0, pricing.totalAmount - pricing.requiredAdvanceAmount), pkg.currency)} due before ${esc(computePaymentDeadline(sel.departureDate))}
+                    </div>
+                  </button>
+
+                  <button type="button" onclick="window.eySelectPayment('full')" class="payment-tile ${pricing.isFullChoice ? "selected" : ""}">
+                    <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+                      <span class="badge badge-verified">Full Payment</span>
+                      <span class="radio-dot"><span class="radio-dot-inner"></span></span>
+                    </div>
+                    <div style="font-size:20px; font-weight:800; margin-top:4px;">
+                      ${formatCurrency(pricing.totalAmount, pkg.currency)}
+                    </div>
+                    <div style="font-size:12.5px; color:var(--text-secondary);">
+                      100% settled upfront • ₹0 balance due
+                    </div>
+                  </button>
+                </div>
+
+                <div class="coupon-box">
+                  <div style="font-size:12.5px; font-weight:700; color:var(--text-secondary); margin-bottom:8px;">
+                    Have a Promo / Discount Code?
+                  </div>
+                  ${!state.appliedCoupon ? `
+                    <div class="coupon-input-row">
+                      <input type="text"
+                             class="coupon-input"
+                             value="${esc(state.couponInput)}"
+                             oninput="window.eySyncCouponInput(this.value)"
+                             placeholder="ENTER COUPON CODE" />
+                      <button type="button"
+                              onclick="window.eyApplyCoupon()"
+                              class="btn btn-secondary btn-sm"
+                              style="min-width:96px;"
+                              ${state.verifyingCoupon ? "disabled" : ""}>
+                        ${state.verifyingCoupon ? "Verifying..." : "Apply"}
+                      </button>
+                    </div>
+                  ` : `
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 14px; border-radius:var(--radius-md); background:#ecfdf5; border:1px solid #a7f3d0;">
+                      <div>
+                        <div style="font-size:13px; font-weight:800; color:#047857;">
+                          ${esc(state.appliedCoupon.code)} Verified!
+                        </div>
+                        <div style="font-size:12px; color:#065f46;">
+                          You saved ${formatCurrency(pricing.discountAmount, pkg.currency)}
+                        </div>
+                      </div>
+                      <button type="button" onclick="window.eyRemoveCoupon()" class="btn btn-outline btn-sm">Remove</button>
+                    </div>
+                  `}
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: FARE SUMMARY (PACKAGE + ADD-ONS) & POLICY AGREEMENT -->
+            <aside class="sticky-summary-col">
+              <div class="card">
+                <div style="aspect-ratio:16/9; overflow:hidden; position:relative; background:var(--bg-subtle);">
+                  <img src="${esc(coverUrl)}" alt="${esc(pkg.title)}" style="width:100%; height:100%; object-fit:cover;" />
+                  <span style="position:absolute; bottom:10px; left:10px; padding:4px 10px; border-radius:var(--radius-pill); background:rgba(20,20,24,0.82); color:#fff; font-size:11.5px; font-weight:700;">
+                    ${esc(pkg.duration || `${pkg.days || 1}D / ${pkg.nights ?? 0}N`)}
+                  </span>
+                </div>
+
+                <div style="padding:18px;">
+                  <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                    <span class="badge badge-pink">${esc(pkg.destination || "Destination")}</span>
+                    <span class="badge badge-neutral">${esc(agencyName)}</span>
+                  </div>
+
+                  <h2 style="font-size:18px; font-weight:800; line-height:1.3; margin-bottom:14px;">
+                    ${esc(pkg.title)}
+                  </h2>
+
+                  <div style="padding:12px; border-radius:var(--radius-md); background:var(--bg-subtle); font-size:13px; display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between;">
+                      <span style="color:var(--text-secondary);">Departure</span>
+                      <strong>${esc(sel.departureDate || "Select Date")}</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between;">
+                      <span style="color:var(--text-secondary);">Guests</span>
+                      <strong>${sel.adults} Adult(s)${sel.children > 0 ? `, ${sel.children} Child/Youth` : ""}</strong>
+                    </div>
+                    <div style="display:flex; justify-content:space-between;">
+                      <span style="color:var(--text-secondary);">Tier (Fixed)</span>
+                      <strong>${esc(sel.selectedOption)}</strong>
+                    </div>
+                  </div>
+
+                  <div style="display:flex; flex-direction:column; gap:8px; font-size:13.5px; padding-bottom:12px; border-bottom:1px solid var(--border-light); margin-bottom:12px;">
+                    <div style="display:flex; justify-content:space-between;">
+                      <span style="color:var(--text-secondary);">Adults 18+ (${sel.adults} × ${formatCurrency(pricing.adultUnitRate, pkg.currency)})</span>
+                      <strong>${formatCurrency(pricing.adultsTotal, pkg.currency)}</strong>
+                    </div>
+
+                    ${pricing.childBreakdown.map((cb) => `
+                      <div style="display:flex; justify-content:space-between;">
+                        <span style="color:var(--text-secondary);">Child ${cb.index} (Age ${cb.age}y • ${cb.percent === 0 ? "Free" : `${cb.percent}%`})</span>
+                        <strong>${cb.fare === 0 ? "Free (₹0)" : formatCurrency(cb.fare, pkg.currency)}</strong>
+                      </div>
+                    `).join("")}
+
+                    ${selectedAddonsList.length > 0 ? `
+                      <div style="margin-top:4px; padding-top:8px; border-top:1px dashed var(--border-medium); display:flex; flex-direction:column; gap:6px;">
+                        <div style="font-size:11.5px; font-weight:800; color:var(--brand-primary);">SELECTED ADD-ONS</div>
+                        ${selectedAddonsList.map((ad) => `
+                          <div style="display:flex; justify-content:space-between; gap:8px; font-size:12.5px;">
+                            <span style="color:var(--text-secondary);">${esc(ad.title)} (${ad.isVideo ? `${ad.minutes}m` : `×${ad.qty}`})</span>
+                            <strong>${formatCurrency(ad.computedPrice, pkg.currency)}</strong>
+                          </div>
+                        `).join("")}
+                      </div>
+                    ` : ""}
+
+                    ${pricing.discountAmount > 0 ? `
+                      <div style="display:flex; justify-content:space-between; color:#047857;">
+                        <span>Coupon Discount (${esc(state.appliedCoupon.code)})</span>
+                        <strong>− ${formatCurrency(pricing.discountAmount, pkg.currency)}</strong>
+                      </div>
+                    ` : ""}
+
+                    <div style="display:flex; justify-content:space-between; font-size:15px; padding-top:6px;">
+                      <span style="font-weight:700;">Total Fare</span>
+                      <span style="font-weight:800;">${formatCurrency(pricing.totalAmount, pkg.currency)}</span>
+                    </div>
+                  </div>
+
+                  <div style="padding:13px 14px; border-radius:var(--radius-md); background:var(--brand-primary-soft); border:1px solid var(--brand-primary-border); margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span style="font-size:13px; font-weight:800; color:var(--brand-primary);">Payable Now</span>
+                      <span style="font-size:21px; font-weight:800; color:var(--brand-primary);">${formatCurrency(pricing.payableNow, pkg.currency)}</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-secondary); margin-top:4px;">
+                      <span>Balance Later</span>
+                      <strong>${pricing.remainingAmount > 0 ? formatCurrency(pricing.remainingAmount, pkg.currency) : "₹0"}</strong>
+                    </div>
+                  </div>
+
+                  <label class="consent-row">
+                    <input type="checkbox"
+                           class="consent-checkbox"
+                           ${state.agreedPolicies ? "checked" : ""}
+                           onchange="window.eyTogglePolicyConsent(this.checked)" />
+                    <span style="font-size:12.5px; color:var(--text-secondary); line-height:1.45;">
+                      I have read and agree to the
+                      <a href="CancellationPolicy.html" target="_blank" rel="noopener noreferrer" class="policy-link-btn" onclick="event.stopPropagation()">Cancellation Policy</a>,
+                      <a href="RefundPolicy.html" target="_blank" rel="noopener noreferrer" class="policy-link-btn" onclick="event.stopPropagation()">Refund Policy</a>, and
+                      <a href="PrivacyPolicy.html" target="_blank" rel="noopener noreferrer" class="policy-link-btn" onclick="event.stopPropagation()">Privacy Policy</a>.
+                    </span>
+                  </label>
+
+                  ${!readyCheck.ok ? `
+                    <div style="font-size:12px; font-weight:600; color:var(--brand-primary); margin-bottom:10px; text-align:center;">
+                      ${esc(readyCheck.reason)}
+                    </div>
+                  ` : ""}
+
+                  <button id="ey-pay-btn"
+                          type="button"
+                          onclick="window.eyConfirmBooking()"
+                          class="btn btn-primary"
+                          style="width:100%; font-size:14.5px;"
+                          ${state.isSubmitting || !readyCheck.ok ? "disabled" : ""}>
+                    ${state.isSubmitting
+                      ? "Processing..."
+                      : pricing.payableNow === 0
+                        ? "Confirm Booking"
+                        : `Pay ${formatCurrency(pricing.payableNow, pkg.currency)}`
+                    }
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      `;
+    }
+
+    loadCheckoutData();
+  </script>
+</body>
+</html>
