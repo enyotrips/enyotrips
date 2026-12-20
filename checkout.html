@@ -377,7 +377,36 @@
     }
 
     /* ========================================================================
-       TRAVELLER & GOVT ID UPLOAD CARDS
+       WARNING BANNER FOR GOVT ID ON DEPARTURE
+       ======================================================================== */
+    .id-warning-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .id-warning-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      color: #d97706;
+      margin-top: 1px;
+    }
+    .id-warning-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #92400e;
+    }
+
+    /* ========================================================================
+       TRAVELLER CARDS
        ======================================================================== */
     .traveller-card {
       border: 1px solid var(--border-medium);
@@ -399,38 +428,6 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-light);
       flex-wrap: wrap;
-    }
-
-    .id-upload-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      min-height: 44px;
-      padding: 8px 12px;
-      border-radius: var(--radius-md);
-      border: 1.5px dashed var(--border-medium);
-      background: var(--bg-surface);
-      cursor: pointer;
-      transition: border-color 0.16s var(--ease-snappy), background-color 0.16s var(--ease-snappy);
-    }
-    .id-upload-box:hover {
-      border-color: var(--brand-primary);
-      background: var(--brand-primary-soft);
-    }
-    .id-upload-box.uploaded {
-      border-style: solid;
-      border-color: #10b981;
-      background: #ecfdf5;
-    }
-    .id-upload-box input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-      width: 100%;
-      height: 100%;
     }
 
     /* ========================================================================
@@ -679,64 +676,62 @@
       gap: 6px;
     }
 
-
-
     .ey-brand-pill,
-.ey-brand-pill::before,
-.ey-brand-pill::after,
-.ey-brand-mark,
-.ey-brand-mark::before,
-.ey-brand-mark::after {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  filter: none !important;
-}
+    .ey-brand-pill::before,
+    .ey-brand-pill::after,
+    .ey-brand-mark,
+    .ey-brand-mark::before,
+    .ey-brand-mark::after {
+      background: transparent !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      filter: none !important;
+    }
 
-.ey-brand-mark {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: auto !important;
-  min-width: 44px;
-  height: 44px;
-  padding: 0 !important;
-  border-radius: 0 !important;
-}
+    .ey-brand-mark {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
 
-.ey-brand-mark img {
-  height: 7cqh !important;
-  width: auto !important;
-  max-width: none !important;
-  max-height: none !important;
-  object-fit: contain;
-}
+    .ey-brand-mark img {
+      height: 7cqh !important;
+      width: auto !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain;
+    }
 
-.ey-header,
-.ey-header-inner {
-  min-height: 68px;
-}
+    .ey-header,
+    .ey-header-inner {
+      min-height: 68px;
+    }
   </style>
 </head>
 <body>
-<header class="ey-header" role="banner">
-  <div class="ey-header-inner">
-    <a href="index.html#/home" class="ey-brand-pill" aria-label="EnYo Trips Home">
-      <span class="ey-brand-mark" aria-hidden="true">
-        <img src="EnYo Trips Logo.png" alt="EnYo Trips Logo" />
-      </span>
-      <span class="ey-brand-text" id="brand-name-text"></span>
-    </a>
+  <header class="ey-header" role="banner">
+    <div class="ey-header-inner">
+      <a href="index.html#/home" class="ey-brand-pill" aria-label="EnYo Trips Home">
+        <span class="ey-brand-mark" aria-hidden="true">
+          <img src="EnYo Trips Logo.png" alt="EnYo Trips Logo" />
+        </span>
+        <span class="ey-brand-text" id="brand-name-text"></span>
+      </a>
 
-    <span class="badge badge-verified" aria-label="Secured by Razorpay">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="5" y="11" width="14" height="10" rx="2"></rect>
-        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-      </svg>
-      <span>Secured by Razorpay</span>
-    </span>
-  </div>
-</header>
+      <span class="badge badge-verified" aria-label="Secured by Razorpay">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+        </svg>
+        <span>Secured by Razorpay</span>
+      </span>
+    </div>
+  </header>
 
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
   <div id="policy-modal-root"></div>
@@ -799,35 +794,12 @@
     const db = getDatabase(app);
 
     /* ========================================================================
-       AGE-BASED PRICING RULES (2-17 YRS CHILD/YOUTH & 18+ YRS ADULT)
+       AGE-BASED FARE RULE HELPERS (12+ = 100% Adult, Under 12 = 50% Child)
+       Authoritative pricing comes from worker.js (/api/pricing/calculate)
        ======================================================================== */
-    const CHILD_AGE_SLABS = [
-      { age: 2, label: "2 Years — Free (0%)", factor: 0 },
-      { age: 3, label: "3 Years — 15% of Adult Fare", factor: 0.15 },
-      { age: 4, label: "4 Years — 25% of Adult Fare", factor: 0.25 },
-      { age: 5, label: "5 Years — 35% of Adult Fare", factor: 0.35 },
-      { age: 6, label: "6 Years — 45% of Adult Fare", factor: 0.45 },
-      { age: 7, label: "7 Years (7–8 Slab) — 60% of Adult Fare", factor: 0.60 },
-      { age: 8, label: "8 Years — 100% Adult Fare", factor: 1.0 },
-      { age: 9, label: "9 Years — 100% Adult Fare", factor: 1.0 },
-      { age: 10, label: "10 Years — 100% Adult Fare", factor: 1.0 },
-      { age: 11, label: "11 Years — 100% Adult Fare", factor: 1.0 },
-      { age: 12, label: "12 Years — 100% Adult Fare", factor: 1.0 },
-      { age: 13, label: "13 Years — 100% Adult Fare", factor: 1.0 },
-      { age: 14, label: "14 Years — 100% Adult Fare", factor: 1.0 },
-      { age: 15, label: "15 Years — 100% Adult Fare", factor: 1.0 },
-      { age: 16, label: "16 Years — 100% Adult Fare", factor: 1.0 },
-      { age: 17, label: "17 Years — 100% Adult Fare", factor: 1.0 }
-    ];
-
-    function getChildFactorByAge(ageVal) {
+    function getFareFactorByAge(ageVal) {
       const age = Number(ageVal);
-      if (age <= 2) return 0;
-      if (age === 3) return 0.15;
-      if (age === 4) return 0.25;
-      if (age === 5) return 0.35;
-      if (age === 6) return 0.45;
-      if (age === 7) return 0.60;
+      if (!Number.isFinite(age) || age < 12) return 0.5;
       return 1.0;
     }
 
@@ -852,30 +824,14 @@
       };
     }
 
-    function requiresFrontAndBackId(idType) {
-      return idType === "Aadhaar Card" || idType === "Driving Licence";
-    }
-
     function createBlankAdult(idx) {
       return {
         type: "adult",
         index: idx,
         fullName: "",
         phone: "",
-        age: 25,
-        idType: "Aadhaar Card",
-        frontFileName: "",
-        frontFileType: "",
-        frontDataUrl: "",
-        backFileName: "",
-        backFileType: "",
-        backDataUrl: "",
-        kycStatus: "unverified",
-        kycMessage: "",
-        extractedName: "",
-        extractedIdNumber: "",
-        nameMatched: false,
-        verifiedAt: null
+        gender: "",
+        age: 25
       };
     }
 
@@ -885,28 +841,56 @@
         index: idx,
         fullName: "",
         phone: "",
-        age: 5,
-        idType: "Aadhaar Card",
-        frontFileName: "",
-        frontFileType: "",
-        frontDataUrl: "",
-        backFileName: "",
-        backFileType: "",
-        backDataUrl: "",
-        kycStatus: "unverified",
-        kycMessage: "",
-        extractedName: "",
-        extractedIdNumber: "",
-        nameMatched: false,
-        verifiedAt: null
+        gender: "",
+        age: 8
       };
     }
 
-    function isTravellerIdComplete(t) {
+    function formatGenderLabel(val) {
+      const g = String(val || "").toLowerCase();
+      if (g === "male") return "Male";
+      if (g === "female") return "Female";
+      if (g === "others") return "Others";
+      return "—";
+    }
+
+    function buildTravellersPayload() {
+      const adults = state.adultTravellers.map((t, i) => ({
+        role: "Adult",
+        travellerNumber: i + 1,
+        fullName: t.fullName.trim(),
+        phone: t.phone.trim(),
+        gender: String(t.gender || "").toLowerCase(),
+        age: Number(t.age),
+        farePercentage: 100
+      }));
+
+      const children = state.childTravellers.map((t, i) => ({
+        role: "Child",
+        travellerNumber: i + 1,
+        fullName: t.fullName.trim(),
+        phone: t.phone.trim(),
+        gender: String(t.gender || "").toLowerCase(),
+        age: Number(t.age),
+        farePercentage: Number(t.age) < 12 ? 50 : 100
+      }));
+
+      return [...adults, ...children];
+    }
+
+    function isTravellerComplete(t, isAdult) {
       if (!t) return false;
-      const hasFront = Boolean(t.frontDataUrl);
-      const hasBack = requiresFrontAndBackId(t.idType) ? Boolean(t.backDataUrl) : true;
-      return Boolean(hasFront && hasBack && t.kycStatus === "verified" && t.nameMatched);
+      const ageNum = Number(t.age);
+      const validAge = isAdult
+        ? Number.isFinite(ageNum) && ageNum >= 12 && ageNum <= 110
+        : Number.isFinite(ageNum) && ageNum >= 0 && ageNum <= 11;
+      const validGender = ["male", "female", "others"].includes(String(t.gender || "").toLowerCase());
+      return Boolean(
+        t.fullName.trim().length > 0 &&
+        t.phone.trim().length >= 7 &&
+        validGender &&
+        validAge
+      );
     }
 
     const state = {
@@ -925,6 +909,8 @@
       },
       adultTravellers: [],
       childTravellers: [],
+      serverPricing: null,
+      loadingPricing: false,
       couponInput: "",
       appliedCoupon: null,
       verifyingCoupon: false,
@@ -1085,9 +1071,69 @@
       return explicitFinal;
     }
 
+    /* ========================================================================
+       AUTHORITATIVE PRICING FROM WORKER.JS (/api/pricing/calculate)
+       ======================================================================== */
+    let pricingRequestSeq = 0;
+
+    async function fetchServerPricing() {
+      const pkg = state.pkg;
+      if (!pkg) return null;
+
+      const seq = ++pricingRequestSeq;
+      state.loadingPricing = true;
+      if (typeof renderCheckoutPage === "function") renderCheckoutPage();
+
+      try {
+        const idToken = state.user && typeof state.user.getIdToken === "function"
+          ? await state.user.getIdToken()
+          : "";
+
+        const res = await fetch(`${API_BASE_URL}/api/pricing/calculate`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {})
+          },
+          body: JSON.stringify({
+            packageId: pkg.id,
+            departureDate: state.selection.departureDate || "",
+            adults: state.selection.adults,
+            children: state.selection.children,
+            selectedOption: state.selection.selectedOption,
+            couponCode: state.appliedCoupon ? state.appliedCoupon.code : "",
+            paymentChoice: state.paymentChoice,
+            travellers: buildTravellersPayload()
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (seq !== pricingRequestSeq) return state.serverPricing;
+
+        if (res.ok && data && (data.totalAmount !== undefined || data.subtotalAmount !== undefined)) {
+          state.serverPricing = data;
+        } else {
+          state.serverPricing = null;
+        }
+      } catch (_) {
+        if (seq === pricingRequestSeq) {
+          state.serverPricing = null;
+        }
+      } finally {
+        if (seq === pricingRequestSeq) {
+          state.loadingPricing = false;
+          if (typeof renderCheckoutPage === "function") renderCheckoutPage();
+        }
+      }
+      return state.serverPricing;
+    }
+
     function calculatePricingBreakdown() {
       const pkg = state.pkg || {};
       const sel = state.selection;
+      const sp = state.serverPricing;
+
+      // Local fallback calculation (used only while worker responds or if unreachable)
       const depRecord = sel.departureDate ? state.departures[sel.departureDate] : null;
       const baseAdultRate = Number(depRecord?.price || getUnitEffectiveRate(pkg) || 0);
 
@@ -1095,12 +1141,12 @@
       if (sel.selectedOption === "Deluxe Upgrade") optionMultiplier = 1.18;
       else if (sel.selectedOption === "Luxury Suite") optionMultiplier = 1.38;
 
-      const adultUnitRate = Math.round(baseAdultRate * optionMultiplier);
-      const adultsTotal = adultUnitRate * sel.adults;
+      const localAdultUnitRate = Math.round(baseAdultRate * optionMultiplier);
+      const localAdultsTotal = localAdultUnitRate * sel.adults;
 
-      const childBreakdown = state.childTravellers.map((c) => {
-        const factor = getChildFactorByAge(c.age);
-        const fare = Math.round(adultUnitRate * factor);
+      const localChildBreakdown = state.childTravellers.map((c) => {
+        const factor = getFareFactorByAge(c.age);
+        const fare = Math.round(localAdultUnitRate * factor);
         return {
           index: c.index,
           age: Number(c.age),
@@ -1109,22 +1155,45 @@
           fare
         };
       });
+      const localChildrenTotal = localChildBreakdown.reduce((sum, item) => sum + item.fare, 0);
+      const localSubtotal = Math.max(0, localAdultsTotal + localChildrenTotal);
 
-      const childrenTotal = childBreakdown.reduce((sum, item) => sum + item.fare, 0);
-      const subtotalAmount = Math.max(0, adultsTotal + childrenTotal);
-
-      let discountAmount = 0;
+      let localDiscount = 0;
       if (state.appliedCoupon && Number(state.appliedCoupon.discountAmount) > 0) {
-        discountAmount = Math.min(subtotalAmount, Math.round(Number(state.appliedCoupon.discountAmount)));
+        localDiscount = Math.min(localSubtotal, Math.round(Number(state.appliedCoupon.discountAmount)));
       }
+      const localTotal = Math.max(0, localSubtotal - localDiscount);
 
-      const totalAmount = Math.max(0, subtotalAmount - discountAmount);
+      // Prefer authoritative values returned by worker.js
+      const adultUnitRate = sp?.adultUnitRate !== undefined ? Math.round(Number(sp.adultUnitRate)) : localAdultUnitRate;
+      const adultsTotal = sp?.adultsTotal !== undefined ? Math.round(Number(sp.adultsTotal)) : localAdultsTotal;
+      const childrenTotal = sp?.childrenTotal !== undefined ? Math.round(Number(sp.childrenTotal)) : localChildrenTotal;
+      const subtotalAmount = sp?.subtotalAmount !== undefined ? Math.round(Number(sp.subtotalAmount)) : localSubtotal;
+      const discountAmount = sp?.discountAmount !== undefined ? Math.round(Number(sp.discountAmount)) : localDiscount;
+      const totalAmount = sp?.totalAmount !== undefined ? Math.round(Number(sp.totalAmount)) : localTotal;
+
+      const childBreakdown = Array.isArray(sp?.childBreakdown)
+        ? sp.childBreakdown
+        : state.childTravellers.map((c) => {
+            const factor = getFareFactorByAge(c.age);
+            return {
+              index: c.index,
+              age: Number(c.age),
+              factor,
+              percent: Math.round(factor * 100),
+              fare: Math.round(adultUnitRate * factor)
+            };
+          });
 
       let requiredAdvanceAmount = 0;
       let advanceLabel = "50% Advance";
       let advancePercentDisplay = 50;
 
-      if (pkg.zeroBookingEnabled === true) {
+      if (sp?.requiredAdvanceAmount !== undefined) {
+        requiredAdvanceAmount = Math.min(totalAmount, Math.max(0, Math.round(Number(sp.requiredAdvanceAmount))));
+        advancePercentDisplay = totalAmount > 0 ? Math.round((requiredAdvanceAmount / totalAmount) * 100) : 0;
+        advanceLabel = sp.advanceLabel || (requiredAdvanceAmount === 0 ? "₹0 Advance" : `${advancePercentDisplay}% Advance`);
+      } else if (pkg.zeroBookingEnabled === true) {
         requiredAdvanceAmount = 0;
         advancePercentDisplay = 0;
         advanceLabel = "₹0 Advance";
@@ -1144,8 +1213,12 @@
       }
 
       const isFullChoice = state.paymentChoice === "full" || requiredAdvanceAmount >= totalAmount;
-      const payableNow = isFullChoice ? totalAmount : requiredAdvanceAmount;
-      const remainingAmount = Math.max(0, totalAmount - payableNow);
+      const payableNow = sp?.payableNow !== undefined && sp?.paymentChoice === state.paymentChoice
+        ? Math.round(Number(sp.payableNow))
+        : (isFullChoice ? totalAmount : requiredAdvanceAmount);
+      const remainingAmount = sp?.remainingAmount !== undefined && sp?.paymentChoice === state.paymentChoice
+        ? Math.max(0, Math.round(Number(sp.remainingAmount)))
+        : Math.max(0, totalAmount - payableNow);
 
       return {
         adultUnitRate,
@@ -1161,6 +1234,7 @@
         isFullChoice,
         payableNow,
         remainingAmount,
+        isServerAuthoritative: Boolean(sp),
         confirmedStatusLabel: remainingAmount === 0 ? "Confirmed" : `Advance Confirmed (${advancePercentDisplay}%)`,
         paymentStatusLabel: remainingAmount === 0 ? "Paid" : "Due"
       };
@@ -1170,7 +1244,7 @@
       const pkgId = state.selection.packageId;
       if (!pkgId) {
         state.loadingPkg = false;
-        if (typeof renderCheckoutPage === "function") renderCheckoutPage();
+        renderCheckoutPage();
         return;
       }
 
@@ -1218,12 +1292,13 @@
             }
           }
           enforceSeatCapacityClamp();
+          fetchServerPricing();
         }
       } catch (_) {
         showToast("Unable to load package details.", "error");
       } finally {
         state.loadingPkg = false;
-        if (typeof renderCheckoutPage === "function") renderCheckoutPage();
+        renderCheckoutPage();
       }
     }
 
@@ -1248,7 +1323,7 @@
           }
         } catch (_) {}
       }
-      if (typeof renderCheckoutPage === "function") renderCheckoutPage();
+      renderCheckoutPage();
     });
 
     window.eyUpdateCount = function(kind, delta) {
@@ -1278,7 +1353,7 @@
         showToast("Traveller count updated. Please re-apply your promo code.", "info");
       }
       syncSelectionToStorage();
-      if (typeof renderCheckoutPage === "function") renderCheckoutPage();
+      fetchServerPricing();
     };
 
     window.eyUpdateDate = function(val) {
@@ -1288,17 +1363,17 @@
         state.appliedCoupon = null;
       }
       syncSelectionToStorage();
-      if (typeof renderCheckoutPage === "function") renderCheckoutPage();
+      fetchServerPricing();
     };
 
     window.eySelectPayment = function(choice) {
       state.paymentChoice = choice === "full" ? "full" : "advance";
-      if (typeof renderCheckoutPage === "function") renderCheckoutPage();
+      renderCheckoutPage();
     };
 
     window.eySyncMetaField = function(field, val) {
       state.contactMeta[field] = val;
-      if (typeof updatePayButtonState === "function") updatePayButtonState();
+      updatePayButtonState();
     };
 
     window.eyUpdateTravellerField = function(group, idx, field, val) {
@@ -1307,438 +1382,40 @@
       if (!item) return;
 
       if (field === "age") {
-        item.age = Number(val);
+        item.age = val === "" ? "" : Number(val);
         if (group === "child" && state.appliedCoupon) {
           state.appliedCoupon = null;
         }
-        if (typeof renderCheckoutPage === "function") renderCheckoutPage();
+        renderCheckoutPage();
+        fetchServerPricing();
         return;
       }
 
-      if (field === "idType") {
-        item.idType = val;
-        if (!requiresFrontAndBackId(val)) {
-          item.backFileName = "";
-          item.backFileType = "";
-          item.backDataUrl = "";
-        }
-        item.kycStatus = "unverified";
-        item.kycMessage = "";
-        item.extractedName = "";
-        item.extractedIdNumber = "";
-        item.nameMatched = false;
-        if (typeof renderCheckoutPage === "function") renderCheckoutPage();
-        return;
-      }
-
-      if (field === "fullName") {
-        item.fullName = val;
-        if (item.kycStatus === "verified" || item.kycStatus === "failed") {
-          item.kycStatus = "unverified";
-          item.kycMessage = "Name updated — please verify ID again.";
-          item.nameMatched = false;
-        }
-        if (typeof updatePayButtonState === "function") updatePayButtonState();
+      if (field === "gender") {
+        item.gender = String(val || "").toLowerCase();
+        renderCheckoutPage();
         return;
       }
 
       item[field] = val;
-      if (typeof updatePayButtonState === "function") updatePayButtonState();
+      updatePayButtonState();
     };
 
-    function compressImageToDataUrl(file, maxWidth = 1400, quality = 0.85) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Failed to read image file."));
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error("Invalid image file."));
-          img.onload = () => {
-            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-            const targetW = Math.round(img.width * scale);
-            const targetH = Math.round(img.height * scale);
-
-            const canvas = document.createElement("canvas");
-            canvas.width = targetW;
-            canvas.height = targetH;
-
-            const ctx = canvas.getContext("2d");
-            if (!ctx) {
-              resolve(typeof reader.result === "string" ? reader.result : "");
-              return;
-            }
-            ctx.drawImage(img, 0, 0, targetW, targetH);
-            const compressed = canvas.toDataURL("image/jpeg", quality);
-            resolve(compressed);
-          };
-          img.src = typeof reader.result === "string" ? reader.result : "";
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function readPdfToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Failed to read PDF file."));
-        reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
-        reader.readAsDataURL(file);
-      });
-    }
-
-    window.eyHandleTravellerIdSideUpload = async function(group, idx, side, inputEl) {
-      const file = inputEl?.files?.[0];
-      if (!file) return;
-
-      const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
-      const isImage = file.type.startsWith("image/") || /\.(jpg|jpeg|png|webp)$/i.test(file.name);
-
-      if (!isPdf && !isImage) {
-        showToast("Please upload a valid JPG, PNG, WebP image or PDF document.", "error");
-        inputEl.value = "";
-        return;
-      }
-
-      if (isPdf && file.size > 2.5 * 1024 * 1024) {
-        showToast("PDF document must be under 2.5 MB for Realtime Database storage.", "error");
-        inputEl.value = "";
-        return;
-      }
-
-      if (isImage && file.size > 10 * 1024 * 1024) {
-        showToast("Image file must be under 10 MB.", "error");
-        inputEl.value = "";
-        return;
-      }
-
-      const list = group === "adult" ? state.adultTravellers : state.childTravellers;
-      const item = list[idx];
-      if (!item) return;
-
-      try {
-        let processedDataUrl = "";
-        let processedMimeType = file.type || "application/octet-stream";
-
-        if (isImage) {
-          processedDataUrl = await compressImageToDataUrl(file, 1400, 0.85);
-          processedMimeType = "image/jpeg";
-        } else {
-          processedDataUrl = await readPdfToDataUrl(file);
-          processedMimeType = "application/pdf";
-        }
-
-        if (!processedDataUrl) {
-          throw new Error("Unable to encode Govt ID document.");
-        }
-
-        if (side === "back") {
-          item.backFileName = file.name;
-          item.backFileType = processedMimeType;
-          item.backDataUrl = processedDataUrl;
-        } else {
-          item.frontFileName = file.name;
-          item.frontFileType = processedMimeType;
-          item.frontDataUrl = processedDataUrl;
-        }
-
-        item.kycStatus = "unverified";
-        item.kycMessage = "";
-        item.nameMatched = false;
-
-        const needsBack = requiresFrontAndBackId(item.idType);
-        const readyToVerify = Boolean(item.frontDataUrl) && (!needsBack || Boolean(item.backDataUrl)) && item.fullName.trim().length >= 2;
-
-        if (typeof renderCheckoutPage === "function") renderCheckoutPage();
-
-        if (readyToVerify) {
-          await window.eyVerifyTravellerIdWithBackend(group, idx);
-        } else if (!item.fullName.trim()) {
-          showToast("Please enter Full Name first so backend can match name on ID.", "info");
-        }
-      } catch (err) {
-        inputEl.value = "";
-        showToast(err.message || "Unable to process Govt ID file.", "error");
-      }
-    };
-
-    window.eyVerifyTravellerIdWithBackend = async function(group, idx) {
-      const list = group === "adult" ? state.adultTravellers : state.childTravellers;
-      const item = list[idx];
-      if (!item) return;
-
-      const expectedName = item.fullName.trim();
-      if (!expectedName || expectedName.length < 2) {
-        showToast("Please enter Traveller Full Name before verifying ID.", "error");
-        return;
-      }
-
-      const needsBack = requiresFrontAndBackId(item.idType);
-      if (!item.frontDataUrl) {
-        showToast(`Please upload ${item.idType} front image first.`, "error");
-        return;
-      }
-      if (needsBack && !item.backDataUrl) {
-        showToast(`${item.idType} requires both Front and Back images.`, "error");
-        return;
-      }
-
-      item.kycStatus = "verifying";
-      item.kycMessage = `Verifying ${item.idType} & matching name with backend...`;
-      if (typeof renderCheckoutPage === "function") renderCheckoutPage();
-
-      try {
-        const idToken = state.user && typeof state.user.getIdToken === "function" ? await state.user.getIdToken() : "";
-
-        const res = await fetch(`${API_BASE_URL}/api/kyc/verify-id`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {})
-          },
-          body: JSON.stringify({
-            uid: state.user?.uid || "",
-            travellerGroup: group,
-            travellerIndex: idx + 1,
-            expectedName,
-            idType: item.idType,
-            requiresBack: needsBack,
-            frontImage: item.frontDataUrl,
-            frontMimeType: item.frontFileType,
-            backImage: needsBack ? item.backDataUrl : null,
-            backMimeType: needsBack ? item.backFileType : null
-          })
-        });
-
-        const data = await res.json().catch(() => ({}));
-
-        if (!res.ok || !data.verified || !data.nameMatched) {
-          item.kycStatus = "failed";
-          item.nameMatched = false;
-          item.extractedName = data.extractedName || "";
-          item.extractedIdNumber = data.idNumber || "";
-          item.kycMessage = data.reason || data.error || "ID verification failed or name does not match.";
-          if (typeof renderCheckoutPage === "function") renderCheckoutPage();
-          showToast(item.kycMessage, "error");
-          return;
-        }
-
-        item.kycStatus = "verified";
-        item.nameMatched = true;
-        item.extractedName = data.extractedName || expectedName;
-        item.extractedIdNumber = data.idNumber || "";
-        item.verifiedAt = Date.now();
-        item.kycMessage = `Verified (${item.idType}) • Name matched`;
-
-        if (typeof renderCheckoutPage === "function") renderCheckoutPage();
-        showToast(`${item.idType} verified for ${expectedName}!`, "success");
-      } catch (err) {
-        item.kycStatus = "failed";
-        item.nameMatched = false;
-        item.kycMessage = err?.message || "Backend ID verification service error.";
-        if (typeof renderCheckoutPage === "function") renderCheckoutPage();
-        showToast(item.kycMessage, "error");
-      }
-    };
-
-    function renderTravellerIdSection(group, idx, t) {
-      const needsBack = requiresFrontAndBackId(t.idType);
-      const frontUploaded = Boolean(t.frontDataUrl);
-      const backUploaded = Boolean(t.backDataUrl);
-      const isVerified = t.kycStatus === "verified" && t.nameMatched;
-      const isVerifying = t.kycStatus === "verifying";
-      const isFailed = t.kycStatus === "failed";
-
-      return `
-        <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-medium);">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-            <label class="form-label" style="margin:0;">
-              ${esc(t.idType)} Verification (${needsBack ? "Front &amp; Back Required" : "Front Side Only"}) *
-            </label>
-            <button
-              type="button"
-              class="btn btn-secondary btn-sm"
-              ${isVerifying || !frontUploaded || (needsBack && !backUploaded) ? "disabled" : ""}
-              onclick="window.eyVerifyTravellerIdWithBackend('${group}', ${idx})"
-            >
-              ${isVerifying ? "Verifying..." : isVerified ? "Re-Verify ID" : "Verify ID"}
-            </button>
-          </div>
-
-          <div class="auto-grid">
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label" style="font-size:11.5px;">
-                ${needsBack ? `${esc(t.idType)} — Front Side *` : `${esc(t.idType)} — Front Photo / PDF *`}
-              </label>
-              <label class="id-upload-box ${frontUploaded ? "uploaded" : ""}">
-                <div style="display:flex; align-items:center; gap:8px; overflow:hidden;">
-                  <span style="font-size:12.5px; font-weight:700; color:${frontUploaded ? "#047857" : "var(--text-primary)"}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                    ${frontUploaded ? esc(t.frontFileName || "Front Uploaded") : "Upload Front Side"}
-                  </span>
-                </div>
-                <span class="badge ${frontUploaded ? "badge-verified" : "badge-pink"}" style="flex-shrink:0;">
-                  ${frontUploaded ? "Front Ready" : "Select"}
-                </span>
-                <input type="file" accept="image/*,.pdf" onchange="window.eyHandleTravellerIdSideUpload('${group}', ${idx}, 'front', this)" />
-              </label>
-            </div>
-
-            ${needsBack ? `
-              <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label" style="font-size:11.5px;">${esc(t.idType)} — Back Side *</label>
-                <label class="id-upload-box ${backUploaded ? "uploaded" : ""}">
-                  <div style="display:flex; align-items:center; gap:8px; overflow:hidden;">
-                    <span style="font-size:12.5px; font-weight:700; color:${backUploaded ? "#047857" : "var(--text-primary)"}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                      ${backUploaded ? esc(t.backFileName || "Back Uploaded") : "Upload Back Side"}
-                    </span>
-                  </div>
-                  <span class="badge ${backUploaded ? "badge-verified" : "badge-pink"}" style="flex-shrink:0;">
-                    ${backUploaded ? "Back Ready" : "Select"}
-                  </span>
-                  <input type="file" accept="image/*,.pdf" onchange="window.eyHandleTravellerIdSideUpload('${group}', ${idx}, 'back', this)" />
-                </label>
-              </div>
-            ` : `
-              <div style="padding:10px 12px; border-radius:var(--radius-md); background:var(--bg-subtle); font-size:12px; color:var(--text-secondary); display:flex; align-items:center;">
-                ${esc(t.idType)} has front-side details only — back side not required.
-              </div>
-            `}
-          </div>
-
-          ${isVerified ? `
-            <div style="margin-top:10px; padding:10px 12px; border-radius:var(--radius-md); background:#ecfdf5; border:1px solid #a7f3d0; font-size:12.5px; color:#065f46;">
-              <div style="font-weight:800;">
-                Verified ${esc(t.idType)} • Name Matched: ${esc(t.extractedName || t.fullName)}
-              </div>
-              ${t.extractedIdNumber ? `
-                <div style="margin-top:3px; font-weight:700;">
-                  ${esc(t.idType)} Number: <span style="font-family:monospace; letter-spacing:0.04em;">${esc(t.extractedIdNumber)}</span>
-                </div>
-              ` : ""}
-            </div>
-          ` : ""}
-
-          ${isFailed ? `
-            <div style="margin-top:10px; padding:10px 12px; border-radius:var(--radius-md); background:#fef2f2; border:1px solid #fecaca; font-size:12.5px; color:#b91c1c; font-weight:700;">
-              ${esc(t.kycMessage || "Verification failed. Please check document and traveller name.")}
-            </div>
-          ` : ""}
-
-          ${isVerifying ? `
-            <div style="margin-top:10px; font-size:12px; font-weight:700; color:var(--brand-primary);">
-              ${esc(t.kycMessage)}
-            </div>
-          ` : ""}
-        </div>
-      `;
-    }
-
-    async function saveAllTravellerIdsToRTDB(bookingId) {
-      const uid = state.user.uid;
-      const saveOne = async (t, label) => {
-        if (!t.frontDataUrl && !t.backDataUrl) {
-          return {
-            idDocumentUrl: "",
-            idBackDocumentUrl: "",
-            idRtdbPath: ""
-          };
-        }
-
-        const rtdbNodePath = `booking_ids/${uid}/${bookingId}/${label}`;
-        const rtdbRefUri = `rtdb://${rtdbNodePath}`;
-
-        await set(ref(db, rtdbNodePath), {
-          bookingId,
-          uid,
-          travellerLabel: label,
-          fullName: t.fullName.trim(),
-          idType: t.idType,
-          idNumber: t.extractedIdNumber || "",
-          extractedName: t.extractedName || t.fullName.trim(),
-          verified: t.kycStatus === "verified" && t.nameMatched,
-          verifiedAt: t.verifiedAt || Date.now(),
-          frontFileName: t.frontFileName || "",
-          frontFileType: t.frontFileType || "",
-          frontDataUrl: t.frontDataUrl || "",
-          backFileName: t.backFileName || "",
-          backFileType: t.backFileType || "",
-          backDataUrl: t.backDataUrl || "",
-          uploadedAt: Date.now()
-        });
-
-        return {
-          idDocumentUrl: t.frontDataUrl || rtdbRefUri,
-          idBackDocumentUrl: t.backDataUrl || "",
-          idRtdbPath: rtdbRefUri
-        };
-      };
-
-      const adultResults = await Promise.all(
-        state.adultTravellers.map(async (t, i) => {
-          const saved = await saveOne(t, `adult_${i + 1}`);
-          return {
-            role: "Adult",
-            travellerNumber: i + 1,
-            fullName: t.fullName.trim(),
-            phone: t.phone.trim(),
-            age: Number(t.age),
-            idType: t.idType,
-            idNumber: t.extractedIdNumber || "",
-            extractedName: t.extractedName || t.fullName.trim(),
-            idVerified: t.kycStatus === "verified" && t.nameMatched,
-            frontFileName: t.frontFileName || "",
-            backFileName: t.backFileName || "",
-            idFileName: t.frontFileName || "",
-            idFileType: t.frontFileType || "image/jpeg",
-            idRtdbPath: saved.idRtdbPath,
-            idDocumentUrl: saved.idDocumentUrl,
-            idBackDocumentUrl: saved.idBackDocumentUrl
-          };
-        })
-      );
-
-      const childResults = await Promise.all(
-        state.childTravellers.map(async (t, i) => {
-          const saved = await saveOne(t, `child_${i + 1}`);
-          const factor = getChildFactorByAge(t.age);
-          return {
-            role: Number(t.age) >= 8 ? "Youth (8–17 yrs)" : "Child (2–7 yrs)",
-            travellerNumber: i + 1,
-            fullName: t.fullName.trim(),
-            phone: t.phone.trim(),
-            age: Number(t.age),
-            farePercentage: Math.round(factor * 100),
-            idType: t.idType,
-            idNumber: t.extractedIdNumber || "",
-            extractedName: t.extractedName || t.fullName.trim(),
-            idVerified: t.kycStatus === "verified" && t.nameMatched,
-            frontFileName: t.frontFileName || "",
-            backFileName: t.backFileName || "",
-            idFileName: t.frontFileName || "",
-            idFileType: t.frontFileType || "image/jpeg",
-            idRtdbPath: saved.idRtdbPath,
-            idDocumentUrl: saved.idDocumentUrl,
-            idBackDocumentUrl: saved.idBackDocumentUrl
-          };
-        })
-      );
-
-      return [...adultResults, ...childResults];
-    }
-
-    function renderBookingTravellerIdsSummary(travellers = []) {
+    function renderBookingTravellersSummary(travellers = []) {
       if (!Array.isArray(travellers) || travellers.length === 0) return "";
       return `
-        <div style="margin-top:16px; padding:14px; border-radius:var(--radius-md); background:var(--bg-subtle); border:1px solid var(--border-light);">
-          <div style="font-size:12.5px; font-weight:800; margin-bottom:10px;">Verified Traveller ID Details</div>
+        <div style="margin-top:16px; margin-bottom:20px; padding:14px; border-radius:var(--radius-md); background:var(--bg-subtle); border:1px solid var(--border-light);">
+          <div style="font-size:12.5px; font-weight:800; margin-bottom:10px;">Traveller Details</div>
           <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
             ${travellers.map((t, i) => `
               <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:10px; background:#ffffff; border:1px solid var(--border-light);">
                 <div>
-                  <strong>${i + 1}. ${esc(t.fullName)}</strong> (${esc(t.role)}, Age ${esc(t.age)}) • ${esc(t.phone)}
+                  <strong>${i + 1}. ${esc(t.fullName)}</strong>
+                  (${esc(t.role)}, ${esc(formatGenderLabel(t.gender))}, Age ${esc(t.age)}) • ${esc(t.phone)}
                 </div>
                 <div>
-                  <span class="badge badge-verified">
-                    ${esc(t.idType)}${t.idNumber ? `: ${esc(t.idNumber)}` : ""} • Verified
+                  <span class="badge badge-neutral">
+                    ${Number(t.farePercentage || (Number(t.age) < 12 ? 50 : 100))}% Fare
                   </span>
                 </div>
               </div>
@@ -1748,223 +1425,175 @@
       `;
     }
 
-    function appendTravellersToVoucherPdf(doc, booking, startY) {
-      let y = startY;
-      if (!Array.isArray(booking.travellers) || booking.travellers.length === 0) return y;
-
-      y += 4;
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(11);
-      doc.text("Verified Travellers & ID Details:", 14, y);
-      y += 7;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(9.5);
-      booking.travellers.forEach((t, idx) => {
-        if (y > 272) {
-          doc.addPage();
-          y = 20;
-        }
-        const idSummary = `${t.idType}${t.idNumber ? ` (${t.idNumber})` : ""} - ${t.idVerified ? "Verified" : "Pending"}`;
-        doc.text(`${idx + 1}. ${t.fullName} [${t.role}, Age ${t.age}] | ${t.phone} | ID: ${idSummary}`, 14, y);
-        y += 6.5;
-      });
-      return y;
-    }
-
-    window.renderTravellerIdSection = renderTravellerIdSection;
-    window.isTravellerIdComplete = isTravellerIdComplete;
-    window.saveAllTravellerIdsToRTDB = saveAllTravellerIdsToRTDB;
-    window.renderBookingTravellerIdsSummary = renderBookingTravellerIdsSummary;
-    window.appendTravellersToVoucherPdf = appendTravellersToVoucherPdf;
-
-    loadCheckoutData();
-  
     /* ========================================================================
        SERVER-VERIFIED COUPON / DISCOUNT CODE HANDLERS
        ======================================================================== */
-   window.eySyncCouponInput = function (val) {
-  state.couponInput = String(val || "").toUpperCase();
-};
+    window.eySyncCouponInput = function (val) {
+      state.couponInput = String(val || "").toUpperCase();
+    };
 
-window.eyRemoveCoupon = function () {
-  state.appliedCoupon = null;
-  state.couponInput = "";
-  showToast("Promo code removed.", "info");
-  if (typeof renderCheckoutPage === "function") {
-    renderCheckoutPage();
-  }
-};
+    window.eyRemoveCoupon = function () {
+      state.appliedCoupon = null;
+      state.couponInput = "";
+      showToast("Promo code removed.", "info");
+      fetchServerPricing();
+    };
 
-window.eyApplyCoupon = async function () {
-  const code = String(state.couponInput || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-  if (!code) {
-    showToast("Please enter a promo code.", "error");
-    return;
-  }
-  if (!state.user || !state.user.uid) {
-    showToast("Please sign in to apply promo codes.", "error");
-    return;
-  }
+    window.eyApplyCoupon = async function () {
+      const code = String(state.couponInput || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      if (!code) {
+        showToast("Please enter a promo code.", "error");
+        return;
+      }
+      if (!state.user || !state.user.uid) {
+        showToast("Please sign in to apply promo codes.", "error");
+        return;
+      }
 
-  const pricing = typeof calculatePricingBreakdown === "function" ? calculatePricingBreakdown() : null;
-  const subtotalAmount = Number(pricing?.subtotalAmount ?? 0);
-  if (!Number.isFinite(subtotalAmount) || subtotalAmount <= 0) {
-    showToast("Invalid booking amount for coupon.", "error");
-    return;
-  }
+      const pricing = calculatePricingBreakdown();
+      const subtotalAmount = Number(pricing?.subtotalAmount ?? 0);
+      if (!Number.isFinite(subtotalAmount) || subtotalAmount <= 0) {
+        showToast("Invalid booking amount for coupon.", "error");
+        return;
+      }
 
-  state.verifyingCoupon = true;
-  if (typeof renderCheckoutPage === "function") {
-    renderCheckoutPage();
-  }
+      state.verifyingCoupon = true;
+      renderCheckoutPage();
 
-  try {
-    const idToken = typeof state.user.getIdToken === "function" ? await state.user.getIdToken() : "";
+      try {
+        const idToken = typeof state.user.getIdToken === "function" ? await state.user.getIdToken() : "";
 
-    const res = await fetch(`${API_BASE_URL}/api/coupons/verify`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        ...(idToken ? { Authorization: `Bearer ${idToken}` } : {})
-      },
-      body: JSON.stringify({
-        code,
-        packageId: state.pkg?.id || "",
-        uid: state.user.uid,
-        subtotal: subtotalAmount,
-        departureDate: state.selection?.departureDate || "",
-        adults: Number(state.selection?.adults || 1),
-        children: Number(state.selection?.children || 0)
-      })
+        const res = await fetch(`${API_BASE_URL}/api/coupons/verify`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(idToken ? { Authorization: `Bearer ${idToken}` } : {})
+          },
+          body: JSON.stringify({
+            code,
+            packageId: state.pkg?.id || "",
+            uid: state.user.uid,
+            subtotal: subtotalAmount,
+            departureDate: state.selection?.departureDate || "",
+            adults: Number(state.selection?.adults || 1),
+            children: Number(state.selection?.children || 0),
+            travellers: buildTravellersPayload()
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.valid) {
+          throw new Error(data.error || data.message || "Invalid or expired promo code.");
+        }
+
+        const serverDiscount = Math.max(0, Math.min(subtotalAmount, Math.round(Number(data.discountAmount || 0))));
+        if (serverDiscount <= 0) {
+          throw new Error("Coupon discount is not applicable.");
+        }
+
+        state.appliedCoupon = Object.freeze({
+          code: String(data.code || code).toUpperCase(),
+          discountAmount: serverDiscount,
+          finalAmount: Number.isFinite(Number(data.finalAmount))
+            ? Math.max(0, Math.round(Number(data.finalAmount)))
+            : Math.max(0, subtotalAmount - serverDiscount),
+          label: String(data.label || `${code} Applied`),
+          verificationToken: String(data.verificationToken || data.token || ""),
+          serverVerified: true
+        });
+
+        state.verifyingCoupon = false;
+        showToast(
+          `Promo code ${state.appliedCoupon.code} verified! Saved ${formatCurrency(state.appliedCoupon.discountAmount, state.pkg?.currency)}.`,
+          "success"
+        );
+        fetchServerPricing();
+      } catch (err) {
+        state.appliedCoupon = null;
+        state.verifyingCoupon = false;
+        renderCheckoutPage();
+        showToast(err?.message || "Invalid promo code.", "error");
+      }
+    };
+
+    /* ========================================================================
+       POLICY CONSENT & MODAL HANDLERS
+       ======================================================================== */
+    window.eyTogglePolicyConsent = function (checked) {
+      state.agreedPolicies = Boolean(checked);
+      updatePayButtonState();
+    };
+
+    window.eyOpenPolicyModal = function (policyType) {
+      state.activePolicyModal = policyType;
+      renderPolicyModal();
+    };
+
+    window.eyClosePolicyModal = function () {
+      state.activePolicyModal = null;
+      renderPolicyModal();
+    };
+
+    function renderPolicyModal() {
+      const modalRoot = document.getElementById("policy-modal-root");
+      if (!modalRoot) return;
+      if (!state.activePolicyModal) {
+        modalRoot.innerHTML = "";
+        return;
+      }
+
+      const contentMap = {
+        cancellation: {
+          title: "Cancellation Policy",
+          body: `
+            <p style="margin-bottom:10px;">• Cancellations made <strong>15 or more days</strong> prior to departure qualify for a 90% refund of the paid amount (excluding non-refundable permit/flight fees).</p>
+            <p style="margin-bottom:10px;">• Cancellations made <strong>7 to 14 days</strong> prior to departure incur a 50% cancellation charge.</p>
+            <p>• Cancellations within <strong>7 days</strong> of departure or no-shows are non-refundable.</p>
+          `
+        },
+        refund: {
+          title: "Refund Policy",
+          body: `
+            <p style="margin-bottom:10px;">• Approved refunds are processed back to the original payment source via Razorpay within <strong>5 to 7 business days</strong>.</p>
+            <p style="margin-bottom:10px;">• Gateway processing charges (if applicable) are deducted as per banking regulations.</p>
+            <p>• If a trip is cancelled by the operator due to weather or force majeure, a 100% refund or free date reschedule is provided.</p>
+          `
+        },
+        privacy: {
+          title: "Privacy Policy",
+          body: `
+            <p style="margin-bottom:10px;">• Traveller names, contact details, age, and gender are shared strictly with verified tour operators and local permit authorities for booking fulfillment.</p>
+            <p>• EnYo Trips never sells personal information to third-party advertisers.</p>
+          `
+        }
+      };
+
+      const item = contentMap[state.activePolicyModal] || contentMap.cancellation;
+      modalRoot.innerHTML = `
+        <div class="policy-modal-backdrop" onclick="if(event.target===this) window.eyClosePolicyModal()">
+          <div class="policy-modal-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border-light);">
+              <h3 style="font-size:17px; font-weight:800;">${esc(item.title)}</h3>
+              <button type="button" onclick="window.eyClosePolicyModal()" class="btn btn-outline btn-sm">Close</button>
+            </div>
+            <div style="font-size:13.5px; color:var(--text-secondary); line-height:1.6;">
+              ${item.body}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && state.activePolicyModal) {
+        window.eyClosePolicyModal();
+      }
     });
 
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.valid) {
-      throw new Error(data.error || data.message || "Invalid or expired promo code.");
-    }
-
-    const serverDiscount = Math.max(0, Math.min(subtotalAmount, Math.round(Number(data.discountAmount || 0))));
-    if (serverDiscount <= 0) {
-      throw new Error("Coupon discount is not applicable.");
-    }
-
-    state.appliedCoupon = Object.freeze({
-      code: String(data.code || code).toUpperCase(),
-      discountAmount: serverDiscount,
-      finalAmount: Number.isFinite(Number(data.finalAmount))
-        ? Math.max(0, Math.round(Number(data.finalAmount)))
-        : Math.max(0, subtotalAmount - serverDiscount),
-      label: String(data.label || `${code} Applied`),
-      verificationToken: String(data.verificationToken || data.token || ""),
-      serverVerified: true
-    });
-
-    state.verifyingCoupon = false;
-    showToast(
-      `Promo code ${state.appliedCoupon.code} verified! Saved ${formatCurrency(state.appliedCoupon.discountAmount, state.pkg?.currency)}.`,
-      "success"
-    );
-    if (typeof renderCheckoutPage === "function") {
-      renderCheckoutPage();
-    }
-  } catch (err) {
-    state.appliedCoupon = null;
-    state.verifyingCoupon = false;
-    if (typeof renderCheckoutPage === "function") {
-      renderCheckoutPage();
-    }
-    showToast(err?.message || "Invalid promo code.", "error");
-  }
-};
-   /* ========================================================================
-   POLICY CONSENT & MODAL HANDLERS
-   ======================================================================== */
-window.eyTogglePolicyConsent = function (checked) {
-  state.agreedPolicies = Boolean(checked);
-  if (typeof updatePayButtonState === "function") {
-    updatePayButtonState();
-  }
-};
-
-window.eyOpenPolicyModal = function (policyType) {
-  state.activePolicyModal = policyType;
-  renderPolicyModal();
-};
-
-window.eyClosePolicyModal = function () {
-  state.activePolicyModal = null;
-  renderPolicyModal();
-};
-
-function renderPolicyModal() {
-  const modalRoot = document.getElementById("policy-modal-root");
-  if (!modalRoot) return;
-  if (!state.activePolicyModal) {
-    modalRoot.innerHTML = "";
-    return;
-  }
-
-  const contentMap = {
-    cancellation: {
-      title: "Cancellation Policy",
-      body: `
-        <p style="margin-bottom:10px;">• Cancellations made <strong>15 or more days</strong> prior to departure qualify for a 90% refund of the paid amount (excluding non-refundable permit/flight fees).</p>
-        <p style="margin-bottom:10px;">• Cancellations made <strong>7 to 14 days</strong> prior to departure incur a 50% cancellation charge.</p>
-        <p>• Cancellations within <strong>7 days</strong> of departure or no-shows are non-refundable.</p>
-      `
-    },
-    refund: {
-      title: "Refund Policy",
-      body: `
-        <p style="margin-bottom:10px;">• Approved refunds are processed back to the original payment source via Razorpay within <strong>5 to 7 business days</strong>.</p>
-        <p style="margin-bottom:10px;">• Gateway processing charges (if applicable) are deducted as per banking regulations.</p>
-        <p>• If a trip is cancelled by the operator due to weather or force majeure, a 100% refund or free date reschedule is provided.</p>
-      `
-    },
-    privacy: {
-      title: "Privacy Policy",
-      body: `
-        <p style="margin-bottom:10px;">• Traveller names, contact details, and Government ID documents are encrypted and shared strictly with verified tour operators and local permit authorities for booking fulfillment.</p>
-        <p>• EnYo Trips never sells personal information or KYC documents to third-party advertisers.</p>
-      `
-    }
-  };
-
-  const item = contentMap[state.activePolicyModal] || contentMap.cancellation;
-  modalRoot.innerHTML = `
-    <div class="policy-modal-backdrop" onclick="if(event.target===this) window.eyClosePolicyModal()">
-      <div class="policy-modal-card">
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border-light);">
-          <h3 style="font-size:17px; font-weight:800;">${esc(item.title)}</h3>
-          <button type="button" onclick="window.eyClosePolicyModal()" class="btn btn-outline btn-sm">Close</button>
-        </div>
-        <div style="font-size:13.5px; color:var(--text-secondary); line-height:1.6;">
-          ${item.body}
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-  const checkbox = document.getElementById("policy-consent-checkbox");
-  if (checkbox) {
-    checkbox.checked = Boolean(state.agreedPolicies);
-    window.eyTogglePolicyConsent(checkbox.checked);
-  }
-  renderPolicyModal();
-});
-
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape" && state.activePolicyModal) {
-    window.eyClosePolicyModal();
-  }
-});
     /* ========================================================================
        VALIDATION CHECKS
        ======================================================================== */
-   function validateCheckoutReady() {
+    function validateCheckoutReady() {
       if (!state.user) return { ok: false, reason: "Please sign in first." };
       if (!state.pkg) return { ok: false, reason: "No package selected." };
       if (!state.selection.departureDate) return { ok: false, reason: "Please select a departure date." };
@@ -1983,16 +1612,26 @@ document.addEventListener("keydown", function (event) {
         const a = state.adultTravellers[i];
         if (!a.fullName.trim()) return { ok: false, reason: `Enter full name for Adult ${i + 1}.` };
         if (!a.phone.trim() || a.phone.trim().length < 7) return { ok: false, reason: `Enter valid contact number for Adult ${i + 1}.` };
-        if (Number(a.age) < 18) return { ok: false, reason: `Adult ${i + 1} must be 18+ years.` };
-        if (!isTravellerIdComplete(a)) return { ok: false, reason: `Upload & verify Govt Issued ID for Adult ${i + 1}.` };
+        if (!["male", "female", "others"].includes(String(a.gender || "").toLowerCase())) {
+          return { ok: false, reason: `Select gender for Adult ${i + 1}.` };
+        }
+        const ageNum = Number(a.age);
+        if (!Number.isFinite(ageNum) || ageNum < 12 || ageNum > 110) {
+          return { ok: false, reason: `Adult ${i + 1} age must be 12+ years.` };
+        }
       }
 
       for (let i = 0; i < state.childTravellers.length; i++) {
         const c = state.childTravellers[i];
         if (!c.fullName.trim()) return { ok: false, reason: `Enter full name for Child ${i + 1}.` };
         if (!c.phone.trim() || c.phone.trim().length < 7) return { ok: false, reason: `Enter valid contact number for Child ${i + 1}.` };
-        if (Number(c.age) < 2 || Number(c.age) > 17) return { ok: false, reason: `Select valid age (2–17 yrs) for Child ${i + 1}.` };
-        if (!isTravellerIdComplete(c)) return { ok: false, reason: `Upload & verify Govt Issued ID for Child ${i + 1}.` };
+        if (!["male", "female", "others"].includes(String(c.gender || "").toLowerCase())) {
+          return { ok: false, reason: `Select gender for Child ${i + 1}.` };
+        }
+        const ageNum = Number(c.age);
+        if (!Number.isFinite(ageNum) || ageNum < 0 || ageNum >= 12) {
+          return { ok: false, reason: `Child ${i + 1} age must be under 12 years (0–11).` };
+        }
       }
 
       if (!state.agreedPolicies) {
@@ -2060,19 +1699,10 @@ document.addEventListener("keydown", function (event) {
       const bookingId = "EYB-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
       const nowTs = Date.now();
       const deadline = computePaymentDeadline(sel.departureDate);
+      const travellersPayload = buildTravellersPayload();
 
       state.isSubmitting = true;
       renderCheckoutPage();
-
-      let uploadedTravellers = [];
-      try {
-        uploadedTravellers = await saveAllTravellerIdsToRTDB(bookingId);
-      } catch (_) {
-        state.isSubmitting = false;
-        renderCheckoutPage();
-        showToast("Failed to save Govt ID documents to Realtime Database. Please try again.", "error");
-        return;
-      }
 
       const leadAdult = state.adultTravellers[0];
       const baseRecord = {
@@ -2095,7 +1725,8 @@ document.addEventListener("keydown", function (event) {
         customerPhone: leadAdult.phone.trim(),
         customerCity: state.contactMeta.city.trim(),
         specialRequests: state.contactMeta.specialRequests.trim(),
-        travellers: uploadedTravellers,
+        travellers: travellersPayload,
+        idProofNotice: "Please carry your govt issued ID proof on departure date, it will be a must.",
         policyConsent: {
           agreed: true,
           agreedAt: nowTs,
@@ -2149,6 +1780,11 @@ document.addEventListener("keydown", function (event) {
             bookingId,
             packageId: pkg.id,
             uid: state.user.uid,
+            departureDate: sel.departureDate,
+            adults: sel.adults,
+            children: sel.children,
+            selectedOption: sel.selectedOption,
+            travellers: travellersPayload,
             amount: pricing.payableNow,
             subtotalAmount: pricing.subtotalAmount,
             discountAmount: pricing.discountAmount,
@@ -2169,6 +1805,11 @@ document.addEventListener("keydown", function (event) {
         if (!orderRes.ok || !orderData.orderId) {
           throw new Error(orderData.error || "Unable to create payment order.");
         }
+
+        // Sync authoritative totals if returned by create-order
+        const authoritativeTotal = orderData.totalAmount !== undefined ? Number(orderData.totalAmount) : baseRecord.totalAmount;
+        const authoritativePaid = orderData.amount !== undefined ? Math.round(Number(orderData.amount) / 100) : baseRecord.paidAmount;
+        const authoritativeRemaining = orderData.remainingAmount !== undefined ? Number(orderData.remainingAmount) : Math.max(0, authoritativeTotal - authoritativePaid);
 
         const rzp = new window.Razorpay({
           key: orderData.keyId || orderData.razorpayKeyId,
@@ -2216,6 +1857,10 @@ document.addEventListener("keydown", function (event) {
 
               const finalized = {
                 ...baseRecord,
+                totalAmount: authoritativeTotal,
+                paidAmount: authoritativePaid,
+                advancePaid: authoritativePaid,
+                remainingAmount: authoritativeRemaining,
                 razorpayOrderId: rzpResp.razorpay_order_id,
                 razorpayPaymentId: rzpResp.razorpay_payment_id,
                 verifiedAt: Date.now(),
@@ -2281,7 +1926,7 @@ document.addEventListener("keydown", function (event) {
         ["Destination", b.destination || "—"],
         ["Operator", b.agentName],
         ["Departure", b.departureDate],
-        ["Guests", `${b.adults} Adult(s), ${b.children} Child(ren)`],
+        ["Guests", `${b.adults} Adult(s) [12+ yrs], ${b.children} Child(ren) [Under 12 yrs]`],
         ["Package Tier", b.selectedOption],
         ["Status", b.status],
         ["Subtotal", `INR ${Number(b.subtotalAmount || b.totalAmount || 0).toLocaleString("en-IN")}`]
@@ -2307,18 +1952,38 @@ document.addEventListener("keydown", function (event) {
       if (Array.isArray(b.travellers) && b.travellers.length > 0) {
         y += 4;
         doc.setFont("helvetica", "bold");
-        doc.text("Verified Travellers & Govt IDs:", 14, y);
+        doc.setFontSize(11);
+        doc.text("Travellers Details:", 14, y);
         y += 7;
         doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.5);
         b.travellers.forEach((t, idx) => {
-          if (y > 275) {
+          if (y > 268) {
             doc.addPage();
             y = 20;
           }
-          doc.text(`${idx + 1}. ${t.fullName} (${t.role}, Age ${t.age}) | ${t.phone} | ID: ${t.idType} (${t.idFileName || "Verified"})`, 14, y);
-          y += 7;
+          const genderLabel = formatGenderLabel(t.gender);
+          const farePct = Number(t.farePercentage || (Number(t.age) < 12 ? 50 : 100));
+          doc.text(
+            `${idx + 1}. ${t.fullName} (${t.role}, ${genderLabel}, Age ${t.age}) | ${t.phone} | ${farePct}% Fare`,
+            14,
+            y
+          );
+          y += 6.5;
         });
       }
+
+      y += 6;
+      if (y > 272) {
+        doc.addPage();
+        y = 20;
+      }
+      doc.setFillColor(255, 251, 235);
+      doc.rect(14, y - 5, 182, 12, "F");
+      doc.setTextColor(146, 64, 14);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(9.5);
+      doc.text("Important: Please carry your govt issued ID proof on departure date, it will be a must.", 18, y + 2.5);
 
       doc.save(`EnYo-Trips-Voucher-${b.id}.pdf`);
     };
@@ -2355,7 +2020,6 @@ document.addEventListener("keydown", function (event) {
         return;
       }
 
-      // If user is not signed in, prompt sign-in from main portal without any account switcher
       if (!state.user) {
         root.innerHTML = `
           <div class="container" style="max-width:540px;">
@@ -2415,6 +2079,19 @@ document.addEventListener("keydown", function (event) {
                 </div>
               </div>
 
+              <div class="id-warning-banner" role="alert">
+                <svg class="id-warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <div class="id-warning-text">
+                  Please carry your govt issued ID proof on departure date, it will be a must.
+                </div>
+              </div>
+
+              ${renderBookingTravellersSummary(b.travellers)}
+
               ${!isFullPaid ? `
                 <div style="padding:13px 15px; border-radius:var(--radius-md); background:#fffbeb; border:1px solid #fde68a; font-size:13px; color:#92400e; margin-bottom:20px;">
                   Remaining balance of <strong>${formatCurrency(b.remainingAmount, b.currency)}</strong> is due before <strong>${esc(b.paymentDeadline)}</strong>.
@@ -2455,7 +2132,7 @@ document.addEventListener("keydown", function (event) {
 
           <div class="checkout-grid">
             <div style="display:flex; flex-direction:column; gap:18px;">
-              <!-- STEP 1: DEPARTURE & TRAVELLERS (LOCKED TIER & SEAT CAPACITY ENFORCED) -->
+              <!-- STEP 1: DEPARTURE & TRAVELLERS -->
               <div class="card" style="padding:20px;">
                 <div class="step-header">
                   <div class="step-header-left">
@@ -2499,8 +2176,8 @@ document.addEventListener("keydown", function (event) {
                 <div style="display:flex; flex-wrap:wrap; gap:12px;">
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border-radius:var(--radius-md); background:var(--bg-subtle); flex:1 1 220px;">
                     <div>
-                      <div style="font-weight:700; font-size:13.5px;">Adults (18+ yrs)</div>
-                      <div style="font-size:12px; color:var(--text-secondary);">${formatCurrency(pricing.adultUnitRate, pkg.currency)} / adult</div>
+                      <div style="font-weight:700; font-size:13.5px;">Adults (12+ yrs)</div>
+                      <div style="font-size:12px; color:var(--text-secondary);">${formatCurrency(pricing.adultUnitRate, pkg.currency)} / adult (Full Fare)</div>
                     </div>
                     <div class="qty-stepper">
                       <button type="button" class="qty-btn" ${sel.adults <= 1 ? "disabled" : ""} onclick="window.eyUpdateCount('adults', -1)">−</button>
@@ -2511,8 +2188,8 @@ document.addEventListener("keydown", function (event) {
 
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 14px; border-radius:var(--radius-md); background:var(--bg-subtle); flex:1 1 220px;">
                     <div>
-                      <div style="font-weight:700; font-size:13.5px;">Children &amp; Youth (2–17 yrs)</div>
-                      <div style="font-size:11.5px; color:var(--text-secondary);">2y Free • 3–7y (15%–60%) • 8–17y Full</div>
+                      <div style="font-weight:700; font-size:13.5px;">Children (Under 12 yrs — 50% Fare)</div>
+                      <div style="font-size:11.5px; color:var(--text-secondary);">${formatCurrency(Math.round(pricing.adultUnitRate * 0.5), pkg.currency)} / child (0–11 yrs)</div>
                     </div>
                     <div class="qty-stepper">
                       <button type="button" class="qty-btn" ${sel.children <= 0 ? "disabled" : ""} onclick="window.eyUpdateCount('children', -1)">−</button>
@@ -2523,14 +2200,26 @@ document.addEventListener("keydown", function (event) {
                 </div>
               </div>
 
-             <!-- STEP 2: ALL TRAVELLERS DETAILS & MANDATORY GOVT ISSUED ID UPLOAD -->
+              <!-- STEP 2: TRAVELLER DETAILS (NO ID VERIFICATION, WARNING BANNER ADDED) -->
               <div class="card" style="padding:20px;">
                 <div class="step-header">
                   <div class="step-header-left">
                     <span class="step-num">2</span>
-                    <h2 class="step-title">Travellers &amp; Govt ID Verification (${totalSelectedPax})</h2>
+                    <h2 class="step-title">Traveller Details (${totalSelectedPax})</h2>
                   </div>
-                  <span class="badge badge-pink">Mandatory for All ${totalSelectedPax}</span>
+                  <span class="badge badge-pink">Required for All ${totalSelectedPax}</span>
+                </div>
+
+                <!-- MANDATORY GOVT ID WARNING BANNER -->
+                <div class="id-warning-banner" role="alert">
+                  <svg class="id-warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                  <div class="id-warning-text">
+                    Please carry your govt issued ID proof on departure date, it will be a must.
+                  </div>
                 </div>
 
                 <!-- Booking Contact Email & City -->
@@ -2548,22 +2237,22 @@ document.addEventListener("keydown", function (event) {
                 <!-- Individual Traveller Forms -->
                 <div style="display:flex; flex-direction:column; gap:14px;">
                   ${state.adultTravellers.map((t, idx) => {
-                    const isCardComplete = t.fullName.trim() && t.phone.trim().length >= 7 && Number(t.age) >= 18 && isTravellerIdComplete(t);
+                    const isCardComplete = isTravellerComplete(t, true);
                     return `
                       <div class="traveller-card ${isCardComplete ? "complete" : ""}">
                         <div class="traveller-card-header">
                           <div style="display:flex; align-items:center; gap:8px;">
-                            <span class="badge badge-pink">Adult ${idx + 1} (18+ yrs)</span>
+                            <span class="badge badge-pink">Adult ${idx + 1} (12+ yrs)</span>
                             ${idx === 0 ? `<span class="badge badge-neutral">Lead Traveller</span>` : ""}
                           </div>
                           <span class="badge ${isCardComplete ? "badge-verified" : "badge-warning"}">
-                            ${isCardComplete ? "ID Verified & Ready" : "Verification Required"}
+                            ${isCardComplete ? "Details Complete" : "Details Required"}
                           </span>
                         </div>
 
                         <div class="auto-grid">
                           <div class="form-group" style="margin-bottom:0;">
-                            <label class="form-label">Full Name (as per Govt ID) *</label>
+                            <label class="form-label">Full Name *</label>
                             <input class="form-control" required value="${esc(t.fullName)}" oninput="window.eyUpdateTravellerField('adult', ${idx}, 'fullName', this.value)" placeholder="Enter full name" />
                           </div>
                           <div class="form-group" style="margin-bottom:0;">
@@ -2574,47 +2263,42 @@ document.addEventListener("keydown", function (event) {
 
                         <div class="auto-grid" style="margin-top:10px;">
                           <div class="form-group" style="margin-bottom:0;">
-                            <label class="form-label">Age (18+ Years) *</label>
-                            <input type="number" min="18" max="110" class="form-control" required value="${esc(t.age)}" onchange="window.eyUpdateTravellerField('adult', ${idx}, 'age', this.value)" />
-                          </div>
-                          <div class="form-group" style="margin-bottom:0;">
-                            <label class="form-label">Govt Issued ID Type *</label>
-                            <select class="form-control" onchange="window.eyUpdateTravellerField('adult', ${idx}, 'idType', this.value)">
-                              <option value="Aadhaar Card" ${t.idType === "Aadhaar Card" ? "selected" : ""}>Aadhaar Card</option>
-                              <option value="PAN Card" ${t.idType === "PAN Card" ? "selected" : ""}>PAN Card</option>
-                              <option value="Passport" ${t.idType === "Passport" ? "selected" : ""}>Passport</option>
-                              <option value="Driving Licence" ${t.idType === "Driving Licence" ? "selected" : ""}>Driving Licence</option>
-                              <option value="Voter ID" ${t.idType === "Voter ID" ? "selected" : ""}>Voter ID</option>
+                            <label class="form-label">Gender *</label>
+                            <select class="form-control" required onchange="window.eyUpdateTravellerField('adult', ${idx}, 'gender', this.value)">
+                              <option value="" ${!t.gender ? "selected" : ""}>Select gender</option>
+                              <option value="male" ${t.gender === "male" ? "selected" : ""}>Male</option>
+                              <option value="female" ${t.gender === "female" ? "selected" : ""}>Female</option>
+                              <option value="others" ${t.gender === "others" ? "selected" : ""}>Others</option>
                             </select>
                           </div>
+                          <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Age (12+ Years) *</label>
+                            <input type="number" min="12" max="110" class="form-control" required value="${esc(t.age)}" onchange="window.eyUpdateTravellerField('adult', ${idx}, 'age', this.value)" placeholder="e.g. 25" />
+                          </div>
                         </div>
-
-                        ${renderTravellerIdSection("adult", idx, t)}
                       </div>
                     `;
                   }).join("")}
 
                   ${state.childTravellers.map((t, idx) => {
-                    const factor = getChildFactorByAge(t.age);
-                    const childFare = Math.round(pricing.adultUnitRate * factor);
-                    const pctLabel = factor === 0 ? "FREE (0%)" : `${Math.round(factor * 100)}% of Adult Fare`;
-                    const isCardComplete = t.fullName.trim() && t.phone.trim().length >= 7 && isTravellerIdComplete(t);
+                    const childFare = Math.round(pricing.adultUnitRate * 0.5);
+                    const isCardComplete = isTravellerComplete(t, false);
 
                     return `
                       <div class="traveller-card ${isCardComplete ? "complete" : ""}">
                         <div class="traveller-card-header">
                           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                            <span class="badge badge-pink">Child / Youth ${idx + 1}</span>
-                            <span class="badge badge-neutral">${pctLabel} • ${formatCurrency(childFare, pkg.currency)}</span>
+                            <span class="badge badge-pink">Child ${idx + 1} (Under 12 yrs)</span>
+                            <span class="badge badge-neutral">50% Fare • ${formatCurrency(childFare, pkg.currency)}</span>
                           </div>
                           <span class="badge ${isCardComplete ? "badge-verified" : "badge-warning"}">
-                            ${isCardComplete ? "ID Verified & Ready" : "Verification Required"}
+                            ${isCardComplete ? "Details Complete" : "Details Required"}
                           </span>
                         </div>
 
                         <div class="auto-grid">
                           <div class="form-group" style="margin-bottom:0;">
-                            <label class="form-label">Child Full Name (as per Govt ID) *</label>
+                            <label class="form-label">Child Full Name *</label>
                             <input class="form-control" required value="${esc(t.fullName)}" oninput="window.eyUpdateTravellerField('child', ${idx}, 'fullName', this.value)" placeholder="Enter child full name" />
                           </div>
                           <div class="form-group" style="margin-bottom:0;">
@@ -2625,26 +2309,19 @@ document.addEventListener("keydown", function (event) {
 
                         <div class="auto-grid" style="margin-top:10px;">
                           <div class="form-group" style="margin-bottom:0;">
-                            <label class="form-label">Age &amp; Fare Slab *</label>
-                            <select class="form-control" onchange="window.eyUpdateTravellerField('child', ${idx}, 'age', this.value)">
-                              ${CHILD_AGE_SLABS.map((s) => `
-                                <option value="${s.age}" ${Number(t.age) === s.age ? "selected" : ""}>${esc(s.label)}</option>
-                              `).join("")}
+                            <label class="form-label">Gender *</label>
+                            <select class="form-control" required onchange="window.eyUpdateTravellerField('child', ${idx}, 'gender', this.value)">
+                              <option value="" ${!t.gender ? "selected" : ""}>Select gender</option>
+                              <option value="male" ${t.gender === "male" ? "selected" : ""}>Male</option>
+                              <option value="female" ${t.gender === "female" ? "selected" : ""}>Female</option>
+                              <option value="others" ${t.gender === "others" ? "selected" : ""}>Others</option>
                             </select>
                           </div>
                           <div class="form-group" style="margin-bottom:0;">
-                            <label class="form-label">Govt Issued ID Type *</label>
-                            <select class="form-control" onchange="window.eyUpdateTravellerField('child', ${idx}, 'idType', this.value)">
-                              <option value="Aadhaar Card" ${t.idType === "Aadhaar Card" ? "selected" : ""}>Aadhaar Card</option>
-                              <option value="Passport" ${t.idType === "Passport" ? "selected" : ""}>Passport</option>
-                              <option value="Birth Certificate" ${t.idType === "Birth Certificate" ? "selected" : ""}>Birth Certificate</option>
-                              <option value="PAN Card" ${t.idType === "PAN Card" ? "selected" : ""}>PAN Card</option>
-                              <option value="Voter ID" ${t.idType === "Voter ID" ? "selected" : ""}>Voter ID</option>
-                            </select>
+                            <label class="form-label">Age (Under 12: 0–11 Years) *</label>
+                            <input type="number" min="0" max="11" class="form-control" required value="${esc(t.age)}" onchange="window.eyUpdateTravellerField('child', ${idx}, 'age', this.value)" placeholder="e.g. 8" />
                           </div>
                         </div>
-
-                        ${renderTravellerIdSection("child", idx, t)}
                       </div>
                     `;
                   }).join("")}
@@ -2744,6 +2421,7 @@ document.addEventListener("keydown", function (event) {
                   <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
                     <span class="badge badge-pink">${esc(pkg.destination || "Destination")}</span>
                     <span class="badge badge-neutral">${esc(agencyName)}</span>
+                    ${state.loadingPricing ? `<span class="badge badge-warning">Updating Fare...</span>` : ""}
                   </div>
 
                   <h2 style="font-size:18px; font-weight:800; line-height:1.3; margin-bottom:14px;">
@@ -2757,7 +2435,7 @@ document.addEventListener("keydown", function (event) {
                     </div>
                     <div style="display:flex; justify-content:space-between;">
                       <span style="color:var(--text-secondary);">Guests</span>
-                      <strong>${sel.adults} Adult(s)${sel.children > 0 ? `, ${sel.children} Child/Youth` : ""}</strong>
+                      <strong>${sel.adults} Adult(s) 12+${sel.children > 0 ? `, ${sel.children} Child (<12)` : ""}</strong>
                     </div>
                     <div style="display:flex; justify-content:space-between;">
                       <span style="color:var(--text-secondary);">Tier (Fixed)</span>
@@ -2767,14 +2445,14 @@ document.addEventListener("keydown", function (event) {
 
                   <div style="display:flex; flex-direction:column; gap:8px; font-size:13.5px; padding-bottom:12px; border-bottom:1px solid var(--border-light); margin-bottom:12px;">
                     <div style="display:flex; justify-content:space-between;">
-                      <span style="color:var(--text-secondary);">Adults 18+ (${sel.adults} × ${formatCurrency(pricing.adultUnitRate, pkg.currency)})</span>
+                      <span style="color:var(--text-secondary);">Adults 12+ (${sel.adults} × ${formatCurrency(pricing.adultUnitRate, pkg.currency)})</span>
                       <strong>${formatCurrency(pricing.adultsTotal, pkg.currency)}</strong>
                     </div>
 
                     ${pricing.childBreakdown.map((cb) => `
                       <div style="display:flex; justify-content:space-between;">
-                        <span style="color:var(--text-secondary);">Child ${cb.index} (Age ${cb.age}y • ${cb.percent === 0 ? "Free" : `${cb.percent}%`})</span>
-                        <strong>${cb.fare === 0 ? "Free (₹0)" : formatCurrency(cb.fare, pkg.currency)}</strong>
+                        <span style="color:var(--text-secondary);">Child ${cb.index} (Age ${cb.age}y • ${cb.percent}%)</span>
+                        <strong>${formatCurrency(cb.fare, pkg.currency)}</strong>
                       </div>
                     `).join("")}
 
@@ -2802,7 +2480,7 @@ document.addEventListener("keydown", function (event) {
                     </div>
                   </div>
 
-                 <!-- CANCELLATION, REFUND & PRIVACY POLICY CHECKBOX -->
+                  <!-- CANCELLATION, REFUND & PRIVACY POLICY CHECKBOX -->
                   <label class="consent-row">
                     <input type="checkbox"
                            class="consent-checkbox"
@@ -2815,7 +2493,6 @@ document.addEventListener("keydown", function (event) {
                       <a href="PrivacyPolicy.html" target="_blank" rel="noopener noreferrer" class="policy-link-btn" onclick="event.stopPropagation()">Privacy Policy</a>.
                     </span>
                   </label>
-
 
                   ${!readyCheck.ok ? `
                     <div style="font-size:12px; font-weight:600; color:var(--brand-primary); margin-bottom:10px; text-align:center;">
@@ -2844,6 +2521,7 @@ document.addEventListener("keydown", function (event) {
       `;
     }
 
+    renderPolicyModal();
     loadCheckoutData();
   </script>
 </body>
